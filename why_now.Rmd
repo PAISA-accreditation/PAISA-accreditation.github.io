@@ -1,0 +1,59 @@
+---
+title: "Why now"
+---
+
+```{=html}
+<div class="page-head">
+  <h1>Why now?</h1>
+  <p>Until January 2025, federal policy directed immigration agents to generally avoid enforcement actions at hospitals and clinics. That policy has since been rescinded, and most clinic staff have not received guidance on how to respond.</p>
+</div>
+
+<h2>What changed</h2>
+<div class="timeline">
+  <div class="tl-item"><div class="when">2011</div>ICE&rsquo;s &ldquo;sensitive locations&rdquo; policy limits enforcement actions at hospitals, schools, and places of worship without prior approval.</div>
+  <div class="tl-item"><div class="when">October 2021</div>The Department of Homeland Security (DHS) replaces it with &ldquo;protected areas&rdquo; guidance, which explicitly includes medical and mental health care facilities.</div>
+  <div class="tl-item"><div class="when">January 2025</div>DHS rescinds the protected areas guidance in full. Health care facilities are no longer formally treated as protected areas from immigration enforcement, including arrests.</div>
+  <div class="tl-item"><div class="when">May 2025</div>An internal ICE memo asserts that a Form I-205 administrative warrant is sufficient to enter a home. Legal experts argue this conflicts with the Fourth Amendment. Although the memo concerns homes rather than clinics, it illustrates how quickly the rules surrounding warrants are changing.</div>
+  <div class="tl-item"><div class="when">January 2026</div>The American Medical Association states that it is &ldquo;deeply concerned&rdquo; by reports of immigration enforcement in and around hospitals and emergency rooms.</div>
+  <div class="tl-item"><div class="when">2026</div>States and advocacy organizations issue their own guidance for health care facilities, which varies considerably from state to state.</div>
+</div>
+
+<h2>Why rural clinics and small hospitals</h2>
+<p>Large hospital systems typically have legal counsel, compliance offices, and security teams. Small clinics and rural hospitals often operate with limited staff and tight resources, and the same person may be responsible for the front desk, the phones, and patient check-in. Geographic isolation can also delay access to outside legal support or emergency guidance.</p>
+<p>In close-knit rural communities, enforcement activity is highly visible. A single encounter at a clinic can quickly affect community trust and make patients reluctant to seek necessary care.</p>
+<p>In addition, many ICE interactions do not occur in person. Staff may receive phone calls, emails, or other requests for patient or facility information, and they must be prepared to recognize and handle these inquiries appropriately.</p>
+
+<h2>Resources</h2>
+<p>The following resources inform the PAISA curriculum. Because laws and policies are changing quickly, please consult the most recent version of each.</p>
+
+<h3>For clinics and providers</h3>
+<ul class="res">
+  <li><a href="https://www.nilc.org/issues/immigration-enforcement/healthcare/" target="_blank">Health Care Providers and Immigration Enforcement: Know Your Rights, Know Your Patients&rsquo; Rights</a> <span>National Immigration Law Center</span></li>
+  <li><a href="https://acluhi.org/sites/default/files/health-care-and-u.s.-immigration-enforcement_what-providers-need-to-know_guide_phr-and-nilc-2025.pdf" target="_blank">Health Care and U.S. Immigration Enforcement: What Providers Need to Know</a> <span>Physicians for Human Rights &amp; NILC, 2025</span></li>
+  <li><a href="https://www.maldef.org/wp-content/uploads/2025/03/Health-Care-Providers-KYR-FIN-031825.pdf" target="_blank">Know Your Rights: Health Care Providers</a> <span>MALDEF</span></li>
+  <li><a href="https://oag.ca.gov/system/files/media/healthcare-guidance.pdf" target="_blank">Guidance and Model Policies for Healthcare Facilities</a> <span>California Attorney General, September 2026</span></li>
+  <li><a href="https://www.hklaw.com/en/insights/publications/2026/09/ice-enforcement-in-healthcare-settings" target="_blank">ICE Enforcement in Healthcare Settings After the Protected Areas Era</a> <span>Holland &amp; Knight for AHLA, 2026</span></li>
+</ul>
+
+<h3>On warrants and patient privacy</h3>
+<ul class="res">
+  <li><a href="https://ag.ny.gov/sites/default/files/2025-04/oag-ice-workplace-guidance.pdf" target="_blank">ICE at the workplace, with sample judicial and administrative warrants</a> <span>New York Attorney General</span></li>
+  <li><a href="https://www.ilrc.org/sites/default/files/2026-06/Annotated%20I-200%20ICE%20Warrant.pdf" target="_blank">Annotated I-200 ICE warrant</a> <span>Immigrant Legal Resource Center</span></li>
+  <li><a href="https://www.hhs.gov/hipaa/for-professionals/faq/what-does-the-privacy-rule-allow-covered-entities-to-disclose-to-law-enforcement-officials/index.html" target="_blank">What HIPAA allows you to share with law enforcement</a> <span>U.S. Department of Health &amp; Human Services</span></li>
+  <li><a href="https://www.brennancenter.org/our-work/analysis-opinion/dhs-warrantless-home-entry-memos-fourth-amendment-problem" target="_blank">The DHS home-entry memos and the Fourth Amendment</a> <span>Brennan Center for Justice</span></li>
+</ul>
+
+<h3>Background and news</h3>
+<ul class="res">
+  <li><a href="https://hklaw.com/en/insights/publications/2025/01/rescission-of-the-dhs-protected-areas-policy-implications" target="_blank">What the end of the protected areas policy means</a> <span>Holland &amp; Knight, January 2025</span></li>
+  <li><a href="https://www.ama-assn.org/press-center/ama-press-releases/ama-statement-immigration-enforcement-hospitals" target="_blank">AMA statement on immigration enforcement at hospitals</a> <span>American Medical Association, 2026</span></li>
+  <li><a href="https://kffhealthnews.org/health-industry/immigration-enforcement-patient-rights-state-policies/" target="_blank">As states diverge on immigration, hospitals say they won&rsquo;t turn patients away</a> <span>KFF Health News</span></li>
+</ul>
+
+<h3>For patients</h3>
+<ul class="res">
+  <li><a href="https://www.aclu.org/know-your-rights/immigrants-rights" target="_blank">Know your rights: immigrants&rsquo; rights, with posters and wallet cards</a> <span>ACLU</span></li>
+</ul>
+
+<p class="note">PAISA is an educational training program and does not constitute legal advice. Each clinic should have its protocol reviewed by legal counsel familiar with its state&rsquo;s laws.</p>
+```

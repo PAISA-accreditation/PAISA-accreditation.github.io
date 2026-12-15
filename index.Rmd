@@ -1,0 +1,63 @@
+---
+title: "P.A.I.S.A."
+---
+
+```{=html}
+<div class="hero">
+  <p class="big">P.A.I.S.A.</p>
+  <p class="sub">Patient Advocacy &amp; Information Sanctuary Accreditation</p>
+  <p class="tag">Training and accreditation for rural hospitals and small clinics on responding to ICE and other law enforcement encounters and information requests.</p>
+  <p style="margin-top:24px">
+    <a class="btn-paisa light" href="module2.html">Begin Module 2</a>
+    &nbsp; <a class="btn-paisa ghost-light" href="modules.html">View all modules</a>
+  </p>
+</div>
+
+<div class="why-me">
+  <h2 style="margin-top:0">Why I made PAISA</h2>
+  <p>Some of my family members are undocumented. After the 2025 policy change, I kept thinking about what would happen if one of them went to a clinic and ICE showed up, or called asking about them. They were scared of the same thing. When they asked me about it, I couldn&rsquo;t tell them it would be okay, because I didn&rsquo;t know if the clinic would know what to do.</p>
+  <p>PAISA is my answer to that. If clinic staff know their rights and have a plan, patients don&rsquo;t have to choose between their health and their safety. I want a family like mine to walk into a clinic, see the PAISA certificate on the wall, and know they&rsquo;re with their people.</p>
+  <p class="signature">Zaid Torres Salinas</p>
+</div>
+
+<h2>The name</h2>
+<p class="meaning"><b>paisa</b> (Mexican Spanish): &ldquo;my people&rdquo; &ndash; someone from back home.</p>
+<ul class="acro">
+  <li><span>P</span>atient</li>
+  <li><span>A</span>dvocacy</li>
+  <li><span>I</span>nformation</li>
+  <li><span>S</span>anctuary</li>
+  <li><span>A</span>ccreditation</li>
+</ul>
+
+<h2>About the training</h2>
+<p>PAISA equips staff at rural hospitals and small clinics with practical protocols, legal framework knowledge, and team-coordination techniques to navigate ICE and other law enforcement encounters and information requests. Completion of the program leads to PAISA certification, which assures patients that the facility is a safe, protected space dedicated to safeguarding their privacy, personal information, and well-being.</p>
+<p>By the end of the training, staff will be able to:</p>
+<ol class="plain">
+  <li>Understand the federal, state, and health care&ndash;specific legal protections that apply during immigration enforcement encounters, including HIPAA, EMTALA, the ADA, and the difference between judicial and administrative warrants.</li>
+  <li>Follow clear, step-by-step response protocols for both in-person arrivals and remote inquiries, such as phone calls and digital information requests.</li>
+  <li>Coordinate as a team, with a defined chain of command and rapid role assignment, to protect patient privacy and maintain continuity of care.</li>
+  <li>Communicate proactively with patients and the community in ways that preserve trust.</li>
+</ol>
+
+<div class="two-col">
+  <div>
+    <h2>Online delivery</h2>
+    <p>PAISA was originally designed as three 60-minute sessions delivered on site. Many rural clinics, however, cannot cover the cost of bringing in a trainer or release their full staff for an hour at a time.</p>
+    <p>To meet that need, the same three hours of content are now offered as <b>12 online modules of 15 minutes each</b>. Staff can complete a module during a lunch break or staff huddle, at a pace of about two modules per week, and finish the program in six weeks.</p>
+    <h3>Certification requirements</h3>
+    <ul>
+      <li>All staff members complete the 12 modules.</li>
+      <li>Each staff member scores at least 80% on every module&rsquo;s knowledge check.</li>
+      <li>The clinic submits a written protocol, developed from the PAISA template.</li>
+      <li>The team completes one mock drill together.</li>
+    </ul>
+  </div>
+  <figure class="cert">
+    <img src="certificate.jpg" alt="Sample PAISA certificate awarded to Valle Verde Community Clinic">
+    <figcaption>Certified clinics receive a certificate to display where patients can see it.</figcaption>
+  </figure>
+</div>
+
+<p style="margin-top:36px"><a href="why_now.html">Why this training is needed now &rarr;</a></p>
+```

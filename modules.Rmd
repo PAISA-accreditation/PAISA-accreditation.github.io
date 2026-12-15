@@ -1,0 +1,34 @@
+---
+title: "Modules"
+---
+
+```{=html}
+<div class="page-head">
+  <h1>The modules</h1>
+  <p>The PAISA program consists of 12 modules organized into three units. Each 15-minute module includes a brief scenario, a lesson, a practice activity, and a knowledge check. Module 2 is available as a preview; the remaining modules are listed to show the full program.</p>
+</div>
+
+<div class="unit-head u1"><span class="u">UNIT 1</span><div style="font-size:20px;font-family:Outfit">Know the law</div></div>
+<div class="mod-grid">
+  <div id="m1" class="mod u1 locked"><div class="mnum">1</div><h4>Why PAISA: what changed in 2025</h4><p>The rescission of protected areas guidance and its implications for clinics.</p><span class="status">Coming soon</span></div>
+  <div id="m2" class="mod u1 live"><div class="mnum">2</div><h4>Judicial vs. administrative warrants</h4><p>How to distinguish the two types of warrants and what each one does and does not authorize.</p><a class="btn-paisa" href="module2.html">Begin module &rarr;</a></div>
+  <div id="m3" class="mod u1 locked"><div class="mnum">3</div><h4>Patient protections: HIPAA, EMTALA, ADA</h4><p>Federal laws that protect patients&rsquo; information and access to care.</p><span class="status">Coming soon</span></div>
+  <div id="m4" class="mod u1 locked"><div class="mnum">4</div><h4>Case study: public vs. private spaces</h4><p>Applying Unit 1 concepts to a realistic clinic layout.</p><span class="status">Coming soon</span></div>
+</div>
+
+<div class="unit-head u2"><span class="u">UNIT 2</span><div style="font-size:20px;font-family:Outfit">Respond as a team</div></div>
+<div class="mod-grid">
+  <div id="m5" class="mod u2 locked"><div class="mnum">5</div><h4>Phone &amp; digital inquiries</h4><p>Responding to phone calls, emails, and other remote requests for patient information.</p><span class="status">Coming soon</span></div>
+  <div id="m6" class="mod u2 locked"><div class="mnum">6</div><h4>Chain of command &amp; point of contact</h4><p>Establishing who is contacted first and who is authorized to make decisions.</p><span class="status">Coming soon</span></div>
+  <div id="m7" class="mod u2 locked"><div class="mnum">7</div><h4>In-person arrivals &amp; de-escalation</h4><p>A step-by-step response protocol and guidelines for safe interactions.</p><span class="status">Coming soon</span></div>
+  <div id="m8" class="mod u2 locked"><div class="mnum">8</div><h4>Team drill: rapid role assignment</h4><p>A team exercise completed together during a staff huddle.</p><span class="status">Coming soon</span></div>
+</div>
+
+<div class="unit-head u3"><span class="u">UNIT 3</span><div style="font-size:20px;font-family:Outfit">Protect trust</div></div>
+<div class="mod-grid">
+  <div id="m9" class="mod u3 locked"><div class="mnum">9</div><h4>Proactive communication with patients</h4><p>Know-your-rights materials, signage, and community engagement.</p><span class="status">Coming soon</span></div>
+  <div id="m10" class="mod u3 locked"><div class="mnum">10</div><h4>Trauma-informed interactions</h4><p>Supporting patients and staff during and after an enforcement encounter.</p><span class="status">Coming soon</span></div>
+  <div id="m11" class="mod u3 locked"><div class="mnum">11</div><h4>Navigating sensitive statuses</h4><p>Considerations for undocumented patients, survivors, and individuals with criminal records.</p><span class="status">Coming soon</span></div>
+  <div id="m12" class="mod u3 locked"><div class="mnum">12</div><h4>Capstone scenario &amp; certification check</h4><p>A final scenario integrating all units, leading to PAISA certification.</p><span class="status">Coming soon</span></div>
+</div>
+```

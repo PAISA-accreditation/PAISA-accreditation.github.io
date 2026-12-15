@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Module 2: Judicial vs. Administrative Warrants</title>
+
+<script src="site_libs/header-attrs-2.32/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Mrs+Saint+Delafield&family=Lora:ital,wght@0,400;0,600;1,400&family=Outfit:wght@400;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+      .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+<link rel="stylesheet" href="styles.css" type="text/css" />
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">P.A.I.S.A.</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Home</a>
+</li>
+<li>
+  <a href="why_now.html">Why now</a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Modules
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="modules.html">All modules</a>
+    </li>
+    <li class="divider"></li>
+    <li class="dropdown-header">Unit 1: Know the law</li>
+    <li>
+      <a href="modules.html#m1">Module 1: Why PAISA</a>
+    </li>
+    <li>
+      <a href="module2.html">Module 2: Judicial vs. administrative warrants</a>
+    </li>
+    <li>
+      <a href="modules.html#m3">Module 3: HIPAA, EMTALA, ADA</a>
+    </li>
+    <li>
+      <a href="modules.html#m4">Module 4: Public vs. private spaces</a>
+    </li>
+    <li class="divider"></li>
+    <li class="dropdown-header">Unit 2: Respond as a team</li>
+    <li>
+      <a href="modules.html#m5">Module 5: Phone &amp; digital inquiries</a>
+    </li>
+    <li>
+      <a href="modules.html#m6">Module 6: Chain of command</a>
+    </li>
+    <li>
+      <a href="modules.html#m7">Module 7: In-person arrivals</a>
+    </li>
+    <li>
+      <a href="modules.html#m8">Module 8: Team drill</a>
+    </li>
+    <li class="divider"></li>
+    <li class="dropdown-header">Unit 3: Protect trust</li>
+    <li>
+      <a href="modules.html#m9">Module 9: Proactive communication</a>
+    </li>
+    <li>
+      <a href="modules.html#m10">Module 10: Trauma-informed interactions</a>
+    </li>
+    <li>
+      <a href="modules.html#m11">Module 11: Sensitive statuses</a>
+    </li>
+    <li>
+      <a href="modules.html#m12">Module 12: Capstone &amp; certification</a>
+    </li>
+  </ul>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Module 2: Judicial vs. Administrative
+Warrants</h1>
+
+</div>
+
+
+<div class="page-head no-print">
+  <p class="crumb"><a href="modules.html">Modules</a> / Unit 1: Know the law</p>
+  <h1>Module 2: Judicial vs. administrative warrants</h1>
+  <p>Estimated time: 15 minutes. This module prepares staff to identify the type of warrant presented during an encounter and to respond appropriately.</p>
+</div>
+
+<div class="progress-wrap no-print"><div class="progress-bar-paisa" id="pbar"></div></div>
+<div class="stepper no-print" id="stepper">
+  <button data-step="0">1. Scenario<small>2 min</small></button>
+  <button data-step="1">2. Lesson<small>7 min</small></button>
+  <button data-step="2">3. Practice<small>4 min</small></button>
+  <button data-step="3">4. Quick check<small>2 min</small></button>
+  <button data-step="4">Complete<small>Takeaway</small></button>
+</div>
+
+<!-- =============================== STEP 1: SCENARIO =============================== -->
+<section class="step" id="step0">
+  <h2>Scenario <span class="mins">(2 min)</span></h2>
+  <div class="scene">
+    <div class="clock">TUESDAY, 7:42 AM</div>
+    <p>You&rsquo;re at the front desk of <b>Valle Verde Community Clinic</b>. The waiting room has four patients. Two people in vests that say <em>POLICE &ndash; ICE</em> walk in.</p>
+    <p>One of them holds up a sheet of paper: <em>&ldquo;We have a warrant for Ana Morales. We know she&rsquo;s here. Which room is she in?&rdquo;</em></p>
+    <p>Ana is a patient in Exam Room 3.</p>
+  </div>
+
+  <h3>What do you do first?</h3>
+  <div class="choices" id="hookChoices">
+    <button class="choice" data-k="a">Tell them Ana is in Exam Room 3. They have a warrant, so you have to.</button>
+    <button class="choice" data-k="b">Stand in the hallway and block them from going past the front desk.</button>
+    <button class="choice" data-k="c">Stay calm, say you need to call your clinic&rsquo;s designated point of contact, and ask to see the paper.</button>
+    <button class="choice" data-k="d">Tell them Ana isn&rsquo;t a patient here.</button>
+  </div>
+  <div class="feedback" id="hookFb"></div>
+  <p class="note">Keep this scenario in mind. By the end of the module, you will know what to look for on the document the agents presented.</p>
+</section>
+
+<!-- =============================== STEP 2: LESSON =============================== -->
+<section class="step" id="step1">
+  <h2>Lesson <span class="mins">(7 min)</span></h2>
+
+  <p class="note" style="margin-top:0">Throughout this module, &ldquo;point of contact&rdquo; means the person your clinic designates to handle law enforcement encounters (see Module 6). PAISA does not serve as a point of contact or provide legal advice; each clinic relies on its own leadership and legal counsel.</p>
+
+  <h3>Not every &ldquo;warrant&rdquo; is the same</h3>
+  <p>The word <b>warrant</b> gets used for two very different documents. The key question is simple: <b>who signed it?</b></p>
+
+  <table class="compare">
+    <tr><th></th><th class="j">Judicial warrant</th><th class="a">Administrative (ICE) warrant</th></tr>
+    <tr><td>Who issues it</td><td>A court</td><td>An immigration agency (DHS / ICE)</td></tr>
+    <tr><td>Who signs it</td><td>A <b>judge</b> (a federal judge or magistrate judge)</td><td>An <b>immigration officer</b>. No judge reviews it.</td></tr>
+    <tr><td>What the top says</td><td>&ldquo;United States District Court&rdquo; and a district name</td><td>&ldquo;Department of Homeland Security&rdquo;</td></tr>
+    <tr><td>Common forms</td><td>Search and seizure warrant; arrest warrant</td><td>Form I-200 (Warrant for Arrest of Alien), Form I-205 (Warrant of Removal/Deportation)</td></tr>
+    <tr><td>Private areas of the clinic</td><td>Allows entry and search of the places listed on it</td><td>Does <b>not</b> give authority to enter private areas without consent</td></tr>
+    <tr><td>Patient records</td><td>May require the clinic to provide the records it lists</td><td>Does not require you to hand over patient information</td></tr>
+  </table>
+
+  <h3>Look closely: two training samples</h3>
+  <p>Click each <span class="hot" style="cursor:default">highlighted part</span> to see what it tells you.</p>
+  <div class="doc-row">
+    <div>
+      <div class="mockdoc" id="docJ">
+        <div class="label">TRAINING SAMPLE</div><div class="wm">TRAINING SAMPLE</div>
+        <div class="hdr"><span class="hot" data-tip="j1">UNITED STATES DISTRICT COURT<br>for the Western District of Texas</span></div>
+        <div class="ttl"><span class="hot" data-tip="j2">SEARCH AND SEIZURE WARRANT</span></div>
+        <p>To any authorized law enforcement officer: An application has been made for the search of the following property:</p>
+        <p><span class="hot" data-tip="j3">Valle Verde Community Clinic, 120 Main St., records office only</span></p>
+        <p>YOU ARE COMMANDED to execute this warrant <span class="hot" data-tip="j4">on or before December 20, 2026</span>.</p>
+        <div class="sigline"><span class="hot" data-tip="j5">Hon. R. Delgado, United States Magistrate Judge</span></div>
+      </div>
+      <div class="callout" id="tipJ"><b>Judicial warrant.</b> Click a highlighted part.</div>
+    </div>
+    <div>
+      <div class="mockdoc" id="docA">
+        <div class="label">TRAINING SAMPLE</div><div class="wm">TRAINING SAMPLE</div>
+        <div class="hdr"><span class="hot" data-tip="a1">U.S. DEPARTMENT OF HOMELAND SECURITY</span></div>
+        <div class="ttl"><span class="hot" data-tip="a2">WARRANT FOR ARREST OF ALIEN</span></div>
+        <p style="font-size:12px;text-align:right"><span class="hot" data-tip="a3">Form I-200</span></p>
+        <p>To any immigration officer: You are commanded to arrest and take into custody <b>Ana Morales</b> for removal proceedings.</p>
+        <p><span class="hot" data-tip="a4">(No court, no address, no places to search)</span></p>
+        <div class="sigline"><span class="hot" data-tip="a5">Signature of Authorized Immigration Officer</span></div>
+      </div>
+      <div class="callout" id="tipA"><b>Administrative warrant.</b> Click a highlighted part.</div>
+    </div>
+  </div>
+
+  <h3>Public vs. private areas</h3>
+  <div class="card-grid">
+    <div class="pcard"><h4 style="color:var(--slate)">Public areas</h4>Places anyone can walk into: the parking lot, waiting room, and lobby. Agents can be in these areas without a warrant.</div>
+    <div class="pcard"><h4 style="color:var(--red)">Private areas</h4>Places only patients and staff can go: exam rooms, labs, offices, and records rooms. Agents need a <b>judicial warrant</b> or <b>consent</b> to enter.</div>
+    <div class="pcard"><h4>Make it clear</h4>Label private areas with signs like &ldquo;Staff and patients only.&rdquo; Your clinic&rsquo;s protocol (Module 6) names who can give or refuse consent.</div>
+  </div>
+
+  <h3>Patient information</h3>
+  <p>Staff can decline to give patient information to law enforcement unless there is a judicial warrant or court order. HIPAA allows a clinic to disclose records to comply with a court order or court-ordered warrant, but that decision belongs to your clinic&rsquo;s <b>designated point of contact and its legal counsel</b>, not the person at the front desk.</p>
+  <p><b>Phone calls and emails are never warrants.</b> If someone calls asking whether a patient is here, don&rsquo;t confirm or deny. Take their name, agency, and number, and pass it to your point of contact. (Module 5 covers this in depth.)</p>
+
+  <h3>What you should never do</h3>
+  <div class="card-grid">
+    <div class="pcard"><h4>Don&rsquo;t physically block</h4>Don&rsquo;t touch or physically obstruct agents, even if you believe the paper isn&rsquo;t valid.</div>
+    <div class="pcard"><h4>Don&rsquo;t lie</h4>You can say &ldquo;I can&rsquo;t share patient information,&rdquo; but don&rsquo;t give false information.</div>
+    <div class="pcard"><h4>Don&rsquo;t hide or destroy records</h4>Protect records by following the protocol, not by removing them.</div>
+  </div>
+
+  <p class="disclaimer"><b>A note on change:</b> In 2025, ICE claimed in an internal memo that Form I-205 lets officers enter <i>homes</i>. Legal experts dispute this, and it doesn&rsquo;t change your role: check the signature, don&rsquo;t consent, don&rsquo;t obstruct, and call your point of contact.</p>
+
+  <h3>Your 4-step check</h3>
+  <div class="four-steps">
+    <div><b>Stay calm</b>Greet them politely and call your clinic&rsquo;s designated point of contact.</div>
+    <div><b>Ask for the paper</b>&ldquo;May I see the document?&rdquo; Read it; don&rsquo;t sign anything.</div>
+    <div><b>Check who signed</b>Judge + court = judicial. Immigration officer + DHS = administrative.</div>
+    <div><b>No judge, no consent</b>Say: &ldquo;I don&rsquo;t consent to entry into private areas.&rdquo; Your point of contact takes it from there.</div>
+  </div>
+</section>
+
+<!-- =============================== STEP 3: PRACTICE =============================== -->
+<section class="step" id="step2">
+  <h2>Practice <span class="mins">(4 min)</span></h2>
+
+  <div class="activity">
+    <h3>Activity A &middot; Sort it</h3>
+    <p>Six things show up at Valle Verde this month. What is each one?</p>
+    <div id="sortWrap"></div>
+    <p>Score: <span class="score" id="sortScore">0 / 6</span></p>
+  </div>
+
+  <div class="activity">
+    <h3>Activity B &middot; Spot the clues</h3>
+    <p>This paper was handed to you at the front desk. Find the <b>3 clues</b> that show it is an <b>administrative</b> warrant, not a judicial one. Some highlighted parts are not clues.</p>
+    <div class="mockdoc" style="max-width:640px" id="spotDoc">
+      <div class="label">TRAINING SAMPLE</div><div class="wm">TRAINING SAMPLE</div>
+      <div class="hdr"><span class="hot" data-c="1">U.S. DEPARTMENT OF HOMELAND SECURITY</span></div>
+      <div class="ttl">WARRANT OF REMOVAL/DEPORTATION</div>
+      <p style="text-align:right;font-size:12px"><span class="hot" data-c="1">Form I-205</span></p>
+      <p>To any officer of the United States Immigration and Customs Enforcement: <span class="hot" data-c="0">Luis Herrera</span>, a citizen of <span class="hot" data-c="0">Guatemala</span>, is subject to removal.</p>
+      <p>Dated <span class="hot" data-c="0">December 3, 2026</span> at San Antonio, Texas.</p>
+      <div class="sigline"><span class="hot" data-c="1">Signature of Authorized Immigration Officer &ndash; Field Office Director</span></div>
+    </div>
+    <div class="callout" id="spotFb">Clues found: <b id="spotN">0</b> / 3</div>
+  </div>
+
+  <div class="activity">
+    <h3>Activity C &middot; Map the clinic</h3>
+    <p>Mark each part of Valle Verde as <b>Public</b> or <b>Private</b>, then check your answers.</p>
+    <div class="spaces" id="spaceWrap"></div>
+    <p style="margin-top:16px"><button class="btn-paisa" id="checkSpaces">Check my map</button> &nbsp; <span class="score" id="spaceScore"></span></p>
+  </div>
+</section>
+
+<!-- =============================== STEP 4: QUICK CHECK =============================== -->
+<section class="step" id="step3">
+  <h2>Quick check <span class="mins">(2 min)</span></h2>
+  <p>Answer all five. You need <b>4 out of 5 (80%)</b> to complete the module.</p>
+  <div id="quizWrap"></div>
+  <p><button class="btn-paisa" id="submitQuiz">Submit answers</button> &nbsp; <span class="score" id="quizScore"></span></p>
+  <div class="feedback" id="quizFb"></div>
+</section>
+
+<!-- =============================== COMPLETE =============================== -->
+<section class="step" id="step4">
+  <h2>Module complete</h2>
+  <div class="badge-done" id="badge">
+    <div class="seal">PAISA</div>
+    <h3 style="margin:0">Module 2: Judicial vs. Administrative Warrants</h3>
+    <p id="badgeText" style="margin-top:8px"></p>
+  </div>
+
+  <h3>Back to the scenario</h3>
+  <div class="scene" style="font-size:17px">
+    <p>The paper the agents held up said <em>&ldquo;Department of Homeland Security,&rdquo; Form I-200</em>, signed by an immigration officer. That&rsquo;s an <b>administrative</b> warrant.</p>
+    <p>So: you stay calm, call your point of contact, don&rsquo;t confirm whether Ana is a patient, and say &ldquo;I don&rsquo;t consent to entry into private areas.&rdquo; You don&rsquo;t block anyone or lie. Your clinic&rsquo;s point of contact and its legal counsel handle the rest.</p>
+  </div>
+
+  <h3>Takeaway card</h3>
+  <p>Print this card and keep it near the front desk.</p>
+  <div class="four-steps">
+    <div><b>Stay calm</b>Greet them politely and call your clinic&rsquo;s designated point of contact.</div>
+    <div><b>Ask for the paper</b>&ldquo;May I see the document?&rdquo; Read it; don&rsquo;t sign anything.</div>
+    <div><b>Check who signed</b>Judge + court = judicial. Immigration officer + DHS = administrative.</div>
+    <div><b>No judge, no consent</b>&ldquo;I don&rsquo;t consent to entry into private areas.&rdquo; Phone and email requests go to your point of contact.</div>
+  </div>
+  <h3>Phrases for patients</h3>
+  <p>These phrases may help reassure patients. Use only the statements your clinic&rsquo;s protocol permits.</p>
+  <table class="phrases">
+    <tr><td>You don&rsquo;t have to answer questions about your immigration status.</td><td lang="es">No tiene que contestar preguntas sobre su estatus migratorio.</td></tr>
+    <tr><td>We don&rsquo;t share your information without a court order.</td><td lang="es">No compartimos su informaci&oacute;n sin una orden de un juez.</td></tr>
+    <tr><td>You can still get care here.</td><td lang="es">Usted puede seguir recibiendo atenci&oacute;n aqu&iacute;.</td></tr>
+  </table>
+  <p class="no-print">
+    <button class="btn-paisa" onclick="window.print()">Print takeaway card</button> &nbsp;
+    <a class="btn-paisa ghost" href="modules.html">Back to all modules</a>
+  </p>
+  <p class="disclaimer no-print">Next up: <b>Module 3 &middot; Patient protections: HIPAA, EMTALA, ADA</b> (coming soon).</p>
+</section>
+
+<div class="step-nav no-print">
+  <button class="btn-paisa ghost" id="backBtn">&larr; Back</button>
+  <button class="btn-paisa" id="nextBtn">Next &rarr;</button>
+</div>
+
+<script>
+(function () {
+  var cur = 0, N = 5, done = {}, passed = false, quizScore = null;
+  var steps = document.querySelectorAll('.step');
+  var tabs = document.querySelectorAll('#stepper button');
+
+  function show(i) {
+    if (i === 4 && !passed) i = 3;
+    cur = i;
+    steps.forEach(function (s, k) { s.classList.toggle('show', k === i); s.classList.toggle('print-me', k === 4); });
+    tabs.forEach(function (t, k) { t.classList.toggle('active', k === i); t.classList.toggle('done', !!done[k]); });
+    document.getElementById('pbar').style.width = (i / (N - 1) * 100) + '%';
+    document.getElementById('backBtn').style.visibility = i === 0 ? 'hidden' : 'visible';
+    var nb = document.getElementById('nextBtn');
+    nb.style.visibility = i >= 3 ? 'hidden' : 'visible';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { show(+t.dataset.step); }); });
+  document.getElementById('nextBtn').onclick = function () { done[cur] = true; show(Math.min(cur + 1, N - 1)); };
+  document.getElementById('backBtn').onclick = function () { show(Math.max(cur - 1, 0)); };
+
+  // ---------- Step 1: scenario hook
+  var hookFb = {
+    a: ['bad', 'Not yet. You don&rsquo;t know what kind of warrant it is. Many &ldquo;warrants&rdquo; are not signed by a judge, and confirming a patient is here shares their information.'],
+    b: ['bad', 'Never physically block or touch agents. It can put you and your patients in danger and can lead to charges. Your protection is the protocol, not your body.'],
+    c: ['good', 'Yes! Calling your point of contact and asking to see the document buys time and keeps everyone safe. Next, you&rsquo;ll learn exactly what to look for on that paper.'],
+    d: ['bad', 'Don&rsquo;t lie to agents. You can say &ldquo;I can&rsquo;t share patient information,&rdquo; which protects Ana without giving false information.']
+  };
+  document.querySelectorAll('#hookChoices .choice').forEach(function (b) {
+    b.onclick = function () {
+      document.querySelectorAll('#hookChoices .choice').forEach(function (x) { x.classList.remove('right', 'wrong'); });
+      var f = hookFb[b.dataset.k];
+      b.classList.add(f[0] === 'good' ? 'right' : 'wrong');
+      var el = document.getElementById('hookFb');
+      el.className = 'feedback show ' + f[0]; el.innerHTML = f[1];
+    };
+  });
+
+  // ---------- Step 2: annotated documents
+  var tips = {
+    j1: '<b>A court.</b> Judicial warrants come from a court, like a U.S. District Court, and name the district.',
+    j2: '<b>The type of warrant.</b> This one allows a search of a specific place.',
+    j3: '<b>The exact place.</b> It only covers what&rsquo;s listed: here, the records office. Not the exam rooms.',
+    j4: '<b>A deadline.</b> Judicial warrants must be used by a certain date. Check that it hasn&rsquo;t expired.',
+    j5: '<b>A judge&rsquo;s signature.</b> This is the most important clue: a judge or magistrate judge signed it.',
+    a1: '<b>An agency, not a court.</b> &ldquo;Department of Homeland Security&rdquo; at the top means the agency itself issued it.',
+    a2: '<b>An arrest of a person.</b> It names a person to arrest, not a place agents may search.',
+    a3: '<b>The form number.</b> Forms I-200 and I-205 are administrative ICE warrants.',
+    a4: '<b>What&rsquo;s missing.</b> No court and no places to search. It does not give authority to enter private areas.',
+    a5: '<b>An immigration officer signed it.</b> No judge reviewed this document.'
+  };
+  document.querySelectorAll('[data-tip]').forEach(function (h) {
+    h.onclick = function () {
+      var box = h.dataset.tip[0] === 'j' ? 'tipJ' : 'tipA';
+      document.getElementById(box).innerHTML = tips[h.dataset.tip];
+      h.classList.add('found');
+    };
+  });
+
+  // ---------- Step 3A: sorting
+  var cards = [
+    { t: 'A paper signed by &ldquo;U.S. Magistrate Judge,&rdquo; from the &ldquo;United States District Court,&rdquo; allowing a search of the clinic&rsquo;s records office.', a: 'J', w: 'Signed by a judge and issued by a court: judicial.' },
+    { t: 'A Form I-200, &ldquo;Warrant for Arrest of Alien,&rdquo; signed by a Supervisory Deportation Officer.', a: 'A', w: 'Form I-200 signed by an immigration officer: administrative.' },
+    { t: 'A phone call: &ldquo;This is Agent Ruiz with ICE. Can you confirm if Maria L&oacute;pez has an appointment today?&rdquo;', a: 'N', w: 'A phone call is never a warrant. Don&rsquo;t confirm or deny; take their details and pass them to your point of contact.' },
+    { t: 'A Form I-205, &ldquo;Warrant of Removal/Deportation,&rdquo; with Department of Homeland Security at the top.', a: 'A', w: 'Form I-205 from DHS: administrative.' },
+    { t: 'An email from a government address asking for a list of all patients seen last week.', a: 'N', w: 'A written request is not a warrant. Send it to your clinic&rsquo;s point of contact; don&rsquo;t reply with information.' },
+    { t: 'A &ldquo;Search and Seizure Warrant&rdquo; signed by a U.S. District Judge, listing the clinic&rsquo;s address and specific files.', a: 'J', w: 'Signed by a judge and lists specific places and files: judicial.' }
+  ];
+  var labels = { J: 'Judicial warrant', A: 'Administrative warrant', N: 'Not a warrant' };
+  var sortWrap = document.getElementById('sortWrap'), sortAns = {};
+  cards.forEach(function (c, i) {
+    var d = document.createElement('div'); d.className = 'sort-card';
+    d.innerHTML = '<div>' + (i + 1) + '. ' + c.t + '</div><div class="opts"></div><div class="why"></div>';
+    ['J', 'A', 'N'].forEach(function (k) {
+      var b = document.createElement('button'); b.innerHTML = labels[k];
+      b.onclick = function () {
+        sortAns[i] = (k === c.a);
+        d.classList.remove('right', 'wrong'); d.classList.add(k === c.a ? 'right' : 'wrong');
+        d.querySelector('.why').innerHTML = (k === c.a ? '&#10003; Correct. ' : '&#10007; Not quite. ') + c.w;
+        var s = 0; for (var q in sortAns) if (sortAns[q]) s++;
+        document.getElementById('sortScore').textContent = s + ' / 6';
+      };
+      d.querySelector('.opts').appendChild(b);
+    });
+    sortWrap.appendChild(d);
+  });
+
+  // ---------- Step 3B: spot the clues
+  var found = 0;
+  document.querySelectorAll('#spotDoc .hot').forEach(function (h) {
+    h.onclick = function () {
+      if (h.classList.contains('found') || h.classList.contains('miss')) return;
+      if (h.dataset.c === '1') {
+        h.classList.add('found'); found++;
+        document.getElementById('spotN').textContent = found;
+        if (found === 3) document.getElementById('spotFb').innerHTML = '<b>All 3 found!</b> DHS at the top, an I-205 form number, and an immigration officer&rsquo;s signature: this is administrative. A name, a country, and a date show up on both kinds of warrants, so they don&rsquo;t tell you anything.';
+      } else {
+        h.classList.add('miss');
+        if (found === 3) return;
+        var cnt = document.getElementById('spotFb');
+        cnt.innerHTML = 'Clues found: <b id="spotN">' + found + '</b> / 3 &nbsp;&middot;&nbsp; That one isn&rsquo;t a clue: names, countries and dates appear on both kinds of warrants.';
+      }
+    };
+  });
+
+  // ---------- Step 3C: map the clinic
+  var spaces = [
+    ['Parking lot', 'pub', 'Open to anyone: public.'],
+    ['Waiting room', 'pub', 'Anyone can walk in: public.'],
+    ['Front desk lobby', 'pub', 'Open to the public; the area behind the desk is not.'],
+    ['Exam rooms', 'pri', 'Only patients and staff: private.'],
+    ['Lab', 'pri', 'Staff only: private.'],
+    ['Records office', 'pri', 'Holds patient information: private.'],
+    ['Staff break room', 'pri', 'Staff only: private.'],
+    ['Hallway past the &ldquo;Staff &amp; patients only&rdquo; door', 'pri', 'Signs mark it as restricted: private.']
+  ];
+  var spaceWrap = document.getElementById('spaceWrap'), spaceSel = {};
+  spaces.forEach(function (sp, i) {
+    var d = document.createElement('div'); d.className = 'space';
+    d.innerHTML = '<div class="nm">' + sp[0] + '</div><div class="tog"><button data-v="pub">Public</button><button data-v="pri">Private</button></div><div class="why"></div>';
+    d.querySelectorAll('.tog button').forEach(function (b) {
+      b.onclick = function () {
+        spaceSel[i] = b.dataset.v;
+        d.querySelectorAll('.tog button').forEach(function (x) { x.className = ''; });
+        b.className = b.dataset.v === 'pub' ? 'sel-pub' : 'sel-pri';
+        d.classList.remove('right', 'wrong');
+      };
+    });
+    spaceWrap.appendChild(d);
+  });
+  document.getElementById('checkSpaces').onclick = function () {
+    var s = 0;
+    spaceWrap.querySelectorAll('.space').forEach(function (d, i) {
+      d.classList.remove('right', 'wrong');
+      if (!spaceSel[i]) return;
+      var ok = spaceSel[i] === spaces[i][1]; if (ok) s++;
+      d.classList.add(ok ? 'right' : 'wrong');
+      d.querySelector('.why').innerHTML = (ok ? '&#10003; ' : '&#10007; ') + spaces[i][2];
+    });
+    document.getElementById('spaceScore').textContent = s + ' / 8';
+  };
+
+  // ---------- Step 4: quick check
+  var qs = [
+    { q: 'Who signs a judicial warrant?', o: ['An ICE field office director', 'A judge', 'Any police officer', 'The clinic manager'], a: 1,
+      e: 'Judicial warrants are signed by a judge or magistrate judge and issued by a court.' },
+    { q: 'A paper says &ldquo;Department of Homeland Security,&rdquo; Form I-200, and is signed by an &ldquo;Authorized Immigration Officer.&rdquo; What is it?', o: ['A judicial warrant', 'A court order', 'An administrative warrant', 'A subpoena from a judge'], a: 2,
+      e: 'DHS at the top, an I-200 form, and an immigration officer&rsquo;s signature mean it&rsquo;s administrative.' },
+    { q: 'Agents show only an administrative warrant and ask to go into Exam Room 3. What do you do?', o: ['Walk them to Exam Room 3', 'Stand in the doorway so they can&rsquo;t pass', 'Say &ldquo;I don&rsquo;t consent to entry into private areas&rdquo; and call your point of contact', 'Tell them the patient left'], a: 2,
+      e: 'An administrative warrant doesn&rsquo;t give authority to enter private areas without consent. State that you don&rsquo;t consent, don&rsquo;t obstruct, and call your point of contact.' },
+    { q: 'Someone calls saying they&rsquo;re from ICE and asks if a patient has an appointment today. You should:', o: ['Confirm the appointment time', 'Say the patient doesn&rsquo;t come here', 'Not confirm or deny; take their name, agency and number for your point of contact', 'Hang up and ignore it'], a: 2,
+      e: 'A phone call is not a warrant. Don&rsquo;t confirm or deny; pass the details to your point of contact so it&rsquo;s handled and documented.' },
+    { q: 'Which area of the clinic is usually public?', o: ['The waiting room', 'An exam room', 'The records office', 'The staff break room'], a: 0,
+      e: 'Areas anyone can walk into, like the waiting room, are public. Exam rooms, records and staff spaces are private.' }
+  ];
+  var qw = document.getElementById('quizWrap');
+  qs.forEach(function (q, i) {
+    var d = document.createElement('div'); d.className = 'quiz-q';
+    var h = '<b>' + (i + 1) + '. ' + q.q + '</b>';
+    q.o.forEach(function (o, j) { h += '<label><input type="radio" name="q' + i + '" value="' + j + '"> ' + o + '</label>'; });
+    h += '<div class="exp">' + q.e + '</div>';
+    d.innerHTML = h; qw.appendChild(d);
+  });
+  document.getElementById('submitQuiz').onclick = function () {
+    var s = 0, answered = 0;
+    qw.querySelectorAll('.quiz-q').forEach(function (d, i) {
+      var sel = d.querySelector('input:checked');
+      d.querySelectorAll('label').forEach(function (l) { l.classList.remove('right', 'wrong'); });
+      if (sel) { answered++; if (+sel.value === qs[i].a) s++; else sel.parentNode.classList.add('wrong'); }
+      d.querySelectorAll('label')[qs[i].a].classList.add('right');
+      d.classList.add('graded');
+    });
+    var fb = document.getElementById('quizFb');
+    if (answered < 5) { fb.className = 'feedback show bad'; fb.innerHTML = 'Please answer all five questions.'; return; }
+    quizScore = s;
+    document.getElementById('quizScore').textContent = s + ' / 5';
+    if (s >= 4) {
+      passed = true; done[3] = true;
+      fb.className = 'feedback show good';
+      fb.innerHTML = '<b>You passed!</b> <button class="btn-paisa" style="margin-left:10px" id="toDone">See your takeaway &rarr;</button>';
+      document.getElementById('toDone').onclick = function () { done[4] = true; show(4); };
+      document.getElementById('badgeText').innerHTML = 'Quick check score: <b>' + s + ' / 5</b> &middot; Completed ' + new Date().toLocaleDateString();
+    } else {
+      fb.className = 'feedback show bad';
+      fb.innerHTML = 'You scored ' + s + ' / 5. Review the explanations above, change your answers, and submit again.';
+    }
+  };
+
+  show(0);
+})();
+</script>
+
+<footer class="paisa-footer">
+  <p><strong>P.A.I.S.A.</strong> &middot; Patient Advocacy &amp; Information Sanctuary Accreditation &middot; Created by Zaid Torres Salinas</p>
+  <p class="small">This site provides educational training content and does not constitute legal advice. Laws and enforcement policies change; confirm any real situation with your designated point of contact and legal counsel. Last updated December 2026.</p>
+</footer>
+<script>
+// Clicking "Modules" in the navbar opens the Modules page (on desktop);
+// hovering shows the dropdown list.
+document.querySelectorAll('.navbar .dropdown-toggle').forEach(function (a) {
+  if (a.textContent.trim().indexOf('Modules') === 0) {
+    a.setAttribute('href', 'modules.html');
+    a.addEventListener('click', function (e) {
+      if (window.innerWidth >= 768) {
+        e.stopPropagation();
+        window.location.href = 'modules.html';
+      }
+    });
+  }
+});
+</script>
+
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+
+
+</body>
+</html>

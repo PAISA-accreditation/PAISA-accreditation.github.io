@@ -1,0 +1,51 @@
+name: "PAISA"
+output_dir: "."
+navbar:
+  title: "P.A.I.S.A."
+  left:
+    - text: "Home"
+      href: index.html
+    - text: "Why now"
+      href: why_now.html
+    - text: "Modules"
+      menu:
+        - text: "All modules"
+          href: modules.html
+        - text: "---------"
+        - text: "Unit 1: Know the law"
+        - text: "Module 1: Why PAISA"
+          href: modules.html#m1
+        - text: "Module 2: Judicial vs. administrative warrants"
+          href: module2.html
+        - text: "Module 3: HIPAA, EMTALA, ADA"
+          href: modules.html#m3
+        - text: "Module 4: Public vs. private spaces"
+          href: modules.html#m4
+        - text: "---------"
+        - text: "Unit 2: Respond as a team"
+        - text: "Module 5: Phone & digital inquiries"
+          href: modules.html#m5
+        - text: "Module 6: Chain of command"
+          href: modules.html#m6
+        - text: "Module 7: In-person arrivals"
+          href: modules.html#m7
+        - text: "Module 8: Team drill"
+          href: modules.html#m8
+        - text: "---------"
+        - text: "Unit 3: Protect trust"
+        - text: "Module 9: Proactive communication"
+          href: modules.html#m9
+        - text: "Module 10: Trauma-informed interactions"
+          href: modules.html#m10
+        - text: "Module 11: Sensitive statuses"
+          href: modules.html#m11
+        - text: "Module 12: Capstone & certification"
+          href: modules.html#m12
+output:
+  html_document:
+    theme: flatly
+    mathjax: null
+    css: styles.css
+    includes:
+      in_header: header.html
+      after_body: footer.html
