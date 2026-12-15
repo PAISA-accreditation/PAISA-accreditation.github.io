@@ -305,7 +305,7 @@ $(document).ready(function () {
       <a href="modules.html#m11">Module 11: Sensitive statuses</a>
     </li>
     <li>
-      <a href="modules.html#m12">Module 12: Capstone &amp; certification</a>
+      <a href="module12.html">Module 12: Capstone &amp; certification</a>
     </li>
   </ul>
 </li>
@@ -333,15 +333,20 @@ $(document).ready(function () {
 
 
 <style>
-  .gen-wrap { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; align-items: start; margin-top: 10px; }
+  .gen-tabs { display: flex; gap: 8px; margin: 18px 0 4px; flex-wrap: wrap; }
+  .gen-tabs button { border: 2px solid var(--line); background: #fff; border-radius: 6px; padding: 8px 16px; font-family: "Outfit", sans-serif; font-weight: 600; font-size: 15px; }
+  .gen-tabs button.on { border-color: var(--red); background: var(--red); color: var(--cream); }
+  .gen-wrap { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; align-items: start; margin-top: 14px; }
   @media (max-width: 900px) { .gen-wrap { grid-template-columns: 1fr; } }
   .gen-form { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 22px; }
   .gen-form label { display: block; font-family: "Outfit", sans-serif; font-weight: 600; font-size: 15px; margin: 14px 0 6px; }
-  .gen-form label:first-of-type { margin-top: 0; }
-  .gen-form input { width: 100%; box-sizing: border-box; font-size: 16px; padding: 9px 12px; border: 2px solid var(--line); border-radius: 6px; }
-  .gen-form input:focus { outline: none; border-color: var(--red); }
-  .gen-form .btn-paisa { width: 100%; margin-top: 20px; text-align: center; }
-  .gen-form .hint { font-size: 13px; color: var(--muted); margin-top: 10px; }
+  .gen-form .first { margin-top: 0; }
+  .gen-form input, .gen-form textarea { width: 100%; box-sizing: border-box; font-size: 16px; padding: 9px 12px; border: 2px solid var(--line); border-radius: 6px; }
+  .gen-form textarea { min-height: 96px; font-size: 14px; font-family: ui-monospace, Menlo, monospace; resize: vertical; }
+  .gen-form input:focus, .gen-form textarea:focus { outline: none; border-color: var(--red); }
+  .gen-form .btn-paisa { width: 100%; margin-top: 18px; text-align: center; }
+  .gen-form .small-btn { width: auto; margin-top: 8px; padding: 6px 14px; font-size: 14px; }
+  .gen-form .hint { font-size: 13px; color: var(--muted); margin-top: 8px; }
   .preview-box { width: 100%; overflow: hidden; }
   .scaler { transform-origin: top left; }
   #printArea { display: none; }
@@ -350,11 +355,12 @@ $(document).ready(function () {
   .cert { position: relative; width: 1056px; height: 816px; box-sizing: border-box; background: #B9312F; padding: 22px;
     font-family: "Work Sans", Arial, sans-serif; color: #373636; box-shadow: 0 10px 30px rgba(0,0,0,.15); }
   .cert * { box-sizing: border-box; }
-  .c-paper { width: 100%; height: 100%; background: #FBF8F2; padding: 14px; }
+  .c-paper { position: relative; width: 100%; height: 100%; background: #FBF8F2; padding: 14px; }
   .c-rule1 { width: 100%; height: 100%; border: 1.5px solid #9C8333; padding: 5px; }
-  .c-rule2 { width: 100%; height: 100%; border: 1px solid #9C8333; padding: 28px 58px 24px; display: flex; flex-direction: column;
+  .c-rule2 { position: relative; width: 100%; height: 100%; border: 1px solid #9C8333; padding: 28px 58px 24px; display: flex; flex-direction: column;
     justify-content: space-between; text-align: center; }
   .c-rule2 > div { width: 100%; display: flex; flex-direction: column; gap: 6px; }
+  .c-rule2 > .c-qr, .c-rule2 > .c-asof { width: auto; display: block; }
   .c-seal { display: block; margin: 0 auto 6px; }
   .nw { white-space: nowrap; }
   .c-kicker { font-size: 15px; font-weight: 600; letter-spacing: 5px; color: #9E2826; }
@@ -376,6 +382,19 @@ $(document).ready(function () {
   .c-watermark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
   .c-watermark span { transform: rotate(-24deg); font-family: Anton, Impact, sans-serif; font-size: 150px; letter-spacing: 16px;
     color: rgba(185, 49, 47, .13); white-space: nowrap; }
+  /* staff ID microprint in the red border */
+  .mp { position: absolute; overflow: hidden; white-space: nowrap; color: #F3D9D7; font-size: 7.5px; letter-spacing: .6px;
+    font-family: "Work Sans", Arial, sans-serif; line-height: 22px; height: 22px; }
+  .mp-top { top: 0; left: 22px; right: 22px; }
+  .mp-bot { bottom: 0; left: 22px; right: 22px; }
+  .mp-left { top: 22px; left: 0; width: 772px; transform-origin: 0 0; transform: translateY(772px) rotate(-90deg); }
+  .mp-right { top: 22px; left: 1034px; width: 772px; transform-origin: 0 0; transform: translateX(22px) rotate(90deg); }
+  /* QR code */
+  .c-qr { position: absolute; top: 20px; left: 22px; width: 84px; text-align: center; }
+  .c-qr .box { width: 84px; height: 84px; background: #fff; padding: 4px; border: 1px solid #D9CFC2; }
+  .c-qr .box svg { display: block; width: 100%; height: 100%; }
+  .c-qr .cap { font-size: 9.5px; letter-spacing: 1px; color: #5C5858; margin-top: 4px; text-transform: uppercase; }
+  .c-asof { position: absolute; top: 24px; right: 22px; font-size: 10.5px; letter-spacing: 1px; color: #6E6A68; text-align: right; line-height: 1.5; }
 
   @media print {
     @page { size: letter landscape; margin: 0; }
@@ -384,7 +403,6 @@ $(document).ready(function () {
     #printArea { display: block !important; }
     .cert { box-shadow: none !important; page-break-inside: avoid; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    /* undo the site's black-and-white print defaults for the certificate */
     .cert { background: #B9312F !important; }
     .cert .c-paper { background: #FBF8F2 !important; }
     .cert, .cert * { color: #373636 !important; }
@@ -392,8 +410,10 @@ $(document).ready(function () {
     .cert .c-paisa { color: #B9312F !important; }
     .cert .c-sub { color: #7A6200 !important; }
     .cert .c-clinic, .cert .c-sig { color: #2B2A2A !important; }
-    .cert .c-req, .cert .c-lab { color: #5C5858 !important; }
-    .cert .c-no { color: #6E6A68 !important; }
+    .cert .c-req, .cert .c-lab, .cert .c-qr .cap { color: #5C5858 !important; }
+    .cert .c-no, .cert .c-asof { color: #6E6A68 !important; }
+    .cert .mp { color: #F3D9D7 !important; }
+    .cert .c-qr .box { background: #fff !important; }
     .cert .c-watermark span { color: rgba(185, 49, 47, .13) !important; }
     .cert .c-seal polygon { fill: #B9312F !important; }
     .cert .c-seal text { fill: #FBF8F2 !important; }
@@ -402,27 +422,60 @@ $(document).ready(function () {
 
 <div class="page-head">
   <h1>Certificate demo</h1>
-  <p>This demonstration shows how a PAISA certificate is generated once a clinic completes all accreditation requirements. Certificates created on this page are marked as samples and do not represent actual accreditation.</p>
+  <p>This demonstration shows the two certificates PAISA issues: a certificate of completion for each staff member, and a certificate of accreditation for the clinic once every staff member has completed training. Certificates created on this page are marked as samples and do not represent actual accreditation.</p>
+</div>
+
+<div class="gen-tabs" role="tablist">
+  <button type="button" id="tabClinic" class="on" role="tab" aria-selected="true">Clinic accreditation</button>
+  <button type="button" id="tabStaff" role="tab" aria-selected="false">Staff completion</button>
 </div>
 
 <div class="gen-wrap">
-  <form class="gen-form" id="genForm" autocomplete="off">
-    <label for="fClinic">Clinic name</label>
-    <input id="fClinic" maxlength="70" value="Valle Verde Community Clinic">
-    <label for="fIssued">Date issued</label>
-    <input id="fIssued" maxlength="24" value="January 2027">
-    <label for="fValid">Valid through</label>
-    <input id="fValid" maxlength="24" value="January 2028">
-    <label for="fNo">Certificate number</label>
-    <input id="fNo" maxlength="24" value="PAISA-2027-001">
-    <button type="button" class="btn-paisa" id="fPrint">Print or save as PDF</button>
-    <p class="hint">In the print window, choose &ldquo;Save as PDF&rdquo; and turn on background graphics if the colors are missing.</p>
-  </form>
+  <div>
+    <form class="gen-form" id="formClinic" autocomplete="off">
+      <label class="first" for="fClinic">Clinic name</label>
+      <input id="fClinic" maxlength="70" value="Valle Verde Community Clinic">
+      <label for="fIssued">Date issued</label>
+      <input id="fIssued" maxlength="24" value="January 2027">
+      <label for="fValid">Valid through</label>
+      <input id="fValid" maxlength="24" value="January 2028">
+      <label for="fNo">Certificate number</label>
+      <input id="fNo" maxlength="24" value="PAISA-2027-001">
+      <label for="fIds">Staff IDs</label>
+      <textarea id="fIds">VV-0142, VV-0157, VV-0163, VV-0171, VV-0178, VV-0185, VV-0190, VV-0196</textarea>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+        <input id="fCount" type="number" min="1" max="500" value="8" aria-label="Number of staff" style="width:84px">
+        <button type="button" class="btn-paisa ghost small-btn" id="fGen" style="margin-top:0">Generate sample IDs</button>
+      </div>
+      <p class="hint">Each staff ID matches one staff completion certificate. The IDs are printed in fine type around the red border, as of the issue date. The QR code links to the clinic&rsquo;s public verification page.</p>
+      <button type="button" class="btn-paisa" id="printClinic">Print or save as PDF</button>
+    </form>
+
+    <form class="gen-form" id="formStaff" autocomplete="off" style="display:none">
+      <label class="first" for="sName">Staff member name</label>
+      <input id="sName" maxlength="50" value="Maria Gonzalez">
+      <label for="sId">Staff ID</label>
+      <input id="sId" maxlength="16" value="VV-0142">
+      <label for="sClinic">Clinic</label>
+      <input id="sClinic" maxlength="70" value="Valle Verde Community Clinic">
+      <label for="sDate">Date completed</label>
+      <input id="sDate" maxlength="24" value="December 2026">
+      <p class="hint">Each staff member receives this certificate after completing all 12 modules. The clinic submits these with its application for accreditation.</p>
+      <button type="button" class="btn-paisa" id="printStaff">Print or save as PDF</button>
+    </form>
+    <p class="hint" style="margin-top:10px">In the print window, choose &ldquo;Save as PDF&rdquo; and turn on background graphics if the colors are missing.</p>
+  </div>
 
   <div class="preview-box" id="previewBox">
     <div class="scaler" id="scaler">
-      <div class="cert" id="cert">
+
+      <!-- clinic accreditation certificate -->
+      <div class="cert" id="certClinic">
+        <div class="mp mp-top" id="mpTop"></div><div class="mp mp-bot" id="mpBot"></div>
+        <div class="mp mp-left" id="mpLeft"></div><div class="mp mp-right" id="mpRight"></div>
         <div class="c-paper"><div class="c-rule1"><div class="c-rule2">
+          <div class="c-qr"><div class="box" id="qrBox"></div><div class="cap">Scan to verify</div></div>
+          <div class="c-asof">Staff listed as of<br><span id="oAsOf">January 2027</span></div>
           <div>
             <svg width="112" height="112" class="c-seal" viewBox="0 0 140 140" role="img" aria-label="PAISA seal">
 <polygon points="138.0,70.0 131.8,75.4 137.0,81.8 129.9,86.0 133.9,93.3 126.2,96.2 128.9,104.0 120.8,105.6 122.1,113.7 113.8,113.8 113.7,122.1 105.6,120.8 104.0,128.9 96.2,126.2 93.3,133.9 86.0,129.9 81.8,137.0 75.4,131.8 70.0,138.0 64.6,131.8 58.2,137.0 54.0,129.9 46.7,133.9 43.8,126.2 36.0,128.9 34.4,120.8 26.3,122.1 26.2,113.8 17.9,113.7 19.2,105.6 11.1,104.0 13.8,96.2 6.1,93.3 10.1,86.0 3.0,81.8 8.2,75.4 2.0,70.0 8.2,64.6 3.0,58.2 10.1,54.0 6.1,46.7 13.8,43.8 11.1,36.0 19.2,34.4 17.9,26.3 26.2,26.2 26.3,17.9 34.4,19.2 36.0,11.1 43.8,13.8 46.7,6.1 54.0,10.1 58.2,3.0 64.6,8.2 70.0,2.0 75.4,8.2 81.8,3.0 86.0,10.1 93.3,6.1 96.2,13.8 104.0,11.1 105.6,19.2 113.7,17.9 113.8,26.2 122.1,26.3 120.8,34.4 128.9,36.0 126.2,43.8 133.9,46.7 129.9,54.0 137.0,58.2 131.8,64.6" fill="#B9312F"></polygon>
@@ -488,50 +541,191 @@ $(document).ready(function () {
             <div><div class="c-sig">Zaid Torres Salinas</div><div class="c-line" style="width:240px"></div><div class="c-lab">Zaid Torres Salinas, Founder</div></div>
             <div><div class="c-val" id="oValid">January 2028</div><div class="c-line"></div><div class="c-lab">Valid through</div></div>
           </div>
-          <div><div class="c-no nw">Certificate No. <span id="oNo">PAISA-2027-001</span></div></div>
+          <div><div class="c-no nw">Certificate No. <span id="oNo">PAISA-2027-001</span> &middot; <span id="oCount">8</span> staff</div></div>
         </div></div></div>
         <div class="c-watermark" aria-hidden="true"><span>SAMPLE</span></div>
       </div>
+
+      <!-- staff completion certificate -->
+      <div class="cert" id="certStaff" style="display:none">
+        <div class="c-paper"><div class="c-rule1"><div class="c-rule2" style="padding-top:40px;padding-bottom:34px">
+          <div>
+            <svg width="112" height="112" class="c-seal" viewBox="0 0 140 140" role="img" aria-label="PAISA seal">
+<polygon points="138.0,70.0 131.8,75.4 137.0,81.8 129.9,86.0 133.9,93.3 126.2,96.2 128.9,104.0 120.8,105.6 122.1,113.7 113.8,113.8 113.7,122.1 105.6,120.8 104.0,128.9 96.2,126.2 93.3,133.9 86.0,129.9 81.8,137.0 75.4,131.8 70.0,138.0 64.6,131.8 58.2,137.0 54.0,129.9 46.7,133.9 43.8,126.2 36.0,128.9 34.4,120.8 26.3,122.1 26.2,113.8 17.9,113.7 19.2,105.6 11.1,104.0 13.8,96.2 6.1,93.3 10.1,86.0 3.0,81.8 8.2,75.4 2.0,70.0 8.2,64.6 3.0,58.2 10.1,54.0 6.1,46.7 13.8,43.8 11.1,36.0 19.2,34.4 17.9,26.3 26.2,26.2 26.3,17.9 34.4,19.2 36.0,11.1 43.8,13.8 46.7,6.1 54.0,10.1 58.2,3.0 64.6,8.2 70.0,2.0 75.4,8.2 81.8,3.0 86.0,10.1 93.3,6.1 96.2,13.8 104.0,11.1 105.6,19.2 113.7,17.9 113.8,26.2 122.1,26.3 120.8,34.4 128.9,36.0 126.2,43.8 133.9,46.7 129.9,54.0 137.0,58.2 131.8,64.6" fill="#B9312F"></polygon>
+<circle cx="70" cy="70" r="55" fill="none" stroke="#FBF8F2" stroke-width="1.5"></circle>
+<circle cx="70" cy="70" r="33" fill="none" stroke="#FBF8F2" stroke-width="1"></circle>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(4.19 70 70)">P</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(12.56 70 70)">A</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(20.93 70 70)">T</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(29.30 70 70)">I</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(37.67 70 70)">E</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(46.05 70 70)">N</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(54.42 70 70)">T</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(71.16 70 70)">A</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(79.53 70 70)">D</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(87.91 70 70)">V</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(96.28 70 70)">O</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(104.65 70 70)">C</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(113.02 70 70)">A</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(121.40 70 70)">C</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(129.77 70 70)">Y</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(146.51 70 70)">·</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(163.26 70 70)">I</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(171.63 70 70)">N</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(180.00 70 70)">F</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(188.37 70 70)">O</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(196.74 70 70)">R</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(205.12 70 70)">M</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(213.49 70 70)">A</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(221.86 70 70)">T</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(230.23 70 70)">I</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(238.60 70 70)">O</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(246.98 70 70)">N</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(263.72 70 70)">S</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(272.09 70 70)">A</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(280.47 70 70)">N</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(288.84 70 70)">C</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(297.21 70 70)">T</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(305.58 70 70)">U</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(313.95 70 70)">A</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(322.33 70 70)">R</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(330.70 70 70)">Y</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(347.44 70 70)">·</text>
+<text x="70" y="77" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="20" letter-spacing="1" fill="#FBF8F2">PAISA</text>
+</svg>
+            <div class="c-kicker nw">CERTIFICATE OF COMPLETION</div>
+          </div>
+          <div>
+            <div class="c-serif-i nw" style="font-size:20px">This certifies that</div>
+            <div class="c-clinic" id="oName">Maria Gonzalez</div>
+            <div class="nw" style="font-size:14px;letter-spacing:2px;color:#5C5858;margin-top:6px">STAFF ID <span id="oSid">VV-0142</span></div>
+          </div>
+          <div>
+            <div class="c-serif-i nw" style="font-size:18px">has completed all twelve modules of</div>
+            <div class="c-paisa nw" style="font-size:52px;margin-top:6px">P.A.I.S.A. STAFF TRAINING</div>
+            <div class="c-sub nw" style="font-size:20px;margin-top:6px">at <span id="oSClinic">Valle Verde Community Clinic</span></div>
+          </div>
+          <div class="c-foot">
+            <div><div class="c-val" id="oSDate">December 2026</div><div class="c-line"></div><div class="c-lab">Date completed</div></div>
+            <div><div class="c-sig">Zaid Torres Salinas</div><div class="c-line" style="width:240px"></div><div class="c-lab">Zaid Torres Salinas, Founder</div></div>
+            <div><div class="c-val">12 of 12</div><div class="c-line"></div><div class="c-lab">Modules completed</div></div>
+          </div>
+        </div></div></div>
+        <div class="c-watermark" aria-hidden="true"><span>SAMPLE</span></div>
+      </div>
+
     </div>
   </div>
 </div>
 
+<p class="note">Staff completion certificates show the staff member&rsquo;s name because they belong to that person. The clinic certificate and its public verification page show staff ID numbers and counts only, never names.</p>
+
+<script src="qrcode.js"></script>
 <script>
 (function () {
-  var pairs = [['fClinic', 'oClinic'], ['fIssued', 'oIssued'], ['fValid', 'oValid'], ['fNo', 'oNo']];
-  pairs.forEach(function (p) {
-    var inp = document.getElementById(p[0]), out = document.getElementById(p[1]);
-    inp.addEventListener('input', function () { out.textContent = inp.value || ' '; fitName(); });
-  });
-  // shrink the clinic name if it is too long for the line
-  function fitName() {
-    var el = document.getElementById('oClinic'), size = 46;
-    el.style.fontSize = size + 'px';
-    while (el.scrollWidth > el.clientWidth - 12 && size > 24) { size -= 2; el.style.fontSize = size + 'px'; }
+  var VERIFY = 'https://paisa-accreditation.github.io/verify.html?id=';
+  var current = 'clinic';
+  function $(id) { return document.getElementById(id); }
+
+  function bind(pairs, after) {
+    pairs.forEach(function (p) {
+      var inp = $(p[0]), out = $(p[1]);
+      inp.addEventListener('input', function () { out.textContent = inp.value || ' '; if (after) after(); });
+    });
   }
-  // scale the 1056px certificate to fit the preview column
-  function fit() {
-    var box = document.getElementById('previewBox'), sc = document.getElementById('scaler');
-    var s = Math.min(1, box.clientWidth / 1056);
-    sc.style.transform = 'scale(' + s + ')';
+  bind([['fClinic', 'oClinic'], ['fIssued', 'oIssued'], ['fValid', 'oValid'], ['fNo', 'oNo']], function () { fitAll(); drawQR(); $('oAsOf').textContent = $('fIssued').value; });
+  bind([['sName', 'oName'], ['sId', 'oSid'], ['sClinic', 'oSClinic'], ['sDate', 'oSDate']], fitAll);
+
+  // ---- staff ID microprint
+  function ids() {
+    return $('fIds').value.split(/[\s,;]+/).map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 500);
+  }
+  function drawBorder() {
+    var list = ids();
+    $('oCount').textContent = list.length;
+    var unit = 'PAISA  ·  ' + ($('fNo').value || '') + '  ·  ' + (list.length ? list.join('  ·  ') : 'NO STAFF LISTED') + '  ·  ';
+    var text = unit;
+    while (text.length < 1400) text += unit;
+    ['mpTop', 'mpBot', 'mpLeft', 'mpRight'].forEach(function (id, i) {
+      // start each side at a different point so the sides do not mirror each other
+      var off = Math.floor(unit.length * i / 4);
+      $(id).textContent = text.slice(off) + text.slice(0, off);
+    });
+  }
+  $('fIds').addEventListener('input', drawBorder);
+  $('fNo').addEventListener('input', drawBorder);
+  $('fGen').addEventListener('click', function () {
+    var n = parseInt($('fCount').value, 10);
+    if (!(n > 0)) { $('fCount').focus(); return; }
+    n = Math.min(n, 500);
+    var prefix = ($('fClinic').value.match(/\b[A-Za-z]/g) || ['C']).slice(0, 2).join('').toUpperCase();
+    var out = [], base = 100 + Math.floor(Math.random() * 50);
+    for (var i = 0; i < n; i++) out.push(prefix + '-' + String(base + i * 3 + Math.floor(Math.random() * 3)).padStart(4, '0'));
+    $('fIds').value = out.join(', ');
+    drawBorder();
+  });
+
+  // ---- QR code to the verification page
+  function drawQR() {
+    try {
+      var q = qrcode(0, 'M');
+      q.addData(VERIFY + encodeURIComponent($('fNo').value.trim()));
+      q.make();
+      $('qrBox').innerHTML = q.createSvgTag({ cellSize: 2, margin: 0, scalable: true });
+    } catch (e) { $('qrBox').textContent = ''; }
+  }
+
+  // ---- shrink long names to fit their line
+  function fit(el, max) {
+    var size = max; el.style.fontSize = size + 'px';
+    if (!el.clientWidth) return;
+    // measure the text itself (works even when the preview is scaled down)
+    function textWidth() {
+      var rg = document.createRange(); rg.selectNodeContents(el);
+      var box = el.getBoundingClientRect();
+      return rg.getBoundingClientRect().width / (box.width || 1) * el.clientWidth;
+    }
+    while (textWidth() > el.clientWidth - 16 && size > 22) { size -= 2; el.style.fontSize = size + 'px'; }
+  }
+  function fitAll() { fit($('oClinic'), 46); fit($('oName'), 46); }
+
+  // ---- scale the 1056px certificate to the preview column
+  function scale() {
+    var box = $('previewBox'), s = Math.min(1, box.clientWidth / 1056);
+    $('scaler').style.transform = 'scale(' + s + ')';
     box.style.height = (816 * s) + 'px';
   }
-  window.addEventListener('resize', fit);
-  // print only the certificate: put a full-size copy directly in <body> while printing
+
+  // ---- tabs
+  function setTab(which) {
+    current = which;
+    var c = which === 'clinic';
+    $('tabClinic').classList.toggle('on', c); $('tabStaff').classList.toggle('on', !c);
+    $('tabClinic').setAttribute('aria-selected', c); $('tabStaff').setAttribute('aria-selected', !c);
+    $('formClinic').style.display = c ? '' : 'none'; $('formStaff').style.display = c ? 'none' : '';
+    $('certClinic').style.display = c ? '' : 'none'; $('certStaff').style.display = c ? 'none' : '';
+    fitAll();
+  }
+  $('tabClinic').addEventListener('click', function () { setTab('clinic'); });
+  $('tabStaff').addEventListener('click', function () { setTab('staff'); });
+
+  // ---- print only the visible certificate
   function makePrintCopy() {
     removePrintCopy();
-    var area = document.createElement('div');
-    area.id = 'printArea';
-    area.appendChild(document.getElementById('cert').cloneNode(true));
-    area.firstChild.removeAttribute('id');
-    document.body.appendChild(area);
+    var area = document.createElement('div'); area.id = 'printArea';
+    var src = $(current === 'clinic' ? 'certClinic' : 'certStaff');
+    var copy = src.cloneNode(true); copy.removeAttribute('id'); copy.style.display = '';
+    area.appendChild(copy); document.body.appendChild(area);
   }
-  function removePrintCopy() { var a = document.getElementById('printArea'); if (a) a.remove(); }
+  function removePrintCopy() { var a = $('printArea'); if (a) a.remove(); }
   window.addEventListener('beforeprint', makePrintCopy);
   window.addEventListener('afterprint', removePrintCopy);
-  document.getElementById('fPrint').onclick = function () { makePrintCopy(); window.print(); };
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(); fitName(); });
-  fit(); fitName();
+  $('printClinic').onclick = function () { makePrintCopy(); window.print(); };
+  $('printStaff').onclick = function () { makePrintCopy(); window.print(); };
+
+  window.addEventListener('resize', scale);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { scale(); fitAll(); });
+  drawBorder(); drawQR(); scale(); fitAll();
 })();
 </script>
 

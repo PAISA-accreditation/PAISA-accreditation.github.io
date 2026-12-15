@@ -40,7 +40,7 @@ navbar:
         - text: "Module 11: Sensitive statuses"
           href: modules.html#m11
         - text: "Module 12: Capstone & certification"
-          href: modules.html#m12
+          href: module12.html
     - text: "Find a clinic"
       href: find_clinic.html
     - text: "Certificate demo"

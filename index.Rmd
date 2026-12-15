@@ -54,7 +54,7 @@ title: "P.A.I.S.A."
     </ul>
   </div>
   <figure class="cert">
-    <img src="certificate.png" alt="Sample PAISA certificate awarded to Valle Verde Community Clinic">
+    <img src="certificate.jpg" alt="Sample PAISA certificate awarded to Valle Verde Community Clinic">
     <figcaption>Certified clinics receive a certificate to display where patients can see it.</figcaption>
   </figure>
 </div>

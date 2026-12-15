@@ -193,7 +193,21 @@ title: "Module 2: Judicial vs. Administrative Warrants"
     <button class="btn-paisa" onclick="window.print()">Print takeaway card</button> &nbsp;
     <a class="btn-paisa ghost" href="modules.html">Back to all modules</a>
   </p>
-  <p class="disclaimer no-print">Next up: <b>Module 3 &middot; Patient protections: HIPAA, EMTALA, ADA</b> (coming soon).</p>
+  <div class="no-print" style="margin-top:34px;max-width:760px">
+    <h3>Questions about this module?</h3>
+    <p>Submit a question and someone from PAISA will reply by email within 3 business days. Your questions are also saved for your clinic&rsquo;s final check-in in Module 12.</p>
+    <form id="m2qForm" autocomplete="off" novalidate style="background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px 20px">
+      <label for="m2q" style="display:block;font-family:Outfit,sans-serif;font-weight:600;font-size:15px;margin-bottom:6px">Your question</label>
+      <textarea id="m2q" maxlength="600" placeholder="Can an officer wait in the waiting room while we call our point of contact?" style="width:100%;box-sizing:border-box;min-height:90px;font-size:16px;padding:9px 12px;border:2px solid var(--line);border-radius:6px"></textarea>
+      <label for="m2e" style="display:block;font-family:Outfit,sans-serif;font-weight:600;font-size:15px;margin:14px 0 6px">Email</label>
+      <input id="m2e" type="email" placeholder="name@clinic.org" maxlength="80" style="width:100%;box-sizing:border-box;font-size:16px;padding:9px 12px;border:2px solid var(--line);border-radius:6px">
+      <p class="note" style="margin:10px 0 0">Do not include patient names or details. PAISA can clarify training content; questions about a specific legal situation should go to your clinic&rsquo;s legal counsel.</p>
+      <p style="margin:14px 0 0"><button class="btn-paisa" type="submit">Submit question</button></p>
+      <div id="m2qErr" style="color:var(--red);font-size:15px;margin-top:10px;display:none"></div>
+      <div id="m2qOk" class="feedback good" style="margin-top:12px"></div>
+    </form>
+  </div>
+  <p class="disclaimer no-print" style="margin-top:24px">Next up: <b>Module 3 &middot; Patient protections: HIPAA, EMTALA, ADA</b> (coming soon).</p>
 </section>
 
 <div class="step-nav no-print">
@@ -379,6 +393,7 @@ title: "Module 2: Judicial vs. Administrative Warrants"
     document.getElementById('quizScore').textContent = s + ' / 5';
     if (s >= 4) {
       passed = true; done[3] = true;
+      try { localStorage.setItem('paisaM2Passed', '1'); } catch (e) {}
       fb.className = 'feedback show good';
       fb.innerHTML = '<b>You passed!</b> <button class="btn-paisa" style="margin-left:10px" id="toDone">See your takeaway &rarr;</button>';
       document.getElementById('toDone').onclick = function () { done[4] = true; show(4); };
@@ -388,6 +403,23 @@ title: "Module 2: Judicial vs. Administrative Warrants"
       fb.innerHTML = 'You scored ' + s + ' / 5. Review the explanations above, change your answers, and submit again.';
     }
   };
+
+  // ---------- questions form (demo: saved in this browser for Module 12)
+  var qf = document.getElementById('m2qForm'), qErr = document.getElementById('m2qErr'), qOk = document.getElementById('m2qOk');
+  ['m2q', 'm2e'].forEach(function (id) { document.getElementById(id).addEventListener('input', function () { qErr.style.display = 'none'; }); });
+  qf.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var t = document.getElementById('m2q').value.trim(), em = document.getElementById('m2e').value.trim();
+    if (!t) { qErr.textContent = 'Enter a question first.'; qErr.style.display = 'block'; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { qErr.textContent = 'Enter a valid email address.'; qErr.style.display = 'block'; return; }
+    var list = [];
+    try { list = JSON.parse(localStorage.getItem('paisaQuestions') || '[]'); } catch (err) {}
+    list.push({ module: 2, text: t, email: em, date: new Date().toLocaleDateString(), discuss: true });
+    try { localStorage.setItem('paisaQuestions', JSON.stringify(list)); } catch (err) {}
+    document.getElementById('m2q').value = '';
+    qOk.className = 'feedback good show';
+    qOk.innerHTML = '<b>Question submitted.</b> A PAISA trainer will reply to ' + em.replace(/</g, '&lt;') + ' within 3 business days. It will also appear in <a href="module12.html">Module 12</a> for your final check-in. (Demonstration: nothing was sent.)';
+  });
 
   show(0);
 })();

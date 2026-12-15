@@ -1,0 +1,93 @@
+---
+title: "Verify a certificate"
+---
+
+```{=html}
+<style>
+  .vbox { max-width: 760px; }
+  .vform { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 8px; max-width: 560px; }
+  .vform input { flex: 1; min-width: 200px; font-size: 18px; padding: 10px 14px; border: 2px solid var(--line); border-radius: 6px; letter-spacing: 1px; }
+  .vform input:focus { outline: none; border-color: var(--red); }
+  .verr { color: var(--red); font-size: 15px; display: none; }
+  .vcard { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 26px 28px; margin-top: 22px; max-width: 760px; display: none; }
+  .vstatus { display: inline-block; font-weight: 600; font-size: 14px; letter-spacing: 1.5px; padding: 4px 12px; border-radius: 4px; }
+  .vstatus.ok { background: #EAF5EE; color: #1F6B3F; }
+  .vstatus.no { background: #FBEDEC; color: #9E2826; }
+  .vcard h2 { margin: 12px 0 4px; font-size: 30px; color: var(--ink); }
+  .vrows { margin: 18px 0 0; border-top: 1px solid var(--line); }
+  .vrows div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .vrows span:first-child { color: var(--muted); }
+  .vrows span:last-child { font-weight: 600; text-align: right; }
+  .vexplain { margin-top: 22px; }
+  .vexplain p[lang="es"] { font-family: "Lora", serif; font-style: italic; color: var(--red); }
+</style>
+
+<div class="page-head">
+  <h1>Verify a certificate</h1>
+  <p>Scan the QR code on a clinic&rsquo;s PAISA certificate, or enter its certificate number, to check that the accreditation is current.</p>
+</div>
+
+<div class="vbox">
+  <form class="vform" id="vForm" autocomplete="off" novalidate>
+    <label for="vId" class="sr-only" style="position:absolute;left:-9999px">Certificate number</label>
+    <input id="vId" placeholder="PAISA-2027-001" maxlength="24">
+    <button class="btn-paisa" type="submit">Verify</button>
+  </form>
+  <div class="verr" id="vErr">Enter a certificate number.</div>
+  <p class="note" style="margin-top:6px">Demonstration: the only record on file is the sample certificate PAISA-2027-001.</p>
+</div>
+
+<div class="vcard" id="vFound" aria-live="polite">
+  <span class="vstatus ok">ACCREDITATION ACTIVE</span>
+  <h2 id="vClinic"></h2>
+  <div class="vrows">
+    <div><span>Certificate number</span><span id="vNo"></span></div>
+    <div><span>Issued</span><span id="vIssued"></span></div>
+    <div><span>Valid through</span><span id="vValid"></span></div>
+    <div><span>Staff trained</span><span id="vStaff"></span></div>
+    <div><span>Last verified by PAISA</span><span id="vChecked"></span></div>
+  </div>
+  <div class="vexplain">
+    <h3>What this means for patients</h3>
+    <p>Every staff member at this clinic has completed PAISA training. They know how to protect your privacy and personal information if law enforcement visits or asks about patients, and you can continue to receive care here.</p>
+    <p lang="es">Todo el personal de esta cl&iacute;nica complet&oacute; la capacitaci&oacute;n de PAISA. Saben c&oacute;mo proteger su privacidad y su informaci&oacute;n personal si las autoridades visitan o preguntan por pacientes, y usted puede seguir recibiendo atenci&oacute;n aqu&iacute;.</p>
+    <p>To learn about your rights, see the <a href="https://www.aclu.org/know-your-rights/immigrants-rights" target="_blank">ACLU&rsquo;s know-your-rights resources</a>.</p>
+  </div>
+  <p class="note">This is a sample record for demonstration. Staff names and ID numbers are never shown on this page; they are kept by PAISA and the clinic&rsquo;s administrator.</p>
+</div>
+
+<div class="vcard" id="vMissing" aria-live="polite">
+  <span class="vstatus no">NO RECORD FOUND</span>
+  <h2>We couldn&rsquo;t find certificate <span id="vMissNo"></span></h2>
+  <p>Check the number and try again. Certificates made with the <a href="certificate.html">certificate demo</a> are samples and do not have verification records.</p>
+</div>
+
+<script>
+(function () {
+  // Demonstration record. A live version would look these up in PAISA's database.
+  var records = {
+    'PAISA-2027-001': { clinic: 'Valle Verde Community Clinic', issued: 'January 2027', valid: 'January 2028',
+                        staff: '8 of 8 current staff', checked: 'January 2027' }
+  };
+  function $(id) { return document.getElementById(id); }
+  function lookup(raw) {
+    var id = (raw || '').trim().toUpperCase();
+    $('vFound').style.display = 'none'; $('vMissing').style.display = 'none';
+    if (!id) { $('vErr').style.display = 'block'; return; }
+    $('vErr').style.display = 'none';
+    var r = records[id];
+    if (r) {
+      $('vClinic').textContent = r.clinic; $('vNo').textContent = id; $('vIssued').textContent = r.issued;
+      $('vValid').textContent = r.valid; $('vStaff').textContent = r.staff; $('vChecked').textContent = r.checked;
+      $('vFound').style.display = 'block';
+    } else {
+      $('vMissNo').textContent = id; $('vMissing').style.display = 'block';
+    }
+  }
+  $('vId').addEventListener('input', function () { $('vErr').style.display = 'none'; });
+  $('vForm').addEventListener('submit', function (e) { e.preventDefault(); lookup($('vId').value); });
+  var q = new URLSearchParams(location.search).get('id');
+  if (q) { $('vId').value = q; lookup(q); }
+})();
+</script>
+```

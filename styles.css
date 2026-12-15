@@ -289,7 +289,7 @@ table.phrases td[lang="es"] { font-family: "Lora", serif; font-style: italic; co
   background-size: 38px 38px;
 }
 
-/* ---------- phones (keep this LAST in the file) ---------- */
+/* ---------- phones ---------- */
 @media (max-width: 600px) {
   body { font-size: 16px; }
   h2 { font-size: 26px; margin-top: 36px; }

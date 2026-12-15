@@ -1,0 +1,226 @@
+---
+title: "Module 12: Capstone and certification check"
+---
+
+```{=html}
+<style>
+  .m12-section { margin-top: 40px; max-width: 860px; }
+  .m12-section > p { max-width: 760px; }
+  .check-list { list-style: none; padding: 0; margin: 14px 0 0; border-top: 1px solid var(--line); }
+  .check-list li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 2px; border-bottom: 1px solid var(--line); }
+  .check-list .st { font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .st.ok { color: var(--green); } .st.todo { color: var(--red); } .st.demo { color: var(--muted); font-weight: 400; }
+  .q-item { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin: 10px 0; }
+  .q-item .meta { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .q-item label { font-weight: 400; font-size: 14px; margin: 8px 0 0; display: flex; gap: 8px; align-items: center; }
+  .q-empty { color: var(--muted); font-style: italic; }
+  .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; margin-top: 14px; }
+  .form-grid label, .q-form label { display: block; font-family: "Outfit", sans-serif; font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+  .form-grid input, .form-grid select, .q-form input, .q-form textarea {
+    width: 100%; box-sizing: border-box; font-size: 16px; padding: 9px 12px; border: 2px solid var(--line); border-radius: 6px; background: #fff; }
+  .form-grid input:focus, .form-grid select:focus, .q-form input:focus, .q-form textarea:focus { outline: none; border-color: var(--red); }
+  .slots { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .slots button { border: 2px solid var(--line); background: #fff; border-radius: 6px; padding: 8px 12px; font-size: 15px; }
+  .slots button.sel { border-color: var(--red); background: var(--red); color: var(--cream); }
+  .agenda { margin: 10px 0 0; padding-left: 20px; }
+  .agenda li { margin-bottom: 6px; }
+  .err { color: var(--red); font-size: 15px; margin-top: 10px; display: none; }
+  .confirm { background: #EAF5EE; border: 1px solid #BFE0CB; border-radius: 8px; padding: 18px 20px; margin-top: 18px; display: none; }
+  .confirm h3 { margin-top: 0; color: var(--green); }
+  .q-form { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; margin-top: 14px; }
+  .q-form textarea { min-height: 90px; resize: vertical; }
+  @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+</style>
+
+<div class="page-head">
+  <p class="crumb"><a href="modules.html">Modules</a> / Unit 3: Protect trust</p>
+  <h1>Module 12: Capstone and certification check</h1>
+  <p>This module closes the program. After the capstone scenario, the clinic reviews its outstanding questions and schedules a 30-minute live check-in with PAISA, the final step before certification.</p>
+</div>
+
+<p class="note" style="margin-top:0">Preview: this page demonstrates the final steps of the program. The capstone scenario itself is not included, and nothing on this page is sent or scheduled.</p>
+
+<div class="m12-section">
+  <h2 style="margin-top:0">Certification checklist</h2>
+  <p>Valle Verde Community Clinic&rsquo;s progress toward accreditation.</p>
+  <ul class="check-list">
+    <li><span>All staff complete Modules 1&ndash;11</span><span class="st ok">Complete</span></li>
+    <li><span>Module 2 knowledge check (80% or higher)</span><span class="st" id="ckM2">Not yet passed</span></li>
+    <li><span>Written clinic protocol submitted</span><span class="st ok">Submitted</span></li>
+    <li><span>Team mock drill (Module 8)</span><span class="st ok">Complete</span></li>
+    <li><span>Live check-in with PAISA</span><span class="st todo" id="ckLive">Not scheduled</span></li>
+  </ul>
+  <p class="note">For this demonstration, items other than Module 2 and the live check-in are shown as complete.</p>
+</div>
+
+<div class="m12-section">
+  <h2>Your questions</h2>
+  <p>Questions submitted at the end of each module appear here. Check the ones your team wants to cover during the live check-in.</p>
+  <div id="qList"></div>
+
+  <form class="q-form" id="qForm" autocomplete="off" novalidate>
+    <label for="qText">Add a question</label>
+    <textarea id="qText" maxlength="600" placeholder="What should we do if officers return after leaving?"></textarea>
+    <p class="note" style="margin:8px 0 0">Do not include patient names or details. PAISA can clarify training content; questions about a specific legal situation should go to your clinic&rsquo;s legal counsel.</p>
+    <p style="margin:14px 0 0"><button class="btn-paisa" type="submit">Add question</button></p>
+    <div class="err" id="qErr">Enter a question first.</div>
+  </form>
+  <p style="margin-top:10px"><button type="button" id="qReset" class="btn-paisa ghost" style="padding:6px 16px;font-size:14px">Reset demo</button>
+  <span class="note" style="margin-left:8px">Clears saved questions and Module 2 progress in this browser.</span></p>
+</div>
+
+<div class="m12-section">
+  <h2>Schedule the live check-in</h2>
+  <p>The final check-in is one 30-minute video call with your whole team. It replaces individual interviews, so staff only need to be available once.</p>
+  <ol class="agenda">
+    <li><b>Your questions (10 minutes).</b> PAISA reviews the questions your team checked above.</li>
+    <li><b>Team scenario (15 minutes).</b> Your team talks through a short encounter scenario together, using your clinic&rsquo;s protocol.</li>
+    <li><b>Point of contact (5 minutes).</b> A brief one-on-one with your clinic&rsquo;s designated point of contact.</li>
+  </ol>
+
+  <form id="schedForm" autocomplete="off" novalidate>
+    <div class="form-grid">
+      <div><label for="sClinic">Clinic name</label><input id="sClinic" value="Valle Verde Community Clinic" maxlength="70"></div>
+      <div><label for="sContact">Point of contact</label><input id="sContact" placeholder="Maria Gonzalez" maxlength="60"></div>
+      <div><label for="sEmail">Email</label><input id="sEmail" type="email" placeholder="name@clinic.org" maxlength="80"></div>
+      <div><label for="sStaff">Staff attending</label><input id="sStaff" type="number" min="1" max="50" value="8"></div>
+      <div><label for="sDate">Date</label><select id="sDate"></select></div>
+      <div><label for="sTz">Time zone</label>
+        <select id="sTz">
+          <option>Eastern</option><option selected>Central</option><option>Mountain</option><option>Pacific</option>
+        </select></div>
+    </div>
+    <label style="display:block;font-family:Outfit,sans-serif;font-weight:600;font-size:15px;margin-top:16px">Time</label>
+    <div class="slots" id="slots"></div>
+    <p style="margin-top:20px"><button class="btn-paisa" type="submit">Request this time</button></p>
+    <div class="err" id="sErr"></div>
+  </form>
+
+  <div class="confirm" id="confirm" aria-live="polite">
+    <h3>Check-in requested</h3>
+    <p id="confirmText"></p>
+    <p style="margin:0"><button class="btn-paisa ghost" id="icsBtn" type="button">Add to calendar</button></p>
+    <p class="note" style="margin-top:12px">Demonstration only: no request was sent. In the full program, PAISA would confirm the time by email.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  function load() { try { return JSON.parse(localStorage.getItem('paisaQuestions') || '[]'); } catch (e) { return []; } }
+  function save(list) { try { localStorage.setItem('paisaQuestions', JSON.stringify(list)); } catch (e) {} }
+  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+
+  // ---------- checklist: Module 2 status from this browser
+  var passed = false;
+  try { passed = localStorage.getItem('paisaM2Passed') === '1'; } catch (e) {}
+  var ck = document.getElementById('ckM2');
+  ck.textContent = passed ? 'Passed' : 'Not yet passed';
+  ck.className = 'st ' + (passed ? 'ok' : 'todo');
+
+  // ---------- questions panel
+  var questions = load();
+  function renderQ() {
+    var box = document.getElementById('qList');
+    if (!questions.length) { box.innerHTML = '<p class="q-empty">No questions yet. Questions submitted at the end of Module 2 will appear here.</p>'; return; }
+    box.innerHTML = questions.map(function (q, i) {
+      return '<div class="q-item"><div>' + esc(q.text) + '</div>' +
+        '<div class="meta">Module ' + esc(q.module) + ' &middot; ' + esc(q.date) + (q.email ? ' &middot; ' + esc(q.email) : '') + '</div>' +
+        '<label><input type="checkbox" data-i="' + i + '"' + (q.discuss ? ' checked' : '') + '> Discuss at the live check-in</label></div>';
+    }).join('');
+    box.querySelectorAll('input[type=checkbox]').forEach(function (c) {
+      c.addEventListener('change', function () { questions[+c.dataset.i].discuss = c.checked; save(questions); });
+    });
+  }
+  renderQ();
+  var qText = document.getElementById('qText'), qErr = document.getElementById('qErr');
+  qText.addEventListener('input', function () { qErr.style.display = 'none'; });
+  document.getElementById('qForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var t = qText.value.trim();
+    if (!t) { qErr.style.display = 'block'; return; }
+    questions.push({ module: 12, text: t, email: '', date: new Date().toLocaleDateString(), discuss: true });
+    save(questions); qText.value = ''; renderQ();
+  });
+
+  document.getElementById('qReset').addEventListener('click', function () {
+    try { localStorage.removeItem('paisaQuestions'); localStorage.removeItem('paisaM2Passed'); } catch (e) {}
+    location.reload();
+  });
+
+  // ---------- scheduler
+  var dateSel = document.getElementById('sDate'), dates = [];
+  var d = new Date(); d.setDate(d.getDate() + 3);
+  while (dates.length < 10) {
+    if (d.getDay() !== 0 && d.getDay() !== 6) dates.push(new Date(d));
+    d.setDate(d.getDate() + 1);
+  }
+  dates.forEach(function (x, i) {
+    var o = document.createElement('option'); o.value = i;
+    o.textContent = x.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+    dateSel.appendChild(o);
+  });
+  var times = [['9:00 AM', 9, 0], ['10:30 AM', 10, 30], ['12:00 PM', 12, 0], ['1:30 PM', 13, 30], ['3:00 PM', 15, 0]];
+  var picked = null, slotBox = document.getElementById('slots');
+  times.forEach(function (t, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = t[0];
+    b.addEventListener('click', function () {
+      picked = i;
+      slotBox.querySelectorAll('button').forEach(function (x) { x.classList.remove('sel'); });
+      b.classList.add('sel'); sErr.style.display = 'none';
+    });
+    slotBox.appendChild(b);
+  });
+  var sErr = document.getElementById('sErr'), last = null;
+  function showErr(m) { sErr.textContent = m; sErr.style.display = 'block'; }
+  ['sContact', 'sEmail', 'sClinic', 'sStaff'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', function () { sErr.style.display = 'none'; });
+  });
+  document.getElementById('schedForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var clinic = document.getElementById('sClinic').value.trim();
+    var contact = document.getElementById('sContact').value.trim();
+    var email = document.getElementById('sEmail').value.trim();
+    var staff = parseInt(document.getElementById('sStaff').value, 10);
+    if (!clinic) return showErr('Enter the clinic name.');
+    if (!contact) return showErr('Enter the name of your point of contact.');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return showErr('Enter a valid email address.');
+    if (!(staff >= 1)) return showErr('Enter how many staff will attend.');
+    if (picked === null) return showErr('Choose a time.');
+    var day = dates[+dateSel.value], t = times[picked], tz = document.getElementById('sTz').value;
+    var nQ = questions.filter(function (q) { return q.discuss; }).length;
+    last = { clinic: clinic, day: day, t: t, tz: tz };
+    document.getElementById('confirmText').innerHTML =
+      '<b>' + esc(clinic) + '</b><br>' +
+      esc(day.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })) +
+      ' at ' + esc(t[0]) + ' ' + esc(tz) + ' time, 30 minutes<br>' +
+      esc(staff) + ' staff attending &middot; ' + nQ + ' question' + (nQ === 1 ? '' : 's') + ' to discuss<br>' +
+      'Confirmation would go to ' + esc(email);
+    document.getElementById('confirm').style.display = 'block';
+    var live = document.getElementById('ckLive');
+    live.textContent = 'Requested'; live.className = 'st ok';
+    document.getElementById('confirm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  // ---------- add to calendar (.ics file made in the browser)
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  document.getElementById('icsBtn').addEventListener('click', function () {
+    if (!last) return;
+    var y = last.day.getFullYear(), m = pad(last.day.getMonth() + 1), dd = pad(last.day.getDate());
+    var h = last.t[1], mi = last.t[2], endMin = h * 60 + mi + 30;
+    var start = y + m + dd + 'T' + pad(h) + pad(mi) + '00';
+    var end = y + m + dd + 'T' + pad(Math.floor(endMin / 60)) + pad(endMin % 60) + '00';
+    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PAISA//Check-in//EN', 'BEGIN:VEVENT',
+      'UID:' + Date.now() + '@paisa-accreditation.github.io',
+      'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z',
+      'DTSTART:' + start, 'DTEND:' + end,
+      'SUMMARY:PAISA live check-in (' + last.clinic.replace(/[,;\\]/g, ' ') + ')',
+      'DESCRIPTION:30-minute video call: questions\\, team scenario\\, point of contact one-on-one. Time shown in ' + last.tz + ' time.',
+      'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    var url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+    var a = document.createElement('a'); a.href = url; a.download = 'PAISA-check-in.ics';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  });
+})();
+</script>
+```

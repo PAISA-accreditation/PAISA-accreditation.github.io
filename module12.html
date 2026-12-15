@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Module 12: Capstone and certification check</title>
+
+<script src="site_libs/header-attrs-2.32/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Mrs+Saint+Delafield&family=Lora:ital,wght@0,400;0,600;1,400&family=Outfit:wght@400;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+      .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+<link rel="stylesheet" href="styles.css" type="text/css" />
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">P.A.I.S.A.</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Home</a>
+</li>
+<li>
+  <a href="why_now.html">Why now</a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Modules
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="modules.html">All modules</a>
+    </li>
+    <li class="divider"></li>
+    <li class="dropdown-header">Unit 1: Know the law</li>
+    <li>
+      <a href="modules.html#m1">Module 1: Why PAISA</a>
+    </li>
+    <li>
+      <a href="module2.html">Module 2: Judicial vs. administrative warrants</a>
+    </li>
+    <li>
+      <a href="modules.html#m3">Module 3: HIPAA, EMTALA, ADA</a>
+    </li>
+    <li>
+      <a href="modules.html#m4">Module 4: Public vs. private spaces</a>
+    </li>
+    <li class="divider"></li>
+    <li class="dropdown-header">Unit 2: Respond as a team</li>
+    <li>
+      <a href="modules.html#m5">Module 5: Phone &amp; digital inquiries</a>
+    </li>
+    <li>
+      <a href="modules.html#m6">Module 6: Chain of command</a>
+    </li>
+    <li>
+      <a href="modules.html#m7">Module 7: In-person arrivals</a>
+    </li>
+    <li>
+      <a href="modules.html#m8">Module 8: Team drill</a>
+    </li>
+    <li class="divider"></li>
+    <li class="dropdown-header">Unit 3: Protect trust</li>
+    <li>
+      <a href="modules.html#m9">Module 9: Proactive communication</a>
+    </li>
+    <li>
+      <a href="modules.html#m10">Module 10: Trauma-informed interactions</a>
+    </li>
+    <li>
+      <a href="modules.html#m11">Module 11: Sensitive statuses</a>
+    </li>
+    <li>
+      <a href="module12.html">Module 12: Capstone &amp; certification</a>
+    </li>
+  </ul>
+</li>
+<li>
+  <a href="find_clinic.html">Find a clinic</a>
+</li>
+<li>
+  <a href="certificate.html">Certificate demo</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Module 12: Capstone and certification
+check</h1>
+
+</div>
+
+
+<style>
+  .m12-section { margin-top: 40px; max-width: 860px; }
+  .m12-section > p { max-width: 760px; }
+  .check-list { list-style: none; padding: 0; margin: 14px 0 0; border-top: 1px solid var(--line); }
+  .check-list li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 2px; border-bottom: 1px solid var(--line); }
+  .check-list .st { font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .st.ok { color: var(--green); } .st.todo { color: var(--red); } .st.demo { color: var(--muted); font-weight: 400; }
+  .q-item { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin: 10px 0; }
+  .q-item .meta { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .q-item label { font-weight: 400; font-size: 14px; margin: 8px 0 0; display: flex; gap: 8px; align-items: center; }
+  .q-empty { color: var(--muted); font-style: italic; }
+  .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; margin-top: 14px; }
+  .form-grid label, .q-form label { display: block; font-family: "Outfit", sans-serif; font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+  .form-grid input, .form-grid select, .q-form input, .q-form textarea {
+    width: 100%; box-sizing: border-box; font-size: 16px; padding: 9px 12px; border: 2px solid var(--line); border-radius: 6px; background: #fff; }
+  .form-grid input:focus, .form-grid select:focus, .q-form input:focus, .q-form textarea:focus { outline: none; border-color: var(--red); }
+  .slots { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .slots button { border: 2px solid var(--line); background: #fff; border-radius: 6px; padding: 8px 12px; font-size: 15px; }
+  .slots button.sel { border-color: var(--red); background: var(--red); color: var(--cream); }
+  .agenda { margin: 10px 0 0; padding-left: 20px; }
+  .agenda li { margin-bottom: 6px; }
+  .err { color: var(--red); font-size: 15px; margin-top: 10px; display: none; }
+  .confirm { background: #EAF5EE; border: 1px solid #BFE0CB; border-radius: 8px; padding: 18px 20px; margin-top: 18px; display: none; }
+  .confirm h3 { margin-top: 0; color: var(--green); }
+  .q-form { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; margin-top: 14px; }
+  .q-form textarea { min-height: 90px; resize: vertical; }
+  @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+</style>
+
+<div class="page-head">
+  <p class="crumb"><a href="modules.html">Modules</a> / Unit 3: Protect trust</p>
+  <h1>Module 12: Capstone and certification check</h1>
+  <p>This module closes the program. After the capstone scenario, the clinic reviews its outstanding questions and schedules a 30-minute live check-in with PAISA, the final step before certification.</p>
+</div>
+
+<p class="note" style="margin-top:0">Preview: this page demonstrates the final steps of the program. The capstone scenario itself is not included, and nothing on this page is sent or scheduled.</p>
+
+<div class="m12-section">
+  <h2 style="margin-top:0">Certification checklist</h2>
+  <p>Valle Verde Community Clinic&rsquo;s progress toward accreditation.</p>
+  <ul class="check-list">
+    <li><span>All staff complete Modules 1&ndash;11</span><span class="st ok">Complete</span></li>
+    <li><span>Module 2 knowledge check (80% or higher)</span><span class="st" id="ckM2">Not yet passed</span></li>
+    <li><span>Written clinic protocol submitted</span><span class="st ok">Submitted</span></li>
+    <li><span>Team mock drill (Module 8)</span><span class="st ok">Complete</span></li>
+    <li><span>Live check-in with PAISA</span><span class="st todo" id="ckLive">Not scheduled</span></li>
+  </ul>
+  <p class="note">For this demonstration, items other than Module 2 and the live check-in are shown as complete.</p>
+</div>
+
+<div class="m12-section">
+  <h2>Your questions</h2>
+  <p>Questions submitted at the end of each module appear here. Check the ones your team wants to cover during the live check-in.</p>
+  <div id="qList"></div>
+
+  <form class="q-form" id="qForm" autocomplete="off" novalidate>
+    <label for="qText">Add a question</label>
+    <textarea id="qText" maxlength="600" placeholder="What should we do if officers return after leaving?"></textarea>
+    <p class="note" style="margin:8px 0 0">Do not include patient names or details. PAISA can clarify training content; questions about a specific legal situation should go to your clinic&rsquo;s legal counsel.</p>
+    <p style="margin:14px 0 0"><button class="btn-paisa" type="submit">Add question</button></p>
+    <div class="err" id="qErr">Enter a question first.</div>
+  </form>
+  <p style="margin-top:10px"><button type="button" id="qReset" class="btn-paisa ghost" style="padding:6px 16px;font-size:14px">Reset demo</button>
+  <span class="note" style="margin-left:8px">Clears saved questions and Module 2 progress in this browser.</span></p>
+</div>
+
+<div class="m12-section">
+  <h2>Schedule the live check-in</h2>
+  <p>The final check-in is one 30-minute video call with your whole team. It replaces individual interviews, so staff only need to be available once.</p>
+  <ol class="agenda">
+    <li><b>Your questions (10 minutes).</b> PAISA reviews the questions your team checked above.</li>
+    <li><b>Team scenario (15 minutes).</b> Your team talks through a short encounter scenario together, using your clinic&rsquo;s protocol.</li>
+    <li><b>Point of contact (5 minutes).</b> A brief one-on-one with your clinic&rsquo;s designated point of contact.</li>
+  </ol>
+
+  <form id="schedForm" autocomplete="off" novalidate>
+    <div class="form-grid">
+      <div><label for="sClinic">Clinic name</label><input id="sClinic" value="Valle Verde Community Clinic" maxlength="70"></div>
+      <div><label for="sContact">Point of contact</label><input id="sContact" placeholder="Maria Gonzalez" maxlength="60"></div>
+      <div><label for="sEmail">Email</label><input id="sEmail" type="email" placeholder="name@clinic.org" maxlength="80"></div>
+      <div><label for="sStaff">Staff attending</label><input id="sStaff" type="number" min="1" max="50" value="8"></div>
+      <div><label for="sDate">Date</label><select id="sDate"></select></div>
+      <div><label for="sTz">Time zone</label>
+        <select id="sTz">
+          <option>Eastern</option><option selected>Central</option><option>Mountain</option><option>Pacific</option>
+        </select></div>
+    </div>
+    <label style="display:block;font-family:Outfit,sans-serif;font-weight:600;font-size:15px;margin-top:16px">Time</label>
+    <div class="slots" id="slots"></div>
+    <p style="margin-top:20px"><button class="btn-paisa" type="submit">Request this time</button></p>
+    <div class="err" id="sErr"></div>
+  </form>
+
+  <div class="confirm" id="confirm" aria-live="polite">
+    <h3>Check-in requested</h3>
+    <p id="confirmText"></p>
+    <p style="margin:0"><button class="btn-paisa ghost" id="icsBtn" type="button">Add to calendar</button></p>
+    <p class="note" style="margin-top:12px">Demonstration only: no request was sent. In the full program, PAISA would confirm the time by email.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  function load() { try { return JSON.parse(localStorage.getItem('paisaQuestions') || '[]'); } catch (e) { return []; } }
+  function save(list) { try { localStorage.setItem('paisaQuestions', JSON.stringify(list)); } catch (e) {} }
+  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+
+  // ---------- checklist: Module 2 status from this browser
+  var passed = false;
+  try { passed = localStorage.getItem('paisaM2Passed') === '1'; } catch (e) {}
+  var ck = document.getElementById('ckM2');
+  ck.textContent = passed ? 'Passed' : 'Not yet passed';
+  ck.className = 'st ' + (passed ? 'ok' : 'todo');
+
+  // ---------- questions panel
+  var questions = load();
+  function renderQ() {
+    var box = document.getElementById('qList');
+    if (!questions.length) { box.innerHTML = '<p class="q-empty">No questions yet. Questions submitted at the end of Module 2 will appear here.</p>'; return; }
+    box.innerHTML = questions.map(function (q, i) {
+      return '<div class="q-item"><div>' + esc(q.text) + '</div>' +
+        '<div class="meta">Module ' + esc(q.module) + ' &middot; ' + esc(q.date) + (q.email ? ' &middot; ' + esc(q.email) : '') + '</div>' +
+        '<label><input type="checkbox" data-i="' + i + '"' + (q.discuss ? ' checked' : '') + '> Discuss at the live check-in</label></div>';
+    }).join('');
+    box.querySelectorAll('input[type=checkbox]').forEach(function (c) {
+      c.addEventListener('change', function () { questions[+c.dataset.i].discuss = c.checked; save(questions); });
+    });
+  }
+  renderQ();
+  var qText = document.getElementById('qText'), qErr = document.getElementById('qErr');
+  qText.addEventListener('input', function () { qErr.style.display = 'none'; });
+  document.getElementById('qForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var t = qText.value.trim();
+    if (!t) { qErr.style.display = 'block'; return; }
+    questions.push({ module: 12, text: t, email: '', date: new Date().toLocaleDateString(), discuss: true });
+    save(questions); qText.value = ''; renderQ();
+  });
+
+  document.getElementById('qReset').addEventListener('click', function () {
+    try { localStorage.removeItem('paisaQuestions'); localStorage.removeItem('paisaM2Passed'); } catch (e) {}
+    location.reload();
+  });
+
+  // ---------- scheduler
+  var dateSel = document.getElementById('sDate'), dates = [];
+  var d = new Date(); d.setDate(d.getDate() + 3);
+  while (dates.length < 10) {
+    if (d.getDay() !== 0 && d.getDay() !== 6) dates.push(new Date(d));
+    d.setDate(d.getDate() + 1);
+  }
+  dates.forEach(function (x, i) {
+    var o = document.createElement('option'); o.value = i;
+    o.textContent = x.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+    dateSel.appendChild(o);
+  });
+  var times = [['9:00 AM', 9, 0], ['10:30 AM', 10, 30], ['12:00 PM', 12, 0], ['1:30 PM', 13, 30], ['3:00 PM', 15, 0]];
+  var picked = null, slotBox = document.getElementById('slots');
+  times.forEach(function (t, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = t[0];
+    b.addEventListener('click', function () {
+      picked = i;
+      slotBox.querySelectorAll('button').forEach(function (x) { x.classList.remove('sel'); });
+      b.classList.add('sel'); sErr.style.display = 'none';
+    });
+    slotBox.appendChild(b);
+  });
+  var sErr = document.getElementById('sErr'), last = null;
+  function showErr(m) { sErr.textContent = m; sErr.style.display = 'block'; }
+  ['sContact', 'sEmail', 'sClinic', 'sStaff'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', function () { sErr.style.display = 'none'; });
+  });
+  document.getElementById('schedForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var clinic = document.getElementById('sClinic').value.trim();
+    var contact = document.getElementById('sContact').value.trim();
+    var email = document.getElementById('sEmail').value.trim();
+    var staff = parseInt(document.getElementById('sStaff').value, 10);
+    if (!clinic) return showErr('Enter the clinic name.');
+    if (!contact) return showErr('Enter the name of your point of contact.');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return showErr('Enter a valid email address.');
+    if (!(staff >= 1)) return showErr('Enter how many staff will attend.');
+    if (picked === null) return showErr('Choose a time.');
+    var day = dates[+dateSel.value], t = times[picked], tz = document.getElementById('sTz').value;
+    var nQ = questions.filter(function (q) { return q.discuss; }).length;
+    last = { clinic: clinic, day: day, t: t, tz: tz };
+    document.getElementById('confirmText').innerHTML =
+      '<b>' + esc(clinic) + '</b><br>' +
+      esc(day.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })) +
+      ' at ' + esc(t[0]) + ' ' + esc(tz) + ' time, 30 minutes<br>' +
+      esc(staff) + ' staff attending &middot; ' + nQ + ' question' + (nQ === 1 ? '' : 's') + ' to discuss<br>' +
+      'Confirmation would go to ' + esc(email);
+    document.getElementById('confirm').style.display = 'block';
+    var live = document.getElementById('ckLive');
+    live.textContent = 'Requested'; live.className = 'st ok';
+    document.getElementById('confirm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  // ---------- add to calendar (.ics file made in the browser)
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  document.getElementById('icsBtn').addEventListener('click', function () {
+    if (!last) return;
+    var y = last.day.getFullYear(), m = pad(last.day.getMonth() + 1), dd = pad(last.day.getDate());
+    var h = last.t[1], mi = last.t[2], endMin = h * 60 + mi + 30;
+    var start = y + m + dd + 'T' + pad(h) + pad(mi) + '00';
+    var end = y + m + dd + 'T' + pad(Math.floor(endMin / 60)) + pad(endMin % 60) + '00';
+    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PAISA//Check-in//EN', 'BEGIN:VEVENT',
+      'UID:' + Date.now() + '@paisa-accreditation.github.io',
+      'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z',
+      'DTSTART:' + start, 'DTEND:' + end,
+      'SUMMARY:PAISA live check-in (' + last.clinic.replace(/[,;\\]/g, ' ') + ')',
+      'DESCRIPTION:30-minute video call: questions\\, team scenario\\, point of contact one-on-one. Time shown in ' + last.tz + ' time.',
+      'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    var url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+    var a = document.createElement('a'); a.href = url; a.download = 'PAISA-check-in.ics';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  });
+})();
+</script>
+
+<footer class="paisa-footer">
+  <p><strong>P.A.I.S.A.</strong> &middot; Patient Advocacy &amp; Information Sanctuary Accreditation &middot; Created by Zaid Torres Salinas</p>
+  <p class="small">This site provides educational training content and does not constitute legal advice. Laws and enforcement policies change; confirm any real situation with your designated point of contact and legal counsel. Last updated December 2026.</p>
+</footer>
+<script>
+// Clicking "Modules" in the navbar opens the Modules page (on desktop);
+// hovering shows the dropdown list.
+document.querySelectorAll('.navbar .dropdown-toggle').forEach(function (a) {
+  if (a.textContent.trim().indexOf('Modules') === 0) {
+    a.setAttribute('href', 'modules.html');
+    a.addEventListener('click', function (e) {
+      if (window.innerWidth >= 768) {
+        e.stopPropagation();
+        window.location.href = 'modules.html';
+      }
+    });
+  }
+});
+</script>
+
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
