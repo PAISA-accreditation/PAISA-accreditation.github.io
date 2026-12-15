@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Find a clinic</title>
+
+<script src="site_libs/header-attrs-2.32/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Mrs+Saint+Delafield&family=Lora:ital,wght@0,400;0,600;1,400&family=Outfit:wght@400;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+      .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+<link rel="stylesheet" href="styles.css" type="text/css" />
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">P.A.I.S.A.</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Home</a>
+</li>
+<li>
+  <a href="why_now.html">Why now</a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Modules
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="modules.html">All modules</a>
+    </li>
+    <li class="divider"></li>
+    <li class="dropdown-header">Unit 1: Know the law</li>
+    <li>
+      <a href="modules.html#m1">Module 1: Why PAISA</a>
+    </li>
+    <li>
+      <a href="module2.html">Module 2: Judicial vs. administrative warrants</a>
+    </li>
+    <li>
+      <a href="modules.html#m3">Module 3: HIPAA, EMTALA, ADA</a>
+    </li>
+    <li>
+      <a href="modules.html#m4">Module 4: Public vs. private spaces</a>
+    </li>
+    <li class="divider"></li>
+    <li class="dropdown-header">Unit 2: Respond as a team</li>
+    <li>
+      <a href="modules.html#m5">Module 5: Phone &amp; digital inquiries</a>
+    </li>
+    <li>
+      <a href="modules.html#m6">Module 6: Chain of command</a>
+    </li>
+    <li>
+      <a href="modules.html#m7">Module 7: In-person arrivals</a>
+    </li>
+    <li>
+      <a href="modules.html#m8">Module 8: Team drill</a>
+    </li>
+    <li class="divider"></li>
+    <li class="dropdown-header">Unit 3: Protect trust</li>
+    <li>
+      <a href="modules.html#m9">Module 9: Proactive communication</a>
+    </li>
+    <li>
+      <a href="modules.html#m10">Module 10: Trauma-informed interactions</a>
+    </li>
+    <li>
+      <a href="modules.html#m11">Module 11: Sensitive statuses</a>
+    </li>
+    <li>
+      <a href="modules.html#m12">Module 12: Capstone &amp; certification</a>
+    </li>
+  </ul>
+</li>
+<li>
+  <a href="find_clinic.html">Find a clinic</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Find a clinic</h1>
+
+</div>
+
+
+<style>
+  .finder { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 28px 30px; margin: 20px 0 30px; max-width: 760px; }
+  .finder label { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 17px; display: block; margin-bottom: 8px; }
+  .finder-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .finder input { flex: 1; min-width: 180px; font-size: 20px; padding: 10px 14px; border: 2px solid var(--line); border-radius: 6px; letter-spacing: 2px; }
+  .finder input:focus { outline: none; border-color: var(--red); }
+  .finder select { font-size: 16px; padding: 10px; border: 2px solid var(--line); border-radius: 6px; background: #fff; }
+  .finder .hint { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  .finder .err { color: var(--red); font-size: 15px; margin-top: 8px; display: none; }
+  #results { max-width: 760px; }
+  .result { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 18px 22px; margin: 12px 0; }
+  .result h4 { margin: 0 0 4px; color: var(--ink); }
+  .result .meta { color: var(--muted); font-size: 15px; }
+  .result .badge-ok { display: inline-block; background: var(--red); color: var(--cream); font-size: 12px; font-weight: 600; letter-spacing: 1px; padding: 3px 10px; border-radius: 4px; margin-bottom: 8px; }
+  .empty { border-left: none; background: var(--tint); border-radius: 8px; padding: 22px 26px; }
+  .empty h3 { margin-top: 0; }
+</style>
+
+<div class="page-head">
+  <h1>Find a PAISA-accredited clinic</h1>
+  <p>PAISA-accredited clinics have trained their staff to protect patients&rsquo; privacy and personal information during immigration enforcement encounters. Enter a ZIP code to search for an accredited clinic near you.</p>
+</div>
+
+<form class="finder" id="finder" autocomplete="off">
+  <label for="zip">ZIP code</label>
+  <div class="finder-row">
+    <input id="zip" inputmode="numeric" maxlength="5" placeholder="e.g. 77801" aria-describedby="ziphint">
+    <select id="range" aria-label="Search area">
+      <option value="5">This ZIP code only</option>
+      <option value="3" selected>Nearby area</option>
+    </select>
+    <button class="btn-paisa" type="submit">Search</button>
+  </div>
+  <div class="hint" id="ziphint">&ldquo;Nearby area&rdquo; includes ZIP codes that share the same first three digits.</div>
+  <div class="err" id="ziperr">Please enter a valid 5-digit ZIP code.</div>
+</form>
+
+<div id="results" aria-live="polite"></div>
+
+<h2>What to look for</h2>
+<p>Accredited clinics display the PAISA certificate where patients can see it, usually at the front desk or in the waiting room. Each certificate lists the clinic&rsquo;s name and the date through which its accreditation is valid.</p>
+
+<h2>Is your clinic interested in accreditation?</h2>
+<p>Clinics become accredited by completing the 12 online PAISA modules, submitting a written protocol, and completing a team drill. <a href="modules.html">Learn about the modules &rarr;</a></p>
+
+<p class="note">Accreditation indicates that a clinic&rsquo;s staff have completed PAISA training. It does not guarantee any particular outcome, and PAISA does not provide legal advice.</p>
+
+<script>
+(function () {
+  // Accredited clinics. Add one entry per clinic as they are certified, e.g.:
+  // { name: "Clinic name", address: "123 Main St", city: "Bryan", state: "TX", zip: "77801",
+  //   phone: "(979) 555-0100", languages: "English, Spanish", validThrough: "January 2028" }
+  var clinics = [];
+
+  var form = document.getElementById('finder');
+  var zipEl = document.getElementById('zip');
+  var err = document.getElementById('ziperr');
+  var out = document.getElementById('results');
+
+  zipEl.addEventListener('input', function () { zipEl.value = zipEl.value.replace(/\D/g, '').slice(0, 5); });
+
+  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var zip = zipEl.value.trim();
+    if (!/^\d{5}$/.test(zip)) { err.style.display = 'block'; zipEl.focus(); return; }
+    err.style.display = 'none';
+    var n = +document.getElementById('range').value;
+    var key = zip.slice(0, n);
+    var hits = clinics.filter(function (c) { return String(c.zip).slice(0, n) === key; });
+
+    if (hits.length === 0) {
+      out.innerHTML =
+        '<div class="empty"><h3>No accredited clinics found near ' + esc(zip) + ' yet</h3>' +
+        '<p>PAISA is a new program, and clinics are still completing their training. Please check back as more clinics become accredited.</p>' +
+        '<p>If you need care now, you can search for a community health center near you through the ' +
+        '<a href="https://findahealthcenter.hrsa.gov/" target="_blank">HRSA Find a Health Center</a> tool. ' +
+        'Community health centers serve patients regardless of their ability to pay.</p></div>';
+      return;
+    }
+    out.innerHTML = '<p><b>' + hits.length + '</b> accredited clinic' + (hits.length > 1 ? 's' : '') + ' found near ' + esc(zip) + ':</p>' +
+      hits.map(function (c) {
+        return '<div class="result"><span class="badge-ok">PAISA ACCREDITED</span><h4>' + esc(c.name) + '</h4>' +
+          '<div>' + esc(c.address) + ', ' + esc(c.city) + ', ' + esc(c.state) + ' ' + esc(c.zip) + '</div>' +
+          '<div class="meta">' + (c.phone ? esc(c.phone) + ' &middot; ' : '') + (c.languages ? 'Languages: ' + esc(c.languages) + ' &middot; ' : '') +
+          'Accredited through ' + esc(c.validThrough) + '</div></div>';
+      }).join('');
+  });
+})();
+</script>
+
+<footer class="paisa-footer">
+  <p><strong>P.A.I.S.A.</strong> &middot; Patient Advocacy &amp; Information Sanctuary Accreditation &middot; Created by Zaid Torres Salinas</p>
+  <p class="small">This site provides educational training content and does not constitute legal advice. Laws and enforcement policies change; confirm any real situation with your designated point of contact and legal counsel. Last updated December 2026.</p>
+</footer>
+<script>
+// Clicking "Modules" in the navbar opens the Modules page (on desktop);
+// hovering shows the dropdown list.
+document.querySelectorAll('.navbar .dropdown-toggle').forEach(function (a) {
+  if (a.textContent.trim().indexOf('Modules') === 0) {
+    a.setAttribute('href', 'modules.html');
+    a.addEventListener('click', function (e) {
+      if (window.innerWidth >= 768) {
+        e.stopPropagation();
+        window.location.href = 'modules.html';
+      }
+    });
+  }
+});
+</script>
+
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+
+
+</body>
+</html>

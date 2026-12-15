@@ -41,6 +41,8 @@ navbar:
           href: modules.html#m11
         - text: "Module 12: Capstone & certification"
           href: modules.html#m12
+    - text: "Find a clinic"
+      href: find_clinic.html
 output:
   html_document:
     theme: flatly

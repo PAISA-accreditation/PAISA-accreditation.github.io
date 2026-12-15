@@ -1,0 +1,97 @@
+---
+title: "Find a clinic"
+---
+
+```{=html}
+<style>
+  .finder { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 28px 30px; margin: 20px 0 30px; max-width: 760px; }
+  .finder label { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 17px; display: block; margin-bottom: 8px; }
+  .finder-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .finder input { flex: 1; min-width: 180px; font-size: 20px; padding: 10px 14px; border: 2px solid var(--line); border-radius: 6px; letter-spacing: 2px; }
+  .finder input:focus { outline: none; border-color: var(--red); }
+  .finder select { font-size: 16px; padding: 10px; border: 2px solid var(--line); border-radius: 6px; background: #fff; }
+  .finder .hint { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  .finder .err { color: var(--red); font-size: 15px; margin-top: 8px; display: none; }
+  #results { max-width: 760px; }
+  .result { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 18px 22px; margin: 12px 0; }
+  .result h4 { margin: 0 0 4px; color: var(--ink); }
+  .result .meta { color: var(--muted); font-size: 15px; }
+  .result .badge-ok { display: inline-block; background: var(--red); color: var(--cream); font-size: 12px; font-weight: 600; letter-spacing: 1px; padding: 3px 10px; border-radius: 4px; margin-bottom: 8px; }
+  .empty { border-left: none; background: var(--tint); border-radius: 8px; padding: 22px 26px; }
+  .empty h3 { margin-top: 0; }
+</style>
+
+<div class="page-head">
+  <h1>Find a PAISA-accredited clinic</h1>
+  <p>PAISA-accredited clinics have trained their staff to protect patients&rsquo; privacy and personal information during immigration enforcement encounters. Enter a ZIP code to search for an accredited clinic near you.</p>
+</div>
+
+<form class="finder" id="finder" autocomplete="off">
+  <label for="zip">ZIP code</label>
+  <div class="finder-row">
+    <input id="zip" inputmode="numeric" maxlength="5" placeholder="e.g. 77801" aria-describedby="ziphint">
+    <select id="range" aria-label="Search area">
+      <option value="5">This ZIP code only</option>
+      <option value="3" selected>Nearby area</option>
+    </select>
+    <button class="btn-paisa" type="submit">Search</button>
+  </div>
+  <div class="hint" id="ziphint">&ldquo;Nearby area&rdquo; includes ZIP codes that share the same first three digits.</div>
+  <div class="err" id="ziperr">Please enter a valid 5-digit ZIP code.</div>
+</form>
+
+<div id="results" aria-live="polite"></div>
+
+<h2>What to look for</h2>
+<p>Accredited clinics display the PAISA certificate where patients can see it, usually at the front desk or in the waiting room. Each certificate lists the clinic&rsquo;s name and the date through which its accreditation is valid.</p>
+
+<h2>Is your clinic interested in accreditation?</h2>
+<p>Clinics become accredited by completing the 12 online PAISA modules, submitting a written protocol, and completing a team drill. <a href="modules.html">Learn about the modules &rarr;</a></p>
+
+<p class="note">Accreditation indicates that a clinic&rsquo;s staff have completed PAISA training. It does not guarantee any particular outcome, and PAISA does not provide legal advice.</p>
+
+<script>
+(function () {
+  // Accredited clinics. Add one entry per clinic as they are certified, e.g.:
+  // { name: "Clinic name", address: "123 Main St", city: "Bryan", state: "TX", zip: "77801",
+  //   phone: "(979) 555-0100", languages: "English, Spanish", validThrough: "January 2028" }
+  var clinics = [];
+
+  var form = document.getElementById('finder');
+  var zipEl = document.getElementById('zip');
+  var err = document.getElementById('ziperr');
+  var out = document.getElementById('results');
+
+  zipEl.addEventListener('input', function () { zipEl.value = zipEl.value.replace(/\D/g, '').slice(0, 5); });
+
+  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var zip = zipEl.value.trim();
+    if (!/^\d{5}$/.test(zip)) { err.style.display = 'block'; zipEl.focus(); return; }
+    err.style.display = 'none';
+    var n = +document.getElementById('range').value;
+    var key = zip.slice(0, n);
+    var hits = clinics.filter(function (c) { return String(c.zip).slice(0, n) === key; });
+
+    if (hits.length === 0) {
+      out.innerHTML =
+        '<div class="empty"><h3>No accredited clinics found near ' + esc(zip) + ' yet</h3>' +
+        '<p>PAISA is a new program, and clinics are still completing their training. Please check back as more clinics become accredited.</p>' +
+        '<p>If you need care now, you can search for a community health center near you through the ' +
+        '<a href="https://findahealthcenter.hrsa.gov/" target="_blank">HRSA Find a Health Center</a> tool. ' +
+        'Community health centers serve patients regardless of their ability to pay.</p></div>';
+      return;
+    }
+    out.innerHTML = '<p><b>' + hits.length + '</b> accredited clinic' + (hits.length > 1 ? 's' : '') + ' found near ' + esc(zip) + ':</p>' +
+      hits.map(function (c) {
+        return '<div class="result"><span class="badge-ok">PAISA ACCREDITED</span><h4>' + esc(c.name) + '</h4>' +
+          '<div>' + esc(c.address) + ', ' + esc(c.city) + ', ' + esc(c.state) + ' ' + esc(c.zip) + '</div>' +
+          '<div class="meta">' + (c.phone ? esc(c.phone) + ' &middot; ' : '') + (c.languages ? 'Languages: ' + esc(c.languages) + ' &middot; ' : '') +
+          'Accredited through ' + esc(c.validThrough) + '</div></div>';
+      }).join('');
+  });
+})();
+</script>
+```
