@@ -21,7 +21,7 @@ title: "Modules"
   <div id="m5" class="mod u2 locked"><div class="mnum">5</div><h4>Phone &amp; digital inquiries</h4><p>Responding to phone calls, emails, and other remote requests for patient information.</p><span class="status">Coming soon</span></div>
   <div id="m6" class="mod u2 locked"><div class="mnum">6</div><h4>Chain of command &amp; point of contact</h4><p>Establishing who is contacted first and who is authorized to make decisions.</p><span class="status">Coming soon</span></div>
   <div id="m7" class="mod u2 locked"><div class="mnum">7</div><h4>In-person arrivals &amp; de-escalation</h4><p>A step-by-step response protocol and guidelines for safe interactions.</p><span class="status">Coming soon</span></div>
-  <div id="m8" class="mod u2 locked"><div class="mnum">8</div><h4>Team drill: rapid role assignment</h4><p>A team exercise completed together during a staff huddle.</p><span class="status">Coming soon</span></div>
+  <div id="m8" class="mod u2 locked"><div class="mnum">8</div><h4>Rapid role assignment &amp; continuity of care</h4><p>Knowing your role and your backup, so patient care and privacy continue when the right person isn&rsquo;t there.</p><span class="status">Coming soon</span></div>
 </div>
 
 <div class="unit-head u3"><span class="u">UNIT 3</span><div style="font-size:20px;font-family:Outfit">Protect trust</div></div>
@@ -29,6 +29,6 @@ title: "Modules"
   <div id="m9" class="mod u3 locked"><div class="mnum">9</div><h4>Proactive communication with patients</h4><p>Know-your-rights materials, signage, and community engagement.</p><span class="status">Coming soon</span></div>
   <div id="m10" class="mod u3 locked"><div class="mnum">10</div><h4>Trauma-informed interactions</h4><p>Supporting patients and staff during and after an enforcement encounter.</p><span class="status">Coming soon</span></div>
   <div id="m11" class="mod u3 locked"><div class="mnum">11</div><h4>Navigating sensitive statuses</h4><p>Considerations for undocumented patients, survivors, and individuals with criminal records.</p><span class="status">Coming soon</span></div>
-  <div id="m12" class="mod u3 live"><div class="mnum">12</div><h4>Capstone scenario &amp; certification check</h4><p>A final scenario integrating all units, leading to PAISA certification.</p><a class="btn-paisa" href="module12.html">Preview &rarr;</a></div>
+  <div id="m12" class="mod u3 live"><div class="mnum">12</div><h4>Capstone scenario &amp; certification check</h4><p>A team drill completed live with PAISA, bringing together all three units, leading to certification.</p><a class="btn-paisa" href="module12.html">Preview &rarr;</a></div>
 </div>
 ```
