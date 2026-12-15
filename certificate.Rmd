@@ -1,0 +1,208 @@
+---
+title: "Certificate demo"
+---
+
+```{=html}
+<style>
+  .gen-wrap { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; align-items: start; margin-top: 10px; }
+  @media (max-width: 900px) { .gen-wrap { grid-template-columns: 1fr; } }
+  .gen-form { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 22px; }
+  .gen-form label { display: block; font-family: "Outfit", sans-serif; font-weight: 600; font-size: 15px; margin: 14px 0 6px; }
+  .gen-form label:first-of-type { margin-top: 0; }
+  .gen-form input { width: 100%; box-sizing: border-box; font-size: 16px; padding: 9px 12px; border: 2px solid var(--line); border-radius: 6px; }
+  .gen-form input:focus { outline: none; border-color: var(--red); }
+  .gen-form .btn-paisa { width: 100%; margin-top: 20px; text-align: center; }
+  .gen-form .hint { font-size: 13px; color: var(--muted); margin-top: 10px; }
+  .preview-box { width: 100%; overflow: hidden; }
+  .scaler { transform-origin: top left; }
+  #printArea { display: none; }
+
+  /* ---- certificate (1056 x 816, letter landscape) ---- */
+  .cert { position: relative; width: 1056px; height: 816px; box-sizing: border-box; background: #B9312F; padding: 22px;
+    font-family: "Work Sans", Arial, sans-serif; color: #373636; box-shadow: 0 10px 30px rgba(0,0,0,.15); }
+  .cert * { box-sizing: border-box; }
+  .c-paper { width: 100%; height: 100%; background: #FBF8F2; padding: 14px; }
+  .c-rule1 { width: 100%; height: 100%; border: 1.5px solid #9C8333; padding: 5px; }
+  .c-rule2 { width: 100%; height: 100%; border: 1px solid #9C8333; padding: 28px 58px 24px; display: flex; flex-direction: column;
+    justify-content: space-between; text-align: center; }
+  .c-rule2 > div { width: 100%; display: flex; flex-direction: column; gap: 6px; }
+  .c-seal { display: block; margin: 0 auto 6px; }
+  .nw { white-space: nowrap; }
+  .c-kicker { font-size: 15px; font-weight: 600; letter-spacing: 5px; color: #9E2826; }
+  .c-serif-i { font-family: Lora, Georgia, serif; font-style: italic; }
+  .c-clinic { font-family: Lora, Georgia, serif; font-weight: 500; font-size: 46px; line-height: 1.15; color: #2B2A2A;
+    margin: 0 60px; padding-bottom: 8px; border-bottom: 1.5px solid #373636; white-space: nowrap; overflow: hidden; }
+  .c-paisa { font-family: Anton, Impact, sans-serif; font-size: 64px; line-height: 1; letter-spacing: 6px; color: #B9312F; }
+  .c-sub { font-family: Lora, Georgia, serif; font-size: 22px; color: #7A6200; }
+  .c-req { font-size: 14px; letter-spacing: 1px; color: #5C5858; white-space: pre; }
+  .c-desc { font-size: 15px; line-height: 1.5; max-width: 800px; margin: 0 auto; }
+  .c-es { font-family: Lora, Georgia, serif; font-style: italic; font-size: 17px; color: #9E2826; }
+  .c-foot { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; align-items: end; }
+  .c-foot > div { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+  .c-val { font-family: Lora, Georgia, serif; font-size: 18px; white-space: nowrap; }
+  .c-sig { font-family: "Mrs Saint Delafield", "Brush Script MT", cursive; font-size: 40px; line-height: 1; white-space: nowrap; color: #2B2A2A; }
+  .c-line { border-top: 1px solid #373636; width: 200px; }
+  .c-lab { font-size: 12px; letter-spacing: 1.5px; color: #5C5858; white-space: nowrap; text-transform: uppercase; }
+  .c-no { font-size: 12px; letter-spacing: 1px; color: #6E6A68; }
+  .c-watermark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+  .c-watermark span { transform: rotate(-24deg); font-family: Anton, Impact, sans-serif; font-size: 150px; letter-spacing: 16px;
+    color: rgba(185, 49, 47, .13); white-space: nowrap; }
+
+  @media print {
+    @page { size: letter landscape; margin: 0; }
+    html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; }
+    body > *:not(#printArea) { display: none !important; }
+    #printArea { display: block !important; }
+    .cert { box-shadow: none !important; page-break-inside: avoid; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    /* undo the site's black-and-white print defaults for the certificate */
+    .cert { background: #B9312F !important; }
+    .cert .c-paper { background: #FBF8F2 !important; }
+    .cert, .cert * { color: #373636 !important; }
+    .cert .c-kicker, .cert .c-es { color: #9E2826 !important; }
+    .cert .c-paisa { color: #B9312F !important; }
+    .cert .c-sub { color: #7A6200 !important; }
+    .cert .c-clinic, .cert .c-sig { color: #2B2A2A !important; }
+    .cert .c-req, .cert .c-lab { color: #5C5858 !important; }
+    .cert .c-no { color: #6E6A68 !important; }
+    .cert .c-watermark span { color: rgba(185, 49, 47, .13) !important; }
+    .cert .c-seal polygon { fill: #B9312F !important; }
+    .cert .c-seal text { fill: #FBF8F2 !important; }
+  }
+</style>
+
+<div class="page-head">
+  <h1>Certificate demo</h1>
+  <p>This demonstration shows how a PAISA certificate is generated once a clinic completes all accreditation requirements. Certificates created on this page are marked as samples and do not represent actual accreditation.</p>
+</div>
+
+<div class="gen-wrap">
+  <form class="gen-form" id="genForm" autocomplete="off">
+    <label for="fClinic">Clinic name</label>
+    <input id="fClinic" maxlength="70" value="Valle Verde Community Clinic">
+    <label for="fIssued">Date issued</label>
+    <input id="fIssued" maxlength="24" value="January 2027">
+    <label for="fValid">Valid through</label>
+    <input id="fValid" maxlength="24" value="January 2028">
+    <label for="fNo">Certificate number</label>
+    <input id="fNo" maxlength="24" value="PAISA-2027-001">
+    <button type="button" class="btn-paisa" id="fPrint">Print or save as PDF</button>
+    <p class="hint">In the print window, choose &ldquo;Save as PDF&rdquo; and turn on background graphics if the colors are missing.</p>
+  </form>
+
+  <div class="preview-box" id="previewBox">
+    <div class="scaler" id="scaler">
+      <div class="cert" id="cert">
+        <div class="c-paper"><div class="c-rule1"><div class="c-rule2">
+          <div>
+            <svg width="112" height="112" class="c-seal" viewBox="0 0 140 140" role="img" aria-label="PAISA seal">
+<polygon points="138.0,70.0 131.8,75.4 137.0,81.8 129.9,86.0 133.9,93.3 126.2,96.2 128.9,104.0 120.8,105.6 122.1,113.7 113.8,113.8 113.7,122.1 105.6,120.8 104.0,128.9 96.2,126.2 93.3,133.9 86.0,129.9 81.8,137.0 75.4,131.8 70.0,138.0 64.6,131.8 58.2,137.0 54.0,129.9 46.7,133.9 43.8,126.2 36.0,128.9 34.4,120.8 26.3,122.1 26.2,113.8 17.9,113.7 19.2,105.6 11.1,104.0 13.8,96.2 6.1,93.3 10.1,86.0 3.0,81.8 8.2,75.4 2.0,70.0 8.2,64.6 3.0,58.2 10.1,54.0 6.1,46.7 13.8,43.8 11.1,36.0 19.2,34.4 17.9,26.3 26.2,26.2 26.3,17.9 34.4,19.2 36.0,11.1 43.8,13.8 46.7,6.1 54.0,10.1 58.2,3.0 64.6,8.2 70.0,2.0 75.4,8.2 81.8,3.0 86.0,10.1 93.3,6.1 96.2,13.8 104.0,11.1 105.6,19.2 113.7,17.9 113.8,26.2 122.1,26.3 120.8,34.4 128.9,36.0 126.2,43.8 133.9,46.7 129.9,54.0 137.0,58.2 131.8,64.6" fill="#B9312F"></polygon>
+<circle cx="70" cy="70" r="55" fill="none" stroke="#FBF8F2" stroke-width="1.5"></circle>
+<circle cx="70" cy="70" r="33" fill="none" stroke="#FBF8F2" stroke-width="1"></circle>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(4.19 70 70)">P</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(12.56 70 70)">A</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(20.93 70 70)">T</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(29.30 70 70)">I</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(37.67 70 70)">E</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(46.05 70 70)">N</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(54.42 70 70)">T</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(71.16 70 70)">A</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(79.53 70 70)">D</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(87.91 70 70)">V</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(96.28 70 70)">O</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(104.65 70 70)">C</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(113.02 70 70)">A</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(121.40 70 70)">C</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(129.77 70 70)">Y</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(146.51 70 70)">·</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(163.26 70 70)">I</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(171.63 70 70)">N</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(180.00 70 70)">F</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(188.37 70 70)">O</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(196.74 70 70)">R</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(205.12 70 70)">M</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(213.49 70 70)">A</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(221.86 70 70)">T</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(230.23 70 70)">I</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(238.60 70 70)">O</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(246.98 70 70)">N</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(263.72 70 70)">S</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(272.09 70 70)">A</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(280.47 70 70)">N</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(288.84 70 70)">C</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(297.21 70 70)">T</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(305.58 70 70)">U</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(313.95 70 70)">A</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(322.33 70 70)">R</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(330.70 70 70)">Y</text>
+<text x="70" y="31" text-anchor="middle" font-family="Work Sans, Arial, sans-serif" font-size="8" font-weight="600" fill="#FBF8F2" transform="rotate(347.44 70 70)">·</text>
+<text x="70" y="77" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="20" letter-spacing="1" fill="#FBF8F2">PAISA</text>
+</svg>
+            <div class="c-kicker nw">CERTIFICATE OF ACCREDITATION</div>
+          </div>
+          <div>
+            <div class="c-serif-i nw" style="font-size:20px">This is to certify that</div>
+            <div class="c-clinic" id="oClinic">Valle Verde Community Clinic</div>
+            <div class="c-serif-i nw" style="font-size:18px;margin-top:8px">has completed all training requirements and is accredited as a</div>
+          </div>
+          <div>
+            <div class="c-paisa nw">P.A.I.S.A.</div>
+            <div class="c-sub nw">Patient Advocacy &amp; Information Sanctuary</div>
+          </div>
+          <div style="gap:8px">
+            <div class="c-req">PAISA STAFF TRAINING  &middot;  WRITTEN RESPONSE PROTOCOL  &middot;  TEAM MOCK DRILL</div>
+            <div class="c-desc">This facility has trained its staff to protect the privacy, personal information, and well-being of every patient during law enforcement encounters and information requests.</div>
+            <div class="c-es nw">Aqu&iacute; est&aacute; con su gente.</div>
+          </div>
+          <div class="c-foot">
+            <div><div class="c-val" id="oIssued">January 2027</div><div class="c-line"></div><div class="c-lab">Date issued</div></div>
+            <div><div class="c-sig">Zaid Torres Salinas</div><div class="c-line" style="width:240px"></div><div class="c-lab">Zaid Torres Salinas, Founder</div></div>
+            <div><div class="c-val" id="oValid">January 2028</div><div class="c-line"></div><div class="c-lab">Valid through</div></div>
+          </div>
+          <div><div class="c-no nw">Certificate No. <span id="oNo">PAISA-2027-001</span></div></div>
+        </div></div></div>
+        <div class="c-watermark" aria-hidden="true"><span>SAMPLE</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var pairs = [['fClinic', 'oClinic'], ['fIssued', 'oIssued'], ['fValid', 'oValid'], ['fNo', 'oNo']];
+  pairs.forEach(function (p) {
+    var inp = document.getElementById(p[0]), out = document.getElementById(p[1]);
+    inp.addEventListener('input', function () { out.textContent = inp.value || ' '; fitName(); });
+  });
+  // shrink the clinic name if it is too long for the line
+  function fitName() {
+    var el = document.getElementById('oClinic'), size = 46;
+    el.style.fontSize = size + 'px';
+    while (el.scrollWidth > el.clientWidth - 12 && size > 24) { size -= 2; el.style.fontSize = size + 'px'; }
+  }
+  // scale the 1056px certificate to fit the preview column
+  function fit() {
+    var box = document.getElementById('previewBox'), sc = document.getElementById('scaler');
+    var s = Math.min(1, box.clientWidth / 1056);
+    sc.style.transform = 'scale(' + s + ')';
+    box.style.height = (816 * s) + 'px';
+  }
+  window.addEventListener('resize', fit);
+  // print only the certificate: put a full-size copy directly in <body> while printing
+  function makePrintCopy() {
+    removePrintCopy();
+    var area = document.createElement('div');
+    area.id = 'printArea';
+    area.appendChild(document.getElementById('cert').cloneNode(true));
+    area.firstChild.removeAttribute('id');
+    document.body.appendChild(area);
+  }
+  function removePrintCopy() { var a = document.getElementById('printArea'); if (a) a.remove(); }
+  window.addEventListener('beforeprint', makePrintCopy);
+  window.addEventListener('afterprint', removePrintCopy);
+  document.getElementById('fPrint').onclick = function () { makePrintCopy(); window.print(); };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(); fitName(); });
+  fit(); fitName();
+})();
+</script>
+```
