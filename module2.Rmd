@@ -46,7 +46,7 @@ title: "Module 2: Judicial vs. Administrative Warrants"
   <p class="note" style="margin-top:0">Throughout this module, &ldquo;point of contact&rdquo; means the person your clinic designates to handle law enforcement encounters (see Module 6). PAISA does not serve as a point of contact or provide legal advice; each clinic relies on its own leadership and legal counsel.</p>
 
   <h3>Not every &ldquo;warrant&rdquo; is the same</h3>
-  <p>The word <b>warrant</b> gets used for two very different documents. The key question is simple: <b>who signed it?</b></p>
+  <p>The word <b>warrant</b> gets used for two very different documents. The key question is simple: <b>who signed it?</b><sup class="ref"><a href="#src-1" onclick="document.getElementById('sources').open=true">1</a></sup></p>
 
   <table class="compare">
     <tr><th></th><th class="j">Judicial warrant</th><th class="a">Administrative (ICE) warrant</th></tr>
@@ -90,22 +90,22 @@ title: "Module 2: Judicial vs. Administrative Warrants"
   <h3>Public vs. private areas</h3>
   <div class="card-grid">
     <div class="pcard"><h4 style="color:var(--slate)">Public areas</h4>Places anyone can walk into: the parking lot, waiting room, and lobby. Agents can be in these areas without a warrant.</div>
-    <div class="pcard"><h4 style="color:var(--red)">Private areas</h4>Places only patients and staff can go: exam rooms, labs, offices, and records rooms. Agents need a <b>judicial warrant</b> or <b>consent</b> to enter.</div>
+    <div class="pcard"><h4 style="color:var(--red)">Private areas</h4>Places only patients and staff can go: exam rooms, labs, offices, and records rooms. Agents need a <b>judicial warrant</b> or <b>consent</b> to enter.<sup class="ref"><a href="#src-2" onclick="document.getElementById('sources').open=true">2</a></sup></div>
     <div class="pcard"><h4>Make it clear</h4>Label private areas with signs like &ldquo;Staff and patients only.&rdquo; Your clinic&rsquo;s protocol (Module 6) names who can give or refuse consent.</div>
   </div>
 
   <h3>Patient information</h3>
-  <p>Staff can decline to give patient information to law enforcement unless there is a judicial warrant or court order. HIPAA allows a clinic to disclose records to comply with a court order or court-ordered warrant, but that decision belongs to your clinic&rsquo;s <b>designated point of contact and its legal counsel</b>, not the person at the front desk.</p>
+  <p>Staff can decline to give patient information to law enforcement unless there is a judicial warrant or court order. HIPAA allows a clinic to disclose records to comply with a court order or court-ordered warrant, but that decision belongs to your clinic&rsquo;s <b>designated point of contact and its legal counsel</b>, not the person at the front desk.<sup class="ref"><a href="#src-3" onclick="document.getElementById('sources').open=true">3</a></sup></p>
   <p><b>Phone calls and emails are never warrants.</b> If someone calls asking whether a patient is here, don&rsquo;t confirm or deny. Take their name, agency, and number, and pass it to your point of contact. (Module 5 covers this in depth.)</p>
 
   <h3>What you should never do</h3>
   <div class="card-grid">
-    <div class="pcard"><h4>Don&rsquo;t physically block</h4>Don&rsquo;t touch or physically obstruct agents, even if you believe the paper isn&rsquo;t valid.</div>
+    <div class="pcard"><h4>Don&rsquo;t physically block</h4>Don&rsquo;t touch or physically obstruct agents, even if you believe the paper isn&rsquo;t valid.<sup class="ref"><a href="#src-5" onclick="document.getElementById('sources').open=true">5</a></sup></div>
     <div class="pcard"><h4>Don&rsquo;t lie</h4>You can say &ldquo;I can&rsquo;t share patient information,&rdquo; but don&rsquo;t give false information.</div>
     <div class="pcard"><h4>Don&rsquo;t hide or destroy records</h4>Protect records by following the protocol, not by removing them.</div>
   </div>
 
-  <p class="disclaimer"><b>A note on change:</b> In 2025, ICE claimed in an internal memo that Form I-205 lets officers enter <i>homes</i>. Legal experts dispute this, and it doesn&rsquo;t change your role: check the signature, don&rsquo;t consent, don&rsquo;t obstruct, and call your point of contact.</p>
+  <p class="disclaimer"><b>A note on change:</b> In 2025, ICE claimed in an internal memo that Form I-205 lets officers enter <i>homes</i>. Legal experts dispute this, and it doesn&rsquo;t change your role: check the signature, don&rsquo;t consent, don&rsquo;t obstruct, and call your point of contact.<sup class="ref"><a href="#src-4" onclick="document.getElementById('sources').open=true">4</a></sup></p>
 
   <h3>Your 4-step check</h3>
   <div class="four-steps">
@@ -143,10 +143,9 @@ title: "Module 2: Judicial vs. Administrative Warrants"
   </div>
 
   <div class="activity">
-    <h3>Activity C &middot; Map the clinic</h3>
-    <p>Mark each part of Valle Verde as <b>Public</b> or <b>Private</b>, then check your answers.</p>
-    <div class="spaces" id="spaceWrap"></div>
-    <p style="margin-top:16px"><button class="btn-paisa" id="checkSpaces">Check my map</button> &nbsp; <span class="score" id="spaceScore"></span></p>
+    <h3>Activity C &middot; Document inspector</h3>
+    <p>Papers are handed across the front desk. Find who signed each one, then decide what it is.</p>
+    <div id="docGame"></div>
   </div>
 </section>
 
@@ -207,7 +206,7 @@ title: "Module 2: Judicial vs. Administrative Warrants"
       <div id="m2qOk" class="feedback good" style="margin-top:12px"></div>
     </form>
   </div>
-  <p class="disclaimer no-print" style="margin-top:24px">Next up: <b>Module 3 &middot; Patient protections: HIPAA, EMTALA, ADA</b> (coming soon).</p>
+  <p class="disclaimer no-print" style="margin-top:24px">Next up: <a href="module3.html"><b>Module 3: Patient protections: HIPAA, EMTALA, and civil rights laws</b></a></p>
 </section>
 
 <div class="step-nav no-print">
@@ -215,6 +214,27 @@ title: "Module 2: Judicial vs. Administrative Warrants"
   <button class="btn-paisa" id="nextBtn">Next &rarr;</button>
 </div>
 
+<details class="m-sources" id="sources">
+  <summary>Sources and legal references (6)</summary>
+  <ol>
+    <li id="src-1">National Immigration Law Center, &ldquo;Subpoenas and Warrants&rdquo; (January 2025). <a href="https://www.nilc.org/wp-content/uploads/2025/01/2025-Subpoenas-Warrants_.pdf" target="_blank" rel="noopener">Link</a></li>
+    <li id="src-2">ACLU of Alaska, &ldquo;Immigration Enforcement: Guidance for Health Centers&rdquo; (updated August 2026), noting that an administrative warrant or immigration subpoena does not require access to private areas. <a href="https://www.acluak.org/app/uploads/2026/08/Updated-8.26-Immigration-Enforcement-%E2%80%93-Guidance-for-Health-Centers.pdf" target="_blank" rel="noopener">Link</a></li>
+    <li id="src-3">U.S. Department of Health &amp; Human Services, HIPAA FAQ on disclosures to law enforcement officials (45 CFR 164.512(f)). <a href="https://www.hhs.gov/hipaa/for-professionals/faq/505/what-does-the-privacy-rule-allow-covered-entities-to-disclose-to-law-enforcement-officials/index.html" target="_blank" rel="noopener">Link</a></li>
+    <li id="src-4">Immigrant Legal Resource Center, statement on the 2025 ICE memo concerning entry into homes with administrative warrants. <a href="https://www.ilrc.org/node/3981" target="_blank" rel="noopener">Link</a></li>
+    <li id="src-5">Pennsylvania Departments of Health and Human Services, &ldquo;Advisory Relating to Immigration Enforcement Activities in Health Care and Social Services Facilities.&rdquo; <a href="https://www.pa.gov/content/dam/copapwp-pagov/en/governor/documents/healthcaresocialservices-immigrationenforcement.pdf" target="_blank" rel="noopener">Link</a></li>
+    <li id="src-6">American College of Emergency Physicians, &ldquo;Navigating Immigration Enforcement in the ED&rdquo; (January 31, 2025). <a href="https://acep.org/siteassets/new-pdfs/advocacy/navigating-immigration-enforcement-in-the-ed.pdf" target="_blank" rel="noopener">Link</a></li>
+  </ol>
+</details>
+<style>
+.m-sources{margin:44px 0 10px;max-width:860px;border-top:1px solid #ddd;padding-top:10px}
+.m-sources summary{cursor:pointer;color:#6b6b6b;font-size:15px;padding:6px 0}
+.m-sources ol{font-size:14px;color:#6b6b6b;padding-left:22px}
+.m-sources li{margin-bottom:6px}
+sup.ref a{font-size:11px;color:#888;text-decoration:none;margin-left:1px}
+</style>
+
+
+<script src="paisa-games.js"></script>
 <script>
 (function () {
   var cur = 0, N = 5, done = {}, passed = false, quizScore = null;
@@ -320,42 +340,36 @@ title: "Module 2: Judicial vs. Administrative Warrants"
     };
   });
 
-  // ---------- Step 3C: map the clinic
-  var spaces = [
-    ['Parking lot', 'pub', 'Open to anyone: public.'],
-    ['Waiting room', 'pub', 'Anyone can walk in: public.'],
-    ['Front desk lobby', 'pub', 'Open to the public; the area behind the desk is not.'],
-    ['Exam rooms', 'pri', 'Only patients and staff: private.'],
-    ['Lab', 'pri', 'Staff only: private.'],
-    ['Records office', 'pri', 'Holds patient information: private.'],
-    ['Staff break room', 'pri', 'Staff only: private.'],
-    ['Hallway past the &ldquo;Staff &amp; patients only&rdquo; door', 'pri', 'Signs mark it as restricted: private.']
-  ];
-  var spaceWrap = document.getElementById('spaceWrap'), spaceSel = {};
-  spaces.forEach(function (sp, i) {
-    var d = document.createElement('div'); d.className = 'space';
-    d.innerHTML = '<div class="nm">' + sp[0] + '</div><div class="tog"><button data-v="pub">Public</button><button data-v="pri">Private</button></div><div class="why"></div>';
-    d.querySelectorAll('.tog button').forEach(function (b) {
-      b.onclick = function () {
-        spaceSel[i] = b.dataset.v;
-        d.querySelectorAll('.tog button').forEach(function (x) { x.className = ''; });
-        b.className = b.dataset.v === 'pub' ? 'sel-pub' : 'sel-pri';
-        d.classList.remove('right', 'wrong');
-      };
-    });
-    spaceWrap.appendChild(d);
+  // ---------- Step 3C: document inspector
+  PAISA_GAMES.docinspect(document.getElementById('docGame'), {
+    done: 'The fastest test is the signature line. A judge of a U.S. district court means judicial. An immigration officer, an agency official, or an immigration judge does not.',
+    docs: [
+      { hdr: 'UNITED STATES DISTRICT COURT<br>for the Southern District of Texas', title: 'SEARCH AND SEIZURE WARRANT',
+        body: 'To any authorized law enforcement officer: You are commanded to search the records office of Valle Verde Community Clinic, 120 Main St., for the records described in Attachment A.',
+        sig: 'Hon. A. Ram&iacute;rez, United States Magistrate Judge', judicial: true,
+        why: 'Signed by a magistrate judge of a U.S. district court. It allows a search of the places it lists, and only those. Your point of contact checks its scope and calls counsel.' },
+      { hdr: 'U.S. DEPARTMENT OF HOMELAND SECURITY', form: 'Form I-200', title: 'WARRANT FOR ARREST OF ALIEN',
+        body: 'To any immigration officer: You are commanded to arrest and take into custody for removal proceedings <b>Ana Morales</b>.',
+        sig: 'Supervisory Detention and Deportation Officer, ICE', judicial: false,
+        why: 'Signed by an immigration officer, not a judge. An administrative warrant does not authorize entry into private areas without consent.' },
+      { hdr: 'U.S. DEPARTMENT OF HOMELAND SECURITY', form: 'Form I-205', title: 'WARRANT OF REMOVAL/DEPORTATION',
+        body: 'To any officer of United States Immigration and Customs Enforcement: <b>Luis Herrera</b> is subject to removal from the United States.',
+        sig: 'Field Office Director, Enforcement and Removal Operations', judicial: false,
+        why: 'Also administrative: signed by an ICE official. Despite the word &ldquo;warrant&rdquo; in the title, no judge reviewed it.' },
+      { hdr: 'U.S. DEPARTMENT OF HOMELAND SECURITY<br>Immigration and Customs Enforcement', title: 'IMMIGRATION ENFORCEMENT SUBPOENA',
+        body: 'You are required to produce all medical and billing records for the person named below within <b>10 days</b> of service.',
+        sig: 'Special Agent, Homeland Security Investigations', judicial: false,
+        why: 'An administrative subpoena, signed by an agency official. It is not self-executing. Date-stamp it and give it to the point of contact so counsel can decide how to respond.' },
+      { hdr: 'U.S. DEPARTMENT OF JUSTICE<br>Executive Office for Immigration Review &middot; Immigration Court', title: 'ORDER OF THE IMMIGRATION JUDGE',
+        body: 'Upon consideration of the record, it is HEREBY ORDERED that the respondent be removed from the United States.',
+        sig: 'Immigration Judge', judicial: false,
+        why: 'The tricky one. An immigration judge works for the Department of Justice, not a U.S. district court. This is not a judicial warrant and does not authorize entry into private areas.' },
+      { hdr: 'UNITED STATES DISTRICT COURT<br>for the Western District of Texas', title: 'ORDER FOR PRODUCTION OF RECORDS',
+        body: 'The custodian of records of Valle Verde Community Clinic shall produce the records described in this order by January 15, 2027.',
+        sig: 'Hon. M. Whitfield, United States District Judge', judicial: true,
+        why: 'A court order signed by a federal district judge. HIPAA permits disclosure of the records the order describes. Counsel decides how the clinic responds.' }
+    ]
   });
-  document.getElementById('checkSpaces').onclick = function () {
-    var s = 0;
-    spaceWrap.querySelectorAll('.space').forEach(function (d, i) {
-      d.classList.remove('right', 'wrong');
-      if (!spaceSel[i]) return;
-      var ok = spaceSel[i] === spaces[i][1]; if (ok) s++;
-      d.classList.add(ok ? 'right' : 'wrong');
-      d.querySelector('.why').innerHTML = (ok ? '&#10003; ' : '&#10007; ') + spaces[i][2];
-    });
-    document.getElementById('spaceScore').textContent = s + ' / 8';
-  };
 
   // ---------- Step 4: quick check
   var qs = [

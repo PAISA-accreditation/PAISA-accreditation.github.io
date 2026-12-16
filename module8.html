@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Module 8: Role assignment &amp; continuity of care</title>
+
+<script src="site_libs/header-attrs-2.32/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Mrs+Saint+Delafield&family=Lora:ital,wght@0,400;0,600;1,400&family=Outfit:wght@400;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+      .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+<link rel="stylesheet" href="styles.css" type="text/css" />
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">P.A.I.S.A.</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Home</a>
+</li>
+<li>
+  <a href="why_now.html">Why now</a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Modules
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="modules.html">All modules</a>
+    </li>
+    <li class="divider"></li>
+    <li class="dropdown-header">Unit 1: Know the law</li>
+    <li>
+      <a href="module1.html">Module 1: Why PAISA</a>
+    </li>
+    <li>
+      <a href="module2.html">Module 2: Judicial vs. administrative warrants</a>
+    </li>
+    <li>
+      <a href="module3.html">Module 3: HIPAA, EMTALA, ADA</a>
+    </li>
+    <li>
+      <a href="module4.html">Module 4: Public vs. private spaces</a>
+    </li>
+    <li class="divider"></li>
+    <li class="dropdown-header">Unit 2: Respond as a team</li>
+    <li>
+      <a href="module5.html">Module 5: Phone &amp; digital inquiries</a>
+    </li>
+    <li>
+      <a href="module6.html">Module 6: Chain of command</a>
+    </li>
+    <li>
+      <a href="module7.html">Module 7: In-person arrivals</a>
+    </li>
+    <li>
+      <a href="module8.html">Module 8: Role assignment &amp; continuity of care</a>
+    </li>
+    <li class="divider"></li>
+    <li class="dropdown-header">Unit 3: Protect trust</li>
+    <li>
+      <a href="modules.html#m9">Module 9: Proactive communication</a>
+    </li>
+    <li>
+      <a href="modules.html#m10">Module 10: Trauma-informed interactions</a>
+    </li>
+    <li>
+      <a href="modules.html#m11">Module 11: Sensitive statuses</a>
+    </li>
+    <li>
+      <a href="module12.html">Module 12: Capstone &amp; certification</a>
+    </li>
+  </ul>
+</li>
+<li>
+  <a href="find_clinic.html">Find a clinic</a>
+</li>
+<li>
+  <a href="certificate.html">Certificate demo</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Module 8: Role assignment &amp; continuity
+of care</h1>
+
+</div>
+
+
+<div id="moduleRoot"></div>
+<script src="module-engine.js"></script>
+<script src="clinic-game.js"></script>
+<script src="paisa-games.js"></script>
+<script>
+PAISA.render({
+  num: 8, unit: 2, unitName: 'Respond as a team',
+  title: 'Rapid role assignment and continuity of care',
+  intro: 'Estimated time: 15 minutes. When an encounter happens, several things must occur at once. This module covers how roles are assigned quickly, how patient care continues, and what happens afterward.',
+  draft: true,
+  minutes: [2, 7, 4, 2],
+
+  scenario: {
+    clock: 'FRIDAY, 4:45 PM',
+    html: '<p>It is fifteen minutes before closing at <b>Valle Verde Community Clinic</b>. Two officers arrive at the front desk. Today&rsquo;s point of contact, the clinic manager, called in sick this morning.</p>' +
+          '<p>Five staff members are on shift: a receptionist, a medical assistant, a nurse, a physician, and a billing clerk.</p>',
+    question: 'What should happen?',
+    choices: [
+      { text: 'The receptionist handles it, since they are already at the desk.', good: false,
+        fb: 'The receptionist&rsquo;s job is the script and the alert, not reviewing documents or deciding on consent.' },
+      { text: 'The first backup on the posted on-call list becomes today&rsquo;s point of contact, and the other roles are assigned from the role card.', good: true,
+        fb: 'Correct. Backups exist for exactly this moment. A role card lets the team assign jobs in seconds.' },
+      { text: 'Close the clinic early and send everyone home.', good: false,
+        fb: 'Patients in the building still need care, and closing in a rush can cause confusion and panic.' },
+      { text: 'Wait until the manager can be reached by phone.', good: false,
+        fb: 'Waiting leaves officers without a responder and staff without direction. Use the backup.' }
+    ],
+    wrapup: '<p>Valle Verde&rsquo;s role card names the nurse as the first backup this week. Within a minute: the nurse is point of contact, the receptionist keeps the front desk calm, the medical assistant documents, the physician continues seeing patients, and the billing clerk calls counsel.</p>'
+  },
+
+  lesson: `
+<h3>Four roles in every encounter</h3>
+<table class="pm-table">
+  <tr><th>Role</th><th>What they do</th></tr>
+  <tr><td><b>Point of contact</b></td><td>Speaks with officers, reviews documents, states the clinic&rsquo;s position on consent.</td></tr>
+  <tr><td><b>Front desk lead</b></td><td>Uses the script, keeps the waiting room calm, directs officers to a public area to wait.</td></tr>
+  <tr><td><b>Documenter</b></td><td>Writes down times, names, badge numbers, and what happened, without interfering.</td></tr>
+  <tr><td><b>Care lead</b></td><td>Makes sure patient care continues and patients are reassured.</td></tr>
+</table>
+<p>Your clinic&rsquo;s role card should list who fills each role and their backups. In a small clinic, one person may hold two roles, except the point of contact, who should focus only on the encounter.</p>
+
+<h3>Patient care continues</h3>
+<p>Law enforcement activity should not interrupt medical care unless there is an immediate safety threat.[[1]] If a patient is critically ill or unstable, the clinical team should explain that medical care takes priority.[[2]] Hospitals with emergency departments must still screen and stabilize patients under EMTALA (Module 3).</p>
+
+<h3>If a patient is detained</h3>
+<ul>
+  <li>The care team should make sure the patient leaves with discharge instructions and information about needed medications, as permitted by HIPAA and clinic policy.[[3]]</li>
+  <li>Offer the patient contact information for local immigration legal aid organizations.[[2]]</li>
+  <li>Follow your clinic&rsquo;s policy on contacting a patient&rsquo;s emergency contact. The patient&rsquo;s wishes come first.</li>
+</ul>
+
+<h3>After the encounter</h3>
+<ol>
+  <li>The documenter completes the incident log while details are fresh.[[2]]</li>
+  <li>The point of contact sends the log and any documents to counsel.</li>
+  <li>Leadership holds a short debrief: what worked, what to change.</li>
+  <li>Check on staff. Encounters are stressful, and support matters.</li>
+  <li>Update the protocol and role card if needed.</li>
+</ol>
+<p class="keyline">The team practices this together in the <b>Module 12 capstone drill</b> during the live check-in with PAISA.</p>
+`,
+
+  activities: [
+    { type: 'roles', title: 'Activity A &middot; Friday 4:45 drill',
+      intro: 'The point of contact is out sick and officers are about to arrive. Assign the four roles, then run the drill and see whether every task is covered.',
+      card: '<b>This week&rsquo;s role card.</b> Point of contact: <s>María López, clinic manager</s> <span style="color:#B9312F">(out sick today)</span> &middot; Backup 1: Priya, nurse &middot; Backup 2: Dr. Chen, physician',
+      instructions: 'Tap a person, then tap a role. One person per role. Whoever is left keeps doing their normal work.',
+      done: 'Roles were set in under a minute, patient care never stopped, and every request went to the right person.',
+      staff: [
+        { id: 'jamie', name: 'Jamie', short: 'Jamie', job: 'Receptionist', home: [430, 248], skin: '#A9714B' },
+        { id: 'priya', name: 'Priya', short: 'Priya', job: 'Nurse &middot; Backup 1', home: [515, 250], skin: '#B07A55' },
+        { id: 'chen', name: 'Dr. Chen', short: 'Dr. Chen', job: 'Physician &middot; Backup 2', home: [712, 222], skin: '#E0B48F' },
+        { id: 'luis', name: 'Luis', short: 'Luis', job: 'Medical assistant', home: [700, 100], skin: '#8D5A3B' },
+        { id: 'ken', name: 'Ken', short: 'Ken', job: 'Billing clerk', home: [420, 92], skin: '#D4A27F' }
+      ],
+      roles: [
+        { id: 'poc', name: 'Point of contact', desc: 'Speaks with officers, reviews documents.', pos: [372, 300] },
+        { id: 'desk', name: 'Front desk lead', desc: 'Script, alert, phones, calm lobby.', pos: [430, 248] },
+        { id: 'doc', name: 'Documenter', desc: 'Writes down times, names, badge numbers.', pos: [272, 270] },
+        { id: 'care', name: 'Care lead', desc: 'Keeps patient care going.', pos: [690, 236] }
+      ],
+      events: [
+        { time: '4:45 PM', role: 'desk', text: 'Two officers arrive at the front desk.', check: function (w) {
+            return w === 'jamie' ? [true, 'Jamie, already at the desk, uses the script and sends the alert.'] : [false, 'Jamie is the one at the front desk. The front desk lead should be the person already there to use the script and send the alert.']; } },
+        { time: '4:46 PM', role: 'poc', text: 'The alert goes out. Who comes to the lobby?', check: function (w) {
+            return w === 'priya' ? [true, 'Priya, the first backup on the card, becomes today&rsquo;s point of contact.'] :
+              w === 'chen' ? [false, 'Dr. Chen is the second backup and is mid-exam. The first backup, Priya, is available, so she should step in.'] :
+              [false, 'That person is not on the on-call list. The point of contact should be a trained backup from the card: Priya first.']; } },
+        { time: '4:47 PM', role: 'poc', text: 'An officer hands over a document.', check: function (w) {
+            return w === 'priya' ? [true, 'Priya reviews it: a Form I-200 signed by an immigration officer. She states that the clinic does not consent to entry.'] : [false, 'Reviewing documents needs the trained point of contact from the role card.']; } },
+        { time: '4:48 PM', role: 'doc', text: 'Times, names, and badge numbers need to be written down.', check: function (w) {
+            return (w === 'ken' || w === 'luis') ? [true, (w === 'ken' ? 'Ken' : 'Luis') + ' documents from the lobby without interfering.'] : [false, 'Dr. Chen is needed with patients. Someone not providing care, like Ken, should document.']; } },
+        { time: '4:50 PM', role: 'care', text: 'Ana, in Exam 2, needs her visit finished and her insulin instructions.', check: function (w) {
+            return (w === 'chen' || w === 'luis') ? [true, (w === 'chen' ? 'Dr. Chen' : 'Luis') + ' keeps Ana&rsquo;s visit on track. Care never stops.'] : [false, 'The care lead needs to be clinical: Dr. Chen or Luis.']; } },
+        { time: '4:55 PM', role: 'desk', text: 'The phone rings: a caller from DHS asks about a patient.', check: function (w) {
+            return w === 'jamie' ? [true, 'Jamie uses the phone script and adds the call to the request log.'] : [false, 'The phones are at the front desk, with Jamie.']; } }
+      ] },
+    { type: 'order', title: 'Activity B &middot; After the encounter',
+      intro: 'Click the steps in order.',
+      items: [
+        'Complete the incident log while details are fresh.',
+        'Send the log and any documents to legal counsel.',
+        'Hold a short team debrief.',
+        'Check on staff well-being.',
+        'Update the protocol and role card.'
+      ] }
+  ],
+
+  quiz: [
+    { q: 'The point of contact is out sick. Who responds?', o: ['Whoever is closest', 'The first backup on the on-call list', 'The officer decides', 'No one'], a: 1,
+      e: 'Backups exist so someone is always ready.' },
+    { q: 'Which role should not be combined with another?', o: ['Documenter', 'Care lead', 'Point of contact', 'Front desk lead'], a: 2,
+      e: 'The point of contact should focus only on the encounter.' },
+    { q: 'Should patient care stop when officers arrive?', o: ['Yes, always', 'No, unless there is an immediate safety threat', 'Only for walk-in patients', 'Only if officers ask'], a: 1,
+      e: 'Law enforcement activity should not interrupt care absent an immediate safety threat.' },
+    { q: 'If a patient is detained, the care team can:', o: ['Prevent the arrest', 'Provide discharge instructions and medication information, as permitted', 'Hide their records', 'Do nothing'], a: 1,
+      e: 'Continuity of care protects the patient&rsquo;s health.' },
+    { q: 'When should the incident log be completed?', o: ['The next week', 'Right after the encounter', 'Only if counsel asks', 'Never'], a: 1,
+      e: 'Details are most accurate right away.' }
+  ],
+
+  takeaway: `
+<ul>
+  <li>Four roles: <b>point of contact, front desk lead, documenter, care lead</b>, each with backups on a posted role card.</li>
+  <li>Patient care continues unless there is an immediate safety threat.</li>
+  <li>If a patient is detained, help them leave with the information they need for their health.</li>
+  <li>Log, notify counsel, debrief, support staff, and update the plan.</li>
+</ul>`,
+
+  next: '<a href="modules.html"><b>Back to all modules</b></a>',
+
+  sources: [
+    { text: 'American College of Emergency Physicians, &ldquo;Understanding the Effects of Law Enforcement Presence in the Emergency Department&rdquo; (policy statement, September 2024).', url: 'https://acep.org/siteassets/new-pdfs/policy-statements/understanding-the-effects-of-law-enforcement-presence-in-the-emergency-department.pdf' },
+    { text: 'Emergency Medicine Residents&rsquo; Association, &ldquo;Responding to ICE in Emergency Departments: Protecting Patients and Navigating Legal Obligations.&rdquo;', url: 'https://www.emra.org/emresident/article/ice-in-the-ed' },
+    { text: 'Physicians for Human Rights and National Immigration Law Center, &ldquo;Health Care and U.S. Immigration Enforcement: What Providers Need to Know&rdquo; (2025).', url: 'https://phr.org/our-work/resources/health-care-and-u-s-immigration-enforcement-what-providers-need-to-know/' }
+  ]
+});
+</script>
+
+<footer class="paisa-footer">
+  <p><strong>P.A.I.S.A.</strong> &middot; Patient Advocacy &amp; Information Sanctuary Accreditation &middot; Created by Zaid Torres Salinas</p>
+  <p class="small">This site provides educational training content and does not constitute legal advice. Laws and enforcement policies change; confirm any real situation with your designated point of contact and legal counsel. Last updated December 2026.</p>
+</footer>
+<script>
+// Clicking "Modules" in the navbar opens the Modules page (on desktop);
+// hovering shows the dropdown list.
+document.querySelectorAll('.navbar .dropdown-toggle').forEach(function (a) {
+  if (a.textContent.trim().indexOf('Modules') === 0) {
+    a.setAttribute('href', 'modules.html');
+    a.addEventListener('click', function (e) {
+      if (window.innerWidth >= 768) {
+        e.stopPropagation();
+        window.location.href = 'modules.html';
+      }
+    });
+  }
+});
+</script>
+
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+
+
+</body>
+</html>

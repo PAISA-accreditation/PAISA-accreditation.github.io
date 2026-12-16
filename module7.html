@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Module 7: In-person arrivals</title>
+
+<script src="site_libs/header-attrs-2.32/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Mrs+Saint+Delafield&family=Lora:ital,wght@0,400;0,600;1,400&family=Outfit:wght@400;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+      .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+<link rel="stylesheet" href="styles.css" type="text/css" />
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">P.A.I.S.A.</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Home</a>
+</li>
+<li>
+  <a href="why_now.html">Why now</a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Modules
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="modules.html">All modules</a>
+    </li>
+    <li class="divider"></li>
+    <li class="dropdown-header">Unit 1: Know the law</li>
+    <li>
+      <a href="module1.html">Module 1: Why PAISA</a>
+    </li>
+    <li>
+      <a href="module2.html">Module 2: Judicial vs. administrative warrants</a>
+    </li>
+    <li>
+      <a href="module3.html">Module 3: HIPAA, EMTALA, ADA</a>
+    </li>
+    <li>
+      <a href="module4.html">Module 4: Public vs. private spaces</a>
+    </li>
+    <li class="divider"></li>
+    <li class="dropdown-header">Unit 2: Respond as a team</li>
+    <li>
+      <a href="module5.html">Module 5: Phone &amp; digital inquiries</a>
+    </li>
+    <li>
+      <a href="module6.html">Module 6: Chain of command</a>
+    </li>
+    <li>
+      <a href="module7.html">Module 7: In-person arrivals</a>
+    </li>
+    <li>
+      <a href="module8.html">Module 8: Role assignment &amp; continuity of care</a>
+    </li>
+    <li class="divider"></li>
+    <li class="dropdown-header">Unit 3: Protect trust</li>
+    <li>
+      <a href="modules.html#m9">Module 9: Proactive communication</a>
+    </li>
+    <li>
+      <a href="modules.html#m10">Module 10: Trauma-informed interactions</a>
+    </li>
+    <li>
+      <a href="modules.html#m11">Module 11: Sensitive statuses</a>
+    </li>
+    <li>
+      <a href="module12.html">Module 12: Capstone &amp; certification</a>
+    </li>
+  </ul>
+</li>
+<li>
+  <a href="find_clinic.html">Find a clinic</a>
+</li>
+<li>
+  <a href="certificate.html">Certificate demo</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Module 7: In-person arrivals</h1>
+
+</div>
+
+
+<div id="moduleRoot"></div>
+<script src="module-engine.js"></script>
+<script src="clinic-game.js"></script>
+<script src="paisa-games.js"></script>
+<script>
+PAISA.render({
+  num: 7, unit: 2, unitName: 'Respond as a team',
+  title: 'In-person arrivals and de-escalation',
+  intro: 'Estimated time: 15 minutes. This module walks through what to do, and what not to do, when officers arrive in person, and how to keep the situation calm for patients and staff.',
+  draft: true,
+  minutes: [2, 7, 4, 2],
+
+  scenario: {
+    clock: 'MONDAY, 11:05 AM',
+    html: '<p>Three officers in vests marked &ldquo;POLICE&nbsp;&middot;&nbsp;ICE&rdquo; enter <b>Valle Verde Community Clinic</b>. The waiting room goes quiet. A child starts crying. One officer says loudly:</p>' +
+          '<p><em>&ldquo;We&rsquo;re looking for Marco Díaz. We know he&rsquo;s here. Bring him out.&rdquo;</em></p>',
+    question: 'What should the receptionist do first?',
+    choices: [
+      { text: 'Tell the officer Marco left through the back.', good: false,
+        fb: 'Never give false information. Lying to a federal officer can be a crime and puts staff at risk.' },
+      { text: 'Stay calm, speak quietly, and say: &ldquo;I&rsquo;m not authorized to help with that. Our designated contact will be right with you,&rdquo; then send the alert.', good: true,
+        fb: 'Correct. A calm voice lowers tension, the script avoids disclosure, and the alert starts the plan.' },
+      { text: 'Go to the exam room and bring Marco out to avoid a scene.', good: false,
+        fb: 'Staff should not locate patients for officers or bring them out. That is a disclosure and a decision for the point of contact.' },
+      { text: 'Ask everyone in the waiting room to leave.', good: false,
+        fb: 'Clearing the room can cause panic and may look like helping someone avoid officers.' }
+    ],
+    wrapup: '<p>Moments like this are tense. The first job of every staff member is the same: stay calm, use the script, and bring in the point of contact.</p>'
+  },
+
+  lesson: `
+<h3>What staff should do</h3>
+<ol>
+  <li><b>Stay calm and polite.</b> Speak slowly and quietly. Tension is contagious, and so is calm.</li>
+  <li><b>Use the script</b> and notify the point of contact (Module 6).</li>
+  <li><b>Ask officers to wait in a public area</b>, such as the lobby, until the point of contact arrives.[[1]]</li>
+  <li><b>Do not answer questions</b> about patients or coworkers. Anyone questioned, including staff and patients, may choose to remain silent.[[2]]</li>
+</ol>
+
+<h3>What the point of contact does</h3>
+<ul>
+  <li>Asks for each officer&rsquo;s name, agency, and identification, and writes them down.</li>
+  <li>Asks whether they have a warrant, and reviews it (Module 2).</li>
+  <li>If there is no judicial warrant, states clearly: <em>&ldquo;I do not consent to entry into private areas of this clinic.&rdquo;</em></li>
+  <li>If there is a valid judicial warrant, does not interfere, observes what is searched, and notes anything outside the warrant&rsquo;s scope for counsel.[[3]]</li>
+  <li>Contacts legal counsel.</li>
+</ul>
+
+<h3>Lines staff must not cross</h3>
+<p class="keyline">Do not <b>physically block</b> or touch officers, <b>lie</b> or give false documents, <b>hide</b> or move patients to avoid officers, or <b>destroy</b> records.[[3]][[4]]</p>
+<p>Federal law makes it a crime to forcibly resist, oppose, impede, or interfere with a federal officer.[[5]] In July 2025, two employees of a surgery center in Ontario, California, faced federal charges after an ICE encounter there escalated.[[6]] Saying &ldquo;I do not consent&rdquo; is lawful. Physical interference is not.</p>
+
+<h3>Recording</h3>
+<p>Staff may generally observe and record officers, as long as they do not interfere.[[7]][[8]] Follow your clinic&rsquo;s policy on who records, and avoid filming patients.</p>
+
+<h3>If officers say it is an emergency</h3>
+<p>Officers may claim exigent circumstances, such as hot pursuit, to enter without a warrant. Staff should not physically resist. The point of contact states that the clinic does not consent, documents what happened, and reports it to counsel.</p>
+
+<h3>De-escalation and patients</h3>
+<ul>
+  <li>Keep your voice low and your body language open.</li>
+  <li>Reassure patients that the clinic is still caring for them. A short, steady statement works: <em>&ldquo;We&rsquo;re still here, and your care continues.&rdquo;</em></li>
+  <li>Use an interpreter for patients who need one.</li>
+  <li>If a patient is detained, the medical team should share discharge instructions and any needed medication information, as permitted by HIPAA and clinic policy (Module 8).</li>
+</ul>
+`,
+
+  activities: [
+    { type: 'tension', title: 'Activity A &middot; Keep the room calm',
+      intro: 'You are at the front desk when officers arrive. Every choice moves the tension meter, and the waiting room reacts. Watch for one trap: calm is not the same as compliant.',
+      setup: 'Monday, 11:05 AM. The lobby at Valle Verde is half full. The meter starts high because the officers came in loudly.',
+      start: 55,
+      done: 'The goal is not zero tension at any cost. It is a calm room <i>and</i> a lawful, clear response: the script, the point of contact, &ldquo;I do not consent,&rdquo; no physical contact, and honest reassurance.',
+      steps: [
+        { clock: '11:05 AM', officersAt: 150,
+          say: ['Officer', '&ldquo;We&rsquo;re looking for Marco Díaz. We know he&rsquo;s here. Bring him out.&rdquo;'],
+          question: 'What do you say?',
+          options: [
+            { text: 'Quietly: &ldquo;I&rsquo;m not authorized to help with that. Our designated contact will be right with you,&rdquo; and send the alert.', good: true, delta: -15, fb: 'A low voice and a set script bring the temperature down and start the plan.' },
+            { text: 'Loudly: &ldquo;You can&rsquo;t be in here! This is a clinic!&rdquo;', good: false, delta: 20, fb: 'It raises tension and it isn&rsquo;t accurate: the lobby is a public area.' },
+            { text: 'Freeze and say nothing.', good: false, delta: 10, fb: 'Silence leaves officers waiting and patients watching. Use the script and send the alert.' }
+          ] },
+        { clock: '11:06 AM', officersAt: 180,
+          narration: 'A mother in the waiting room grabs her child&rsquo;s hand and looks at the door.',
+          question: 'What do you say to the waiting room?',
+          options: [
+            { text: 'Announce loudly: &ldquo;Everyone stay calm, ICE is here!&rdquo;', good: false, delta: 20, fb: 'Announcing it to the room spreads alarm.' },
+            { text: 'Calmly, to the room: &ldquo;We&rsquo;re still here, and your care continues.&rdquo;', good: true, delta: -15, fb: 'Short, steady, and honest. Patients look to staff for cues.' },
+            { text: 'Say nothing and keep typing.', good: false, delta: 5, fb: 'Patients notice when staff ignore what is happening. A short, steady statement helps.' }
+          ] },
+        { clock: '11:08 AM', officersAt: 300, poc: [520, 140],
+          narration: 'Ms. Ortiz, the clinic&rsquo;s designated point of contact, arrives.',
+          say: ['Officer', '&ldquo;We don&rsquo;t have all day. Are you in charge?&rdquo;'],
+          question: 'What is Ms. Ortiz&rsquo;s best first move?',
+          options: [
+            { text: '&ldquo;Fine, go ahead and look around so this is over quickly.&rdquo;', good: false, delta: -10, fb: 'The room got calmer, but this is consent to search. Calm is not the same as compliant.' },
+            { text: 'Introduce herself, speak slowly, and ask for each officer&rsquo;s name, agency, identification, and any warrant.', good: true, delta: -10, fb: 'Calm, professional, and it starts the document review.' },
+            { text: 'Lecture them loudly about the Fourth Amendment.', good: false, delta: 20, fb: 'Correct law, wrong delivery. Arguing escalates and doesn&rsquo;t change what the officers do next.' }
+          ] },
+        { clock: '11:10 AM', officersAt: 470, poc: [440, 135],
+          narration: 'The officers show only a Form I-200. One walks toward the door marked PRIVATE.',
+          question: 'What does Ms. Ortiz do?',
+          options: [
+            { text: 'Grab the officer&rsquo;s arm.', good: false, delta: 30, fb: 'Never use physical force. It is dangerous and can be a federal crime.' },
+            { text: 'Shout to patients in the back to leave through the rear exit.', good: false, delta: 35, fb: 'Helping someone flee can be treated as interference, and it puts patients at risk.' },
+            { text: 'Say clearly, &ldquo;I do not consent to entry,&rdquo; without blocking, and note the time and officer.', good: true, delta: 5, fb: 'Tension may rise a little. That is fine: a clear, lawful statement matters more than a perfect meter.' }
+          ] },
+        { clock: '11:12 AM', officersAt: 470, poc: [440, 135],
+          narration: 'A coworker rushes out, shouting, holding a phone inches from an officer&rsquo;s face.',
+          question: 'What should happen?',
+          options: [
+            { text: 'Ask the coworker to step back and, if your policy allows, record calmly from a distance.', good: true, delta: -15, fb: 'Recording is generally allowed if it doesn&rsquo;t interfere. Getting in an officer&rsquo;s face does.' },
+            { text: 'Join in. More witnesses is better.', good: false, delta: 20, fb: 'Crowding officers escalates and can look like interference.' },
+            { text: 'Let it go.', good: false, delta: 5, fb: 'This can escalate quickly. Step in calmly.' }
+          ] },
+        { clock: '11:20 AM', officersAt: -120, poc: [440, 135],
+          narration: 'The officers leave. A patient is crying.',
+          say: ['Patient', '&ldquo;Is it safe to stay?&rdquo;'],
+          question: 'What do you say?',
+          options: [
+            { text: '&ldquo;That will never happen again, I promise.&rdquo;', good: false, delta: -10, fb: 'It calms the moment, but it is a promise you can&rsquo;t keep. Honest reassurance builds more trust.' },
+            { text: '&ldquo;You&rsquo;re safe to continue your visit. We&rsquo;re here to care for you.&rdquo;', good: true, delta: -20, fb: 'Honest, steady, and focused on care.' },
+            { text: 'Say nothing and get back to work.', good: false, delta: 5, fb: 'Patients need reassurance after a stressful event.' }
+          ] }
+      ] },
+    { type: 'sort', title: 'Activity B &middot; Lawful or risky?',
+      intro: 'Sort each action.',
+      categories: [{ key: 'l', label: 'Lawful and safe' }, { key: 'r', label: 'Risky or unlawful' }],
+      items: [
+        { text: 'Saying, &ldquo;I do not consent to a search.&rdquo;', answer: 'l', why: 'Clearly stating non-consent is lawful.' },
+        { text: 'Recording officers from a distance without interfering.', answer: 'l', why: 'Generally allowed, following clinic policy.' },
+        { text: 'Telling an officer a patient is not there when they are.', answer: 'r', why: 'Never give false information to officers.' },
+        { text: 'Asking officers to wait in the lobby.', answer: 'l', why: 'A polite request to remain in a public area is appropriate.' },
+        { text: 'Locking a patient in a supply closet so officers can&rsquo;t find them.', answer: 'r', why: 'Hiding a person from officers can be treated as obstruction and is unsafe.' },
+        { text: 'Physically standing in an officer&rsquo;s path.', answer: 'r', why: 'Physical blocking can be considered interference.' },
+        { text: 'Choosing not to answer an officer&rsquo;s questions.', answer: 'l', why: 'Everyone has the right to remain silent.' }
+      ] }
+  ],
+
+  quiz: [
+    { q: 'What is the first thing a staff member should do when officers arrive?', o: ['Bring the patient out', 'Stay calm, use the script, and notify the point of contact', 'Call the patient&rsquo;s family', 'Lock the front door'], a: 1,
+      e: 'Calm, the script, and the alert start every response.' },
+    { q: 'Without a judicial warrant, the point of contact should say:', o: ['&ldquo;Go ahead.&rdquo;', '&ldquo;I do not consent to entry into private areas.&rdquo;', 'Nothing', '&ldquo;The patient isn&rsquo;t here.&rdquo;'], a: 1,
+      e: 'A clear statement of non-consent.' },
+    { q: 'Which is never acceptable?', o: ['Remaining silent', 'Asking for identification', 'Physically blocking an officer', 'Recording without interfering'], a: 2,
+      e: 'Physical interference with a federal officer can be a crime.' },
+    { q: 'An officer enters a private area without consent or a judicial warrant. Staff should:', o: ['Use force to stop them', 'State non-consent, not block, and document everything', 'Help patients escape', 'Delete security footage'], a: 1,
+      e: 'Stay safe, state non-consent, and document for counsel.' },
+    { q: 'A good de-escalation approach includes:', o: ['Raising your voice to be heard', 'A low, steady voice and short, honest reassurance', 'Arguing about the law', 'Clearing the waiting room'], a: 1,
+      e: 'Calm, steady communication lowers tension for everyone.' }
+  ],
+
+  takeaway: `
+<ul>
+  <li>Stay calm, use the script, and notify the point of contact.</li>
+  <li>The point of contact asks for identification, reviews any document, and states non-consent when there is no judicial warrant.</li>
+  <li>Never block, lie, hide patients, or destroy records.</li>
+  <li>Record only per policy, without interfering. Reassure patients honestly.</li>
+</ul>`,
+
+  next: '<a href="module8.html"><b>Module 8: Role assignment and continuity of care</b></a>',
+
+  sources: [
+    { text: 'American Federation of Teachers, &ldquo;Know Your Rights: ICE in Health Care Facilities&rdquo; (2025).', url: 'https://aft.org/sites/default/files/media/documents/2025/know_your_rights_ice_healthcare_facilities.pdf' },
+    { text: 'American College of Emergency Physicians, &ldquo;Navigating Immigration Enforcement in the ED&rdquo; (January 31, 2025).', url: 'https://acep.org/siteassets/new-pdfs/advocacy/navigating-immigration-enforcement-in-the-ed.pdf' },
+    { text: 'Minnesota Attorney General, &ldquo;Guidance on ICE Enforcement in Sensitive Locations&rdquo; (May 1, 2025).', url: 'https://ag.state.mn.us/Immigration/Guidance/Sensitive-Locations.pdf' },
+    { text: 'Pennsylvania Departments of Health and Human Services, &ldquo;Advisory Relating to Immigration Enforcement Activities in Health Care and Social Services Facilities&rdquo; (staff should not physically interfere).', url: 'https://www.pa.gov/content/dam/copapwp-pagov/en/governor/documents/healthcaresocialservices-immigrationenforcement.pdf' },
+    { text: '18 U.S.C. &sect; 111, Assaulting, resisting, or impeding certain officers or employees.', url: 'https://www.law.cornell.edu/uscode/text/18/111' },
+    { text: 'Bloomberg Law, &ldquo;Hospitals Brace for ICE Raids as Safe Space Shield Falls Away&rdquo; (2025), on charges against two Ontario, California surgery center employees.', url: 'https://news.bloomberglaw.com/health-law-and-business/hospitals-brace-for-ice-raids-as-safe-space-shield-falls-away' },
+    { text: 'KSTP, &ldquo;AG Ellison issues guidance on immigration enforcement&rdquo; (2025), noting that staff recording of interactions with ICE is allowed.', url: 'https://kstp.com/kstp-news/top-news/ag-ellison-issues-guidance-on-immigration-enforcement/' },
+    { text: 'MALDEF, &ldquo;Know Your Rights: Health Care Providers&rdquo; (March 2025).', url: 'https://www.maldef.org/wp-content/uploads/2025/03/Health-Care-Providers-KYR-FIN-031825.pdf' }
+  ]
+});
+</script>
+
+<footer class="paisa-footer">
+  <p><strong>P.A.I.S.A.</strong> &middot; Patient Advocacy &amp; Information Sanctuary Accreditation &middot; Created by Zaid Torres Salinas</p>
+  <p class="small">This site provides educational training content and does not constitute legal advice. Laws and enforcement policies change; confirm any real situation with your designated point of contact and legal counsel. Last updated December 2026.</p>
+</footer>
+<script>
+// Clicking "Modules" in the navbar opens the Modules page (on desktop);
+// hovering shows the dropdown list.
+document.querySelectorAll('.navbar .dropdown-toggle').forEach(function (a) {
+  if (a.textContent.trim().indexOf('Modules') === 0) {
+    a.setAttribute('href', 'modules.html');
+    a.addEventListener('click', function (e) {
+      if (window.innerWidth >= 768) {
+        e.stopPropagation();
+        window.location.href = 'modules.html';
+      }
+    });
+  }
+});
+</script>
+
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+
+
+</body>
+</html>

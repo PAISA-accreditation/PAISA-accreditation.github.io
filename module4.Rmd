@@ -1,0 +1,195 @@
+---
+title: "Module 4: Public vs. private spaces"
+---
+
+```{=html}
+<div id="moduleRoot"></div>
+<script src="module-engine.js"></script>
+<script src="clinic-game.js"></script>
+<script>
+PAISA.render({
+  num: 4, unit: 1, unitName: 'Know the law',
+  title: 'Case study: public vs. private spaces',
+  intro: 'Estimated time: 15 minutes. This module uses the floor plan of a sample rural clinic to show which areas are open to the public, which are private, and why the difference matters when officers arrive.',
+  draft: true,
+  minutes: [2, 5, 6, 2],
+
+  scenario: {
+    clock: 'THURSDAY, 2:40 PM',
+    html: '<p>Two plainclothes officers walk into the waiting room at <b>Valle Verde Community Clinic</b>. One sits down. The other walks toward the door that leads to the exam rooms.</p>' +
+          '<p>The door has no sign and is propped open for airflow.</p>',
+    question: 'What is the strongest position for the clinic in this moment?',
+    choices: [
+      { text: 'Stand in front of the door and refuse to move.', good: false,
+        fb: 'Staff should never physically block or obstruct an officer. That creates risk for staff and patients and may violate federal law.' },
+      { text: 'Calmly say, &ldquo;This area is for patients and staff only. I do not consent to entry. Let me get our designated contact,&rdquo; and call that person.', good: true,
+        fb: 'Correct. Clearly stating that the area is private and that you do not consent is the key step. You are not physically stopping anyone.' },
+      { text: 'Say nothing. They are allowed anywhere in a clinic.', good: false,
+        fb: 'Not true. Officers may be in public areas, but they generally need a judicial warrant, consent, or an emergency to enter private areas.' },
+      { text: 'Close the door on the officer.', good: false,
+        fb: 'Closing a door in front of an officer who is already walking through can look like obstruction. Doors should be closed and labeled <em>before</em> any encounter.' }
+    ],
+    wrapup: '<p>An open, unmarked door makes the hallway look public. A closed door with a sign such as <em>&ldquo;Private: Staff and patients only&rdquo;</em> makes the clinic&rsquo;s position clear before anyone arrives. That is one of the easiest changes a clinic can make.</p>'
+  },
+
+  lesson: `
+<h3>Public areas</h3>
+<p>Any member of the public can be in places like the parking lot, entrance, lobby, and waiting room. Officers can be there too, and they do not need a warrant to enter these areas.[[1]] While in a public area, officers may observe what is in <b>plain view</b> and may approach and question people. Anyone they question, patients and staff included, has the right to remain silent.[[1]]</p>
+
+<h3>Private areas</h3>
+<p>Places where the public is not allowed, such as exam rooms, treatment areas, staff offices, labs, pharmacy back areas, and records rooms, generally require one of the following for officers to enter:[[2]]</p>
+<ul>
+  <li>A <b>judicial warrant</b> signed by a judge (Module 2)</li>
+  <li><b>Consent</b> from someone with authority to give it</li>
+  <li><b>Exigent circumstances</b>, a narrow exception for true emergencies such as hot pursuit</li>
+</ul>
+<p class="keyline"><b>Consent can be given by accident.</b> Holding a door open, waving someone back, or saying &ldquo;sure, go ahead&rdquo; may be treated as consent. Only your designated point of contact should respond to a request to enter.[[3]]</p>
+
+<h3>Make the line visible</h3>
+<figure class="pm-sign" style="margin:14px 0 22px">
+<svg viewBox="0 0 420 250" style="width:100%;max-width:420px;display:block;filter:drop-shadow(0 3px 6px rgba(0,0,0,.15))" role="img" aria-label="Example bilingual sign reading Private area, authorized staff and patients only, in English and Spanish">
+  <rect x="2" y="2" width="416" height="246" rx="10" fill="#fff" stroke="#B9312F" stroke-width="4"/>
+  <rect x="2" y="2" width="416" height="78" rx="10" fill="#B9312F"/><rect x="2" y="60" width="416" height="20" fill="#B9312F"/>
+  <text x="210" y="40" text-anchor="middle" fill="#fff" style="font:400 34px Anton,Impact,sans-serif;letter-spacing:3px">PRIVATE AREA</text>
+  <text x="210" y="68" text-anchor="middle" fill="#fff" style="font:400 21px Anton,Impact,sans-serif;letter-spacing:2px">ÁREA PRIVADA</text>
+  <text x="210" y="118" text-anchor="middle" fill="#373636" style="font:600 20px Outfit,Arial,sans-serif">Authorized staff and patients only.</text>
+  <text x="210" y="144" text-anchor="middle" fill="#373636" style="font:400 18px Outfit,Arial,sans-serif;font-style:italic">Solo personal autorizado y pacientes.</text>
+  <line x1="60" y1="166" x2="360" y2="166" stroke="#E6D9D2" stroke-width="2"/>
+  <text x="210" y="192" text-anchor="middle" fill="#6E6A68" style="font:400 15px Outfit,Arial,sans-serif">Questions? Please ask at the front desk.</text>
+  <text x="210" y="214" text-anchor="middle" fill="#6E6A68" style="font:400 15px Outfit,Arial,sans-serif;font-style:italic">¿Preguntas? Pregunte en la recepción.</text>
+  <text x="210" y="238" text-anchor="middle" fill="#B9312F" style="font:600 11px Outfit,Arial,sans-serif;letter-spacing:2px">VALLE VERDE COMMUNITY CLINIC</text>
+</svg>
+<figcaption style="font-size:15px;color:var(--muted);margin-top:8px">Example sign for the door between a public area and a private one. Use the languages your patients speak, mount it at eye level on the door itself, and have legal counsel approve the final wording.</figcaption>
+</figure>
+<ul>
+  <li>Post signs on doors to private areas, such as <em>&ldquo;Private: Staff and patients only.&rdquo;</em>[[5]]</li>
+  <li>Keep doors to private areas closed and, where safe, locked or badge-controlled.[[4]]</li>
+  <li>Keep schedules, sign-in sheets, and screens with patient information out of view of the waiting room.</li>
+  <li>Mark private areas on your floor plan so every staff member knows them.</li>
+</ul>
+
+<h3>If a judicial warrant is presented</h3>
+<p>Officers may search only the places and for the people or items the warrant describes. Staff should not lie, hide patients, move patients to avoid officers, or destroy records.[[1]] Your point of contact can note any search that goes beyond the warrant&rsquo;s scope and report it to counsel afterward.</p>
+`,
+
+  activities: [
+    { type: 'clinicgame', title: 'Activity &middot; Walk the clinic',
+      intro: 'Follow two officers from the parking lot into Valle Verde Community Clinic. At each stop, choose the best response. Each area turns <b style="color:#4F6B69">public</b> or <b style="color:#B9312F">private</b> on the map as you go.',
+      done: 'Officers could be in the parking lot and the lobby the whole time. Everything past a signed, closed door stayed private because no one consented and there was no judicial warrant.',
+      stops: [
+        { move: 'arrive', clock: '10:40 AM', highlight: ['parking'],
+          narration: 'An unmarked SUV pulls into the clinic parking lot. Two officers step out.',
+          question: 'Can they park and stand in the clinic&rsquo;s parking lot?',
+          reveal: ['pub', ['parking']],
+          options: [
+            { text: 'Yes. The parking lot is open to the public, so officers can be there.', good: true, fb: 'Correct. Anyone can be in the lot, including officers. Warrants matter for private areas, not public ones.' },
+            { text: 'No. They need a judicial warrant to be on clinic property.', good: false, fb: 'The lot is open to anyone who drives in. A warrant matters for private areas.' },
+            { text: 'Only if they tell the front desk they are there.', good: false, fb: 'Officers do not need to check in to be in a public parking lot.' }
+          ] },
+        { move: 'offs:238,362 offs:300,318', clock: '10:42 AM', highlight: ['lobby'],
+          narration: 'The officers walk through the front door and stand in the waiting room. A few patients look up.',
+          question: 'Can they be in the lobby and waiting room?',
+          reveal: ['pub', ['lobby']],
+          options: [
+            { text: 'No. The front desk should ask them to leave right away.', good: false, fb: 'Officers may be in public areas. Asking them to leave is not a front desk decision.' },
+            { text: 'Yes. The lobby is a public area, so officers can be there and see what is in plain view.', good: true, fb: 'Correct. They can be here without a warrant. Anyone they question may choose to remain silent.' },
+            { text: 'Only if a patient invites them in.', good: false, fb: 'The lobby is open to the public; no invitation is needed.' }
+          ] },
+        { move: 'offs:418,306', clock: '10:43 AM', highlight: ['lobby'], ring: true,
+          narration: 'One officer leans on the front desk. Today&rsquo;s sign-in sheet, with patients&rsquo; names, is sitting on the counter.',
+          question: 'What is the problem here?',
+          options: [
+            { text: 'Nothing. Officers can&rsquo;t read documents without a warrant.', good: false, fb: 'Anything an officer can see from where they are lawfully standing is in plain view.' },
+            { text: 'Grab the sheet out from under the officer&rsquo;s arm.', good: false, fb: 'Avoid physical contact with officers. The fix is prevention.' },
+            { text: 'The sheet is in plain view. Patient names should be kept out of sight of the public area.', good: true, fb: 'Correct. Valle Verde now keeps sign-in sheets and screens out of view of the counter.' }
+          ] },
+        { clock: '10:44 AM', highlight: ['lobby'],
+          say: ['Officer', '&ldquo;We know Ana Morales is here. Which room is she in?&rdquo;'],
+          question: 'What do you say?',
+          options: [
+            { text: '&ldquo;She isn&rsquo;t here today.&rdquo;', good: false, fb: 'Never give false information to an officer, even to protect a patient.' },
+            { text: '&ldquo;I&rsquo;m not able to share information about patients. Our designated contact will be right with you.&rdquo;', good: true, fb: 'Correct. You neither confirm nor deny, and you send the alert to Ms. Ortiz, today&rsquo;s point of contact.' },
+            { text: '&ldquo;She&rsquo;s in Exam 2, but please wait until she&rsquo;s done.&rdquo;', good: false, fb: 'This discloses protected health information.' }
+          ] },
+        { move: 'show:p-poc p-poc:515,358 p-poc:372,300 offs:300,276', clock: '10:46 AM', highlight: ['break'],
+          narration: 'Ms. Ortiz, the clinic&rsquo;s designated point of contact, comes out from the hallway.',
+          say: ['Officer', '&ldquo;Fine. We&rsquo;ll wait until she&rsquo;s done with her exam. Can we wait in your break room? It&rsquo;s more comfortable.&rdquo;'],
+          question: 'What should Ms. Ortiz say?',
+          reveal: ['priv', ['break']],
+          options: [
+            { text: '&ldquo;Sure, help yourselves to coffee.&rdquo;', good: false, fb: 'Inviting officers into a staff-only room is consent to enter a private area, and it puts them past the line your signs draw.' },
+            { text: '&ldquo;You need to leave the building.&rdquo;', good: false, fb: 'Officers can stay in public areas. There is no need to escalate.' },
+            { text: '&ldquo;The break room is for staff only. You&rsquo;re welcome to wait here in the lobby.&rdquo;', good: true, fb: 'Correct. Polite, clear, and it keeps them in a public area.' }
+          ] },
+        { move: 'offs:452,356 p-poc:405,328', clock: '10:52 AM', highlight: ['hall'],
+          narration: 'The officers walk to the closed hallway door with the PRIVATE sign.',
+          say: ['Officer', '&ldquo;We&rsquo;ll just take a quick look down the hall.&rdquo;'],
+          question: 'What should Ms. Ortiz do?',
+          reveal: ['priv', ['hall', 'exam1', 'exam2', 'lab']],
+          options: [
+            { text: 'Stand in front of the door with her arms out.', good: false, fb: 'Never physically block an officer. That can be treated as interference.' },
+            { text: 'Point to the sign and say, &ldquo;This area is private. I do not consent to entry.&rdquo;', good: true, fb: 'Correct. The closed door, the sign, and a clear statement of non-consent all make the clinic&rsquo;s position plain.' },
+            { text: 'Say nothing and hope they change their minds.', good: false, fb: 'Silence can be read as consent. Say it clearly.' }
+          ] },
+        { clock: '10:53 AM', highlight: ['hall'],
+          say: ['Officer', '&ldquo;We have a warrant.&rdquo; (He hands over a Form I-200, &ldquo;Warrant for Arrest of Alien,&rdquo; signed by an immigration officer.)'],
+          question: 'What does this document allow?',
+          options: [
+            { text: 'Entry anywhere in the clinic. A warrant is a warrant.', good: false, fb: 'An I-200 is an administrative warrant. It is not signed by a judge.' },
+            { text: 'It is an administrative warrant. It does not authorize entry into private areas without consent. Ms. Ortiz repeats that she does not consent and calls counsel.', good: true, fb: 'Correct. Check who signed it (Module 2). No judge, no consent.' },
+            { text: 'Nothing. Ms. Ortiz should refuse to look at it.', good: false, fb: 'Read it and ask for a copy. Reviewing the document is how she knows what it allows.' }
+          ] },
+        { clock: '10:55 AM', highlight: ['records'],
+          say: ['Officer', '&ldquo;Then just make us a copy of her file, and we&rsquo;ll go.&rdquo;'],
+          question: 'How should Ms. Ortiz respond?',
+          reveal: ['priv', ['records']],
+          options: [
+            { text: '&ldquo;We don&rsquo;t release patient records without proper legal process. You can leave any documents with me for our counsel to review.&rdquo;', good: true, fb: 'Correct. HIPAA permits disclosure only in specific situations, and counsel decides.' },
+            { text: 'Make the copy so they leave sooner.', good: false, fb: 'That would disclose protected health information without legal process.' },
+            { text: '&ldquo;We don&rsquo;t have a file for anyone by that name.&rdquo;', good: false, fb: 'Never give false information.' }
+          ] },
+        { move: 'offs:300,318 offs:238,362 offs:110,378', clock: '11:05 AM', highlight: ['parking'],
+          narration: 'The officers leave the building and wait by their car in the parking lot.',
+          say: ['Coworker', '&ldquo;Ana&rsquo;s exam is done. Let&rsquo;s walk her out the back door so they don&rsquo;t see her.&rdquo;'],
+          question: 'What is the right call?',
+          options: [
+            { text: 'Walk her out the back door.', good: false, fb: 'Moving or hiding a patient to avoid officers can be treated as obstruction and puts staff and the patient at risk.' },
+            { text: 'Tell the officers she is finished so they can leave.', good: false, fb: 'That discloses protected health information.' },
+            { text: 'Don&rsquo;t move her to avoid officers. Finish her care as usual; she decides when and how to leave. Ms. Ortiz documents the encounter.', good: true, fb: 'Correct. Care continues, the patient&rsquo;s choices are her own, and the incident log goes to counsel.' }
+          ] }
+      ] }
+  ],
+
+  quiz: [
+    { q: 'Which of these is a public area?', o: ['Exam room', 'Waiting room', 'Records room', 'Lab'], a: 1,
+      e: 'The waiting room is open to anyone, so officers may be there.' },
+    { q: 'To enter a private area, officers generally need:', o: ['A badge', 'An administrative warrant', 'A judicial warrant, consent, or an emergency', 'Permission from any staff member'], a: 2,
+      e: 'Private areas generally require a judicial warrant, consent, or exigent circumstances.' },
+    { q: 'What does &ldquo;plain view&rdquo; mean?', o: ['Information officers can see from where they are lawfully standing', 'Anything in the clinic', 'Only things on a screen', 'Information in sealed files'], a: 0,
+      e: 'What officers can see from a public area can be observed, which is why screens and schedules should be out of view.' },
+    { q: 'Which action could accidentally give consent?', o: ['Posting a private-area sign', 'Saying &ldquo;go ahead&rdquo; and holding the door open', 'Calling the point of contact', 'Saying &ldquo;I do not consent&rdquo;'], a: 1,
+      e: 'Words or gestures that invite officers in may be treated as consent.' },
+    { q: 'If officers have a valid judicial warrant, staff should:', o: ['Hide the patient named in it', 'Move the patient out a back door', 'Not interfere, and let the point of contact observe the scope of the search', 'Lock all the doors'], a: 2,
+      e: 'Do not hide or move patients. The point of contact observes and notes the scope for counsel.' }
+  ],
+
+  takeaway: `
+<ul>
+  <li><b>Public areas</b> (lobby, waiting room, parking lot): officers can be there without a warrant.</li>
+  <li><b>Private areas</b> (exam rooms, offices, records): generally require a judicial warrant, consent, or a true emergency.</li>
+  <li>Mark private areas with signs and closed doors, and keep patient information out of view.</li>
+  <li>Only the designated point of contact responds to requests to enter. Never block, hide, or lie.</li>
+</ul>`,
+
+  next: '<a href="module5.html"><b>Module 5: Phone and digital requests</b></a>',
+
+  sources: [
+    { text: 'American College of Emergency Physicians, &ldquo;Navigating Immigration Enforcement in the ED&rdquo; (January 31, 2025).', url: 'https://acep.org/siteassets/new-pdfs/advocacy/navigating-immigration-enforcement-in-the-ed.pdf' },
+    { text: 'National Immigration Law Center, &ldquo;Health Care Providers and Immigration Enforcement: Know Your Rights, Know Your Patients&rsquo; Rights&rdquo; (January 2025).', url: 'https://www.nilc.org/wp-content/uploads/2025/01/Health-Care-Providers-and-Immigration-Enforcement.pdf' },
+    { text: 'Minnesota Attorney General, &ldquo;Guidance on ICE Enforcement in Sensitive Locations&rdquo; (May 1, 2025).', url: 'https://ag.state.mn.us/Immigration/Guidance/Sensitive-Locations.pdf' },
+    { text: 'American Federation of Teachers, &ldquo;Know Your Rights: ICE in Health Care Facilities&rdquo; (2025).', url: 'https://aft.org/sites/default/files/media/documents/2025/know_your_rights_ice_healthcare_facilities.pdf' },
+    { text: 'Arnold &amp; Porter, &ldquo;What to Do if ICE Shows Up&rdquo; (February 5, 2025), recommending written policies that designate private areas and posted signs.', url: 'https://arnoldporter.com/en/perspectives/advisories/2025/02/what-to-do-if-ice-shows-up' }
+  ]
+});
+</script>
+```

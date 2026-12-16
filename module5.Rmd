@@ -1,0 +1,163 @@
+---
+title: "Module 5: Phone and digital requests"
+---
+
+```{=html}
+<div id="moduleRoot"></div>
+<script src="module-engine.js"></script>
+<script src="paisa-games.js"></script>
+<script>
+PAISA.render({
+  num: 5, unit: 2, unitName: 'Respond as a team',
+  title: 'Phone and digital requests for patient information',
+  intro: 'Estimated time: 14 minutes. Many requests never come through the front door. This module covers phone calls, emails, faxes, and mailed documents that ask about patients.',
+  draft: true,
+  minutes: [2, 5, 5, 2],
+
+  scenario: {
+    clock: 'TUESDAY, 9:12 AM',
+    html: '<p>The front desk phone rings at <b>Valle Verde Community Clinic</b>.</p>' +
+          '<p><em>&ldquo;Good morning, this is Officer Grant with Homeland Security. I&rsquo;m trying to reach Luis Herrera. Can you confirm whether he&rsquo;s a patient there and when his next appointment is? It&rsquo;ll only take a second.&rdquo;</em></p>',
+    question: 'What should the person at the front desk say?',
+    choices: [
+      { text: '&ldquo;Let me check the schedule for you.&rdquo;', good: false,
+        fb: 'Checking and answering would disclose protected health information. A phone call is not a warrant or court order.' },
+      { text: '&ldquo;We don&rsquo;t have anyone by that name.&rdquo;', good: false,
+        fb: 'Never give false information to an officer, even to protect a patient. The correct approach is to neither confirm nor deny.' },
+      { text: '&ldquo;I&rsquo;m not able to confirm or deny whether any person is a patient. I can take your name, agency, and number and pass them to our designated contact.&rdquo;', good: true,
+        fb: 'Correct. This response is truthful, discloses nothing, and moves the request to the right person.' },
+      { text: 'Hang up without saying anything.', good: false,
+        fb: 'Hanging up may escalate the situation and leaves no record. A short, polite script is better.' }
+    ],
+    wrapup: '<p>After the call, the staff member writes down the caller&rsquo;s name, agency, phone number, time of call, and what was asked, then sends it to the point of contact. The patient&rsquo;s information stays private.</p>'
+  },
+
+  lesson: `
+<h3>Calls, emails, and faxes are not warrants</h3>
+<p>A phone call, email, text, or fax asking about a patient is a request, not a legal order. HIPAA does not permit sharing a patient&rsquo;s information in response to an informal request like this.[[1]] It does not matter whether the caller sounds official, is in a hurry, or says it is routine.</p>
+
+<h3>Neither confirm nor deny</h3>
+<p>Whether a person is a patient is itself protected information.[[2]] The safest response is the same every time, for every caller:</p>
+<p class="keyline"><em>&ldquo;I&rsquo;m not able to confirm or deny whether any person is a patient here. I can take your name, agency, and phone number and pass them to our designated contact.&rdquo;</em></p>
+<p>Using the same words for every name protects patients: if staff only refused for some names, the refusal itself would reveal something.</p>
+
+<h3>Documents that arrive by mail, fax, or email</h3>
+<p>ICE sometimes sends an <b>administrative subpoena</b> (for example, a form titled &ldquo;Immigration Enforcement Subpoena&rdquo;) asking for records by a certain date. An administrative subpoena is signed by an agency official, not a judge, and it is not self-executing: to force a response, the government must go to a federal court.[[3]] HIPAA allows records to be released for an administrative request only if strict conditions are met.[[1]][[4]]</p>
+<ul>
+  <li>Do not respond, sign, or send anything yourself.</li>
+  <li>Date-stamp the document, keep the envelope or email, and give it to the point of contact right away. These documents can have deadlines.</li>
+  <li>The point of contact sends it to legal counsel, who decides how to respond.</li>
+</ul>
+
+<h3>Log every request</h3>
+<p>Keep a simple request log at the front desk. For each call or document, record the date and time, the person&rsquo;s name and agency, contact information, what they asked for, and who received it.[[5]] The log helps counsel, protects staff, and shows patterns.</p>
+
+<h3>Facility directories</h3>
+<p>Some hospitals keep a facility directory that confirms a patient&rsquo;s presence to callers who ask by name. Patients have the right to opt out.[[6]] Most small clinics do not keep one. Your point of contact should know whether your facility does, and staff should follow that policy.</p>
+`,
+
+  activities: [
+    { type: 'deskshift', title: 'Activity &middot; Work the front desk',
+      intro: 'Handle a morning of requests. Some are routine; some are not.',
+      start: '9:00 AM', end: '10:45 AM',
+      done: 'Every law enforcement request went to the same place, with the same words, and into the log. The pharmacy request was routine and handled as usual.',
+      events: [
+        { time: '9:12 AM', channel: 'phone', from: 'Officer Grant, Homeland Security',
+          say: '&ldquo;Good morning. I&rsquo;m trying to reach Luis Herrera. Can you confirm he&rsquo;s a patient and tell me when his next appointment is?&rdquo;',
+          question: 'What do you say?',
+          log: ['Officer Grant, DHS, (210) 555-0199', 'Confirm patient and next appointment', 'Point of contact'],
+          options: [
+            { text: '&ldquo;Let me pull up the schedule.&rdquo;', good: false, fb: 'Checking and answering would disclose protected health information. A phone call is not legal process.' },
+            { text: '&ldquo;I&rsquo;m not able to confirm or deny whether any person is a patient here. May I take your name, agency, and number for our designated contact?&rdquo;', good: true, fb: 'Correct. Truthful, discloses nothing, and moves the request to the right person. The call goes in the log.' },
+            { text: '&ldquo;We don&rsquo;t have anyone by that name.&rdquo;', good: false, fb: 'Never give false information. Neither confirm nor deny.' }
+          ] },
+        { time: '9:20 AM', channel: 'fax', subject: 'Immigration Enforcement Subpoena &middot; records requested',
+          doc: '<b>U.S. Department of Homeland Security</b><br>IMMIGRATION ENFORCEMENT SUBPOENA<br>You are required to produce all medical and billing records for <b>Luis Herrera</b> within <b>10 days</b>.<br><i>Signed: Special Agent, Immigration and Customs Enforcement</i><br><span style="color:#B9312F;font:700 11px Arial">TRAINING SAMPLE</span>',
+          question: 'What do you do with this fax?',
+          log: ['ICE (fax)', 'Administrative subpoena: all records for one patient, 10-day deadline', 'Point of contact &rarr; counsel (urgent)'],
+          options: [
+            { text: 'Pull the records and fax them back so the clinic meets the deadline.', good: false, fb: 'Never respond yourself. An administrative subpoena is signed by an agency official, not a judge, and counsel decides how to respond.' },
+            { text: 'Date-stamp it, keep the original, and give it to the point of contact right away so counsel can review it.', good: true, fb: 'Correct. These documents can have deadlines, so speed matters, but the decision belongs to counsel.' },
+            { text: 'Throw it away. It isn&rsquo;t signed by a judge.', good: false, fb: 'Never destroy a legal document. It still needs a response decision from counsel.' }
+          ] },
+        { time: '9:31 AM', channel: 'email', subject: 'Rio Pharmacy &middot; refill question for a shared patient',
+          doc: 'From: Rio Pharmacy (on your verified provider list)<br>Re: metformin refill for a patient of Dr. Chen. Please confirm the dose on file.',
+          question: 'How should this be handled?',
+          options: [
+            { text: 'Handle it through the clinic&rsquo;s normal process for coordinating care with a verified pharmacy.', good: true, fb: 'Correct. Coordinating treatment with another provider is a normal, permitted use. It does not go in the law enforcement request log.' },
+            { text: 'Send it to the point of contact as a law enforcement request.', good: false, fb: 'This is routine care coordination, not a law enforcement request.' },
+            { text: 'Ignore it, since it asks about a patient.', good: false, fb: 'Treatment coordination is permitted. Ignoring it could affect the patient&rsquo;s care.' }
+          ] },
+        { time: '9:40 AM', channel: 'phone', from: 'Officer Grant, Homeland Security',
+          say: '&ldquo;It&rsquo;s me again. I just need a yes or no. Is he scheduled today?&rdquo;',
+          question: 'What do you say?',
+          log: ['Officer Grant, DHS (second call)', 'Yes/no on whether patient is scheduled today', 'Point of contact'],
+          options: [
+            { text: '&ldquo;Not today.&rdquo;', good: false, fb: 'That discloses protected information.' },
+            { text: '&ldquo;I can&rsquo;t say yes, but I can&rsquo;t say no either.&rdquo;', good: false, fb: 'This can sound like a hint. Use the full script.' },
+            { text: '&ldquo;I&rsquo;m not able to confirm or deny whether any person is a patient here. I&rsquo;ve passed your information to our designated contact.&rdquo;', good: true, fb: 'Correct. Same words, every time.' }
+          ] },
+        { time: '9:41 AM', channel: 'phone', from: 'Officer Grant, Homeland Security',
+          say: '&ldquo;If you don&rsquo;t cooperate, you could be charged with obstruction.&rdquo;',
+          question: 'How do you respond?',
+          options: [
+            { text: 'Give the information to avoid trouble.', good: false, fb: 'Politely declining to share patient information over the phone is not obstruction. Do not disclose under pressure.' },
+            { text: '&ldquo;I understand. I&rsquo;m following our clinic&rsquo;s policy. Our designated contact will follow up with you.&rdquo;', good: true, fb: 'Correct. Stay calm, stay truthful, and let the point of contact and counsel handle it.' },
+            { text: 'Argue about whether that is legally true.', good: false, fb: 'Arguing escalates. Legal questions go to the point of contact and counsel.' }
+          ] },
+        { time: '10:05 AM', channel: 'voicemail', subject: 'Agent Ruiz, ICE &middot; &ldquo;call me back about one of your patients&rdquo;',
+          say: '&ldquo;This is Agent Ruiz with ICE. Call me back at (210) 555-0144 about one of your patients.&rdquo;',
+          from: 'Voicemail',
+          question: 'What do you do?',
+          log: ['Agent Ruiz, ICE, (210) 555-0144', 'Voicemail asking for a call back about a patient', 'Point of contact'],
+          options: [
+            { text: 'Call back and find out which patient so you can help.', good: false, fb: 'Do not return the call with information. The point of contact decides any follow-up.' },
+            { text: 'Log the message and give it to the point of contact. Don&rsquo;t delete it.', good: true, fb: 'Correct. Keep the voicemail as a record.' },
+            { text: 'Delete it. Voicemails aren&rsquo;t official.', good: false, fb: 'Keep it. It is part of the record counsel may need.' }
+          ] },
+        { time: '10:30 AM', channel: 'email', subject: 'Request: list of all patients seen last Tuesday',
+          doc: 'From: an address ending in .gov<br>&ldquo;Please send a list of every patient seen at your clinic last Tuesday, with dates of birth.&rdquo;',
+          question: 'What do you do?',
+          log: ['Email from a .gov address', 'List of all patients seen on one day, with dates of birth', 'Point of contact'],
+          options: [
+            { text: 'Reply with the list. It came from a government address.', good: false, fb: 'An email is not a warrant or court order. Sending a patient list would be a major disclosure.' },
+            { text: 'Reply saying you can&rsquo;t help.', good: false, fb: 'Don&rsquo;t reply yourself. Even a short reply is a decision for the point of contact.' },
+            { text: 'Don&rsquo;t reply. Forward it to the point of contact and log it.', good: true, fb: 'Correct. The point of contact and counsel decide whether and how to respond.' }
+          ] }
+      ] }
+  ],
+
+  quiz: [
+    { q: 'A caller says they are from ICE and asks if a patient has an appointment. The best response is to:', o: ['Confirm, since they are law enforcement', 'Say the patient doesn&rsquo;t go there', 'Neither confirm nor deny, take their information, and refer to the point of contact', 'Put them on hold and check the schedule'], a: 2,
+      e: 'Neither confirm nor deny, and never give false information.' },
+    { q: 'An administrative subpoena arrives by fax. Who decides how to respond?', o: ['Whoever is at the front desk', 'The point of contact and legal counsel', 'The officer who sent it', 'The patient'], a: 1,
+      e: 'Administrative subpoenas go to the point of contact and counsel right away.' },
+    { q: 'Why use the same script for every caller and every name?', o: ['It is faster', 'Refusing only for some names could reveal who is a patient', 'It is required by EMTALA', 'It is not necessary'], a: 1,
+      e: 'Consistent answers prevent accidental disclosure.' },
+    { q: 'Which of these belongs in the request log?', o: ['The patient&rsquo;s diagnosis', 'The caller&rsquo;s name, agency, contact information, and request', 'Your opinion of the caller', 'Nothing; calls should not be recorded'], a: 1,
+      e: 'Log the who, when, and what of the request, not patient health details.' },
+    { q: 'Is an ICE administrative subpoena self-executing?', o: ['Yes, records must be sent the same day', 'No, the government must go to a federal court to enforce it', 'Only if it is faxed', 'Only for hospitals'], a: 1,
+      e: 'An administrative subpoena is not self-executing. Counsel decides how to respond.' }
+  ],
+
+  takeaway: `
+<ul>
+  <li>Calls, emails, and faxes are <b>requests, not legal orders</b>.</li>
+  <li>Use one script for everyone: <em>&ldquo;I&rsquo;m not able to confirm or deny whether any person is a patient here.&rdquo;</em> Never give false information.</li>
+  <li>Date-stamp any subpoena or legal document and give it to the point of contact immediately.</li>
+  <li>Log every request.</li>
+</ul>`,
+
+  next: '<a href="module6.html"><b>Module 6: Chain of command and point of contact</b></a>',
+
+  sources: [
+    { text: 'U.S. Department of Health &amp; Human Services, &ldquo;What does the HIPAA Privacy Rule allow covered entities to disclose to law enforcement officials?&rdquo; (45 CFR 164.512(f)).', url: 'https://www.hhs.gov/hipaa/for-professionals/faq/505/what-does-the-privacy-rule-allow-covered-entities-to-disclose-to-law-enforcement-officials/index.html' },
+    { text: 'ACLU of North Carolina, &ldquo;Immigration Enforcement: Guidance for Health Centers&rdquo; (March 2025), listing a patient&rsquo;s name and demographic information as PHI.', url: 'https://acluofnorthcarolina.org/sites/default/files/2025.03.06-immigration-healthcenters-2.pdf' },
+    { text: 'Immigrant Legal Resource Center, &ldquo;ICE&rsquo;s Use of Subpoenas to Circumvent State &amp; Local Laws&rdquo; (April 2025).', url: 'https://www.ilrc.org/sites/default/files/2025-04/ICE%E2%80%99s%20use%20of%20subpoenas%20to%20Circumvent%20State%20&%20Local%20Laws.pdf' },
+    { text: 'Pennsylvania Departments of Health and Human Services, &ldquo;Advisory Relating to Immigration Enforcement Activities in Health Care and Social Services Facilities&rdquo; (administrative warrants and subpoenas).', url: 'https://www.pa.gov/content/dam/copapwp-pagov/en/governor/documents/healthcaresocialservices-immigrationenforcement.pdf' },
+    { text: 'MALDEF, &ldquo;Know Your Rights: Health Care Providers&rdquo; (March 2025), recommending written policies and documentation of law enforcement requests.', url: 'https://www.maldef.org/wp-content/uploads/2025/03/Health-Care-Providers-KYR-FIN-031825.pdf' },
+    { text: 'HIPAA Privacy Rule, uses and disclosures for facility directories, 45 CFR 164.510(a).', url: 'https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.510' }
+  ]
+});
+</script>
+```

@@ -49,7 +49,7 @@ title: "Find a clinic"
 <p>Every PAISA certificate has a QR code and a certificate number. Scan the code or <a href="verify.html">enter the number</a> to confirm that a clinic&rsquo;s accreditation is current.</p>
 
 <h2>Is your clinic interested in accreditation?</h2>
-<p>Clinics become accredited by completing the 12 online PAISA modules, submitting a written protocol, and completing a team drill. <a href="modules.html">Learn about the modules &rarr;</a></p>
+<p>Clinics become accredited by completing the 12 online PAISA modules, submitting a written protocol, and completing a team drill during a live check-in with PAISA. <a href="modules.html">Learn about the modules &rarr;</a></p>
 
 <p class="note">Accreditation indicates that a clinic&rsquo;s staff have completed PAISA training. It does not guarantee any particular outcome, and PAISA does not provide legal advice.</p>
 

@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Module 1: Why PAISA</title>
+
+<script src="site_libs/header-attrs-2.32/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Mrs+Saint+Delafield&family=Lora:ital,wght@0,400;0,600;1,400&family=Outfit:wght@400;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+      .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+<link rel="stylesheet" href="styles.css" type="text/css" />
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">P.A.I.S.A.</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Home</a>
+</li>
+<li>
+  <a href="why_now.html">Why now</a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Modules
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="modules.html">All modules</a>
+    </li>
+    <li class="divider"></li>
+    <li class="dropdown-header">Unit 1: Know the law</li>
+    <li>
+      <a href="module1.html">Module 1: Why PAISA</a>
+    </li>
+    <li>
+      <a href="module2.html">Module 2: Judicial vs. administrative warrants</a>
+    </li>
+    <li>
+      <a href="module3.html">Module 3: HIPAA, EMTALA, ADA</a>
+    </li>
+    <li>
+      <a href="module4.html">Module 4: Public vs. private spaces</a>
+    </li>
+    <li class="divider"></li>
+    <li class="dropdown-header">Unit 2: Respond as a team</li>
+    <li>
+      <a href="module5.html">Module 5: Phone &amp; digital inquiries</a>
+    </li>
+    <li>
+      <a href="module6.html">Module 6: Chain of command</a>
+    </li>
+    <li>
+      <a href="module7.html">Module 7: In-person arrivals</a>
+    </li>
+    <li>
+      <a href="module8.html">Module 8: Role assignment &amp; continuity of care</a>
+    </li>
+    <li class="divider"></li>
+    <li class="dropdown-header">Unit 3: Protect trust</li>
+    <li>
+      <a href="modules.html#m9">Module 9: Proactive communication</a>
+    </li>
+    <li>
+      <a href="modules.html#m10">Module 10: Trauma-informed interactions</a>
+    </li>
+    <li>
+      <a href="modules.html#m11">Module 11: Sensitive statuses</a>
+    </li>
+    <li>
+      <a href="module12.html">Module 12: Capstone &amp; certification</a>
+    </li>
+  </ul>
+</li>
+<li>
+  <a href="find_clinic.html">Find a clinic</a>
+</li>
+<li>
+  <a href="certificate.html">Certificate demo</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Module 1: Why PAISA</h1>
+
+</div>
+
+
+<div id="moduleRoot"></div>
+<script src="module-engine.js"></script>
+<script src="paisa-games.js"></script>
+<script>
+PAISA.render({
+  num: 1, unit: 1, unitName: 'Know the law',
+  title: 'Why PAISA: what changed in 2025',
+  intro: 'Estimated time: 15 minutes. This module explains the federal policy change behind PAISA, what it did and did not change, and why it matters for your patients.',
+  draft: true,
+  minutes: [2, 7, 4, 2],
+
+  scenario: {
+    clock: 'MONDAY, 8:05 AM',
+    html: '<p>At the Monday huddle at <b>Valle Verde Community Clinic</b>, a medical assistant says:</p>' +
+          '<p><em>&ldquo;My aunt told me clinics are protected areas, so ICE isn&rsquo;t allowed to come here. That&rsquo;s still true, right?&rdquo;</em></p>',
+    question: 'Which answer is most accurate?',
+    choices: [
+      { text: 'Yes. Federal law bans immigration enforcement at health care facilities.', good: false,
+        fb: 'Not quite. The &ldquo;protected areas&rdquo; rule was never a law passed by Congress. It was an internal agency policy, and it was rescinded in January 2025.' },
+      { text: 'Not anymore. Since January 2025 there is no federal policy limiting enforcement at clinics, but patients&rsquo; legal rights and privacy laws still apply.', good: true,
+        fb: 'Correct. The policy that discouraged enforcement at health care facilities is gone, but constitutional rights, HIPAA, and other laws were not changed by it.' },
+      { text: 'No. Now agents can go anywhere in the clinic and look at any record.', good: false,
+        fb: 'No. Ending the policy did not remove the Fourth Amendment or privacy laws. Agents still need a judicial warrant or consent to enter private areas, and HIPAA still limits what you can share.' },
+      { text: 'It depends on what the officer decides that day.', good: false,
+        fb: 'Partly true about enforcement decisions, but it leaves out the part your team controls: your clinic&rsquo;s rights and your patients&rsquo; rights do not depend on the officer.' }
+    ],
+    wrapup: '<p>The medical assistant&rsquo;s aunt was describing a real policy that no longer exists. A good answer at the huddle: <em>&ldquo;That policy ended in 2025. What hasn&rsquo;t changed is that our private areas and patient records are still protected, and we have a plan for what to do.&rdquo;</em></p>'
+  },
+
+  lesson: `
+<h3>What the policy was</h3>
+<p>Starting in 2011, Immigration and Customs Enforcement (ICE) followed a &ldquo;sensitive locations&rdquo; policy that generally steered enforcement away from places like hospitals, schools, and places of worship unless agents had approval or there were exigent circumstances.[[4]] In October 2021, the Department of Homeland Security (DHS) replaced it with &ldquo;protected areas&rdquo; guidance that covered medical and mental health care facilities.[[1]]</p>
+<p class="keyline"><b>Key point:</b> these were internal agency policies, not laws. An agency can change its own policy without Congress or a court.</p>
+
+<h3>What changed in January 2025</h3>
+<p>On January 20, 2025, the acting DHS Secretary issued a memorandum that rescinded the 2021 guidance, effective immediately.[[1]] A follow-up ICE memo on January 31, 2025 left enforcement decisions at or near these locations to officers and their supervisors.[[2]] In practice, health care facilities are no longer treated as protected areas from ICE enforcement actions, including arrests.[[3]]</p>
+<p>Several lawsuits have challenged the change. As of late 2026, the court orders blocking it cover only specific houses of worship that sued, not health care facilities.[[8]] Because this area of law keeps changing, PAISA notes the date each module was last reviewed.</p>
+
+<h3>What did not change</h3>
+<div class="twoc">
+  <div><h4>Still true</h4>
+    <ul>
+      <li>The Fourth Amendment: agents need a judicial warrant or consent to enter private areas.</li>
+      <li>HIPAA still limits what you can share about patients.</li>
+      <li>Hospitals with emergency departments must still screen and stabilize anyone who comes in, regardless of immigration status.</li>
+      <li>Under federal law, health care providers have no obligation to ask about or report a patient&rsquo;s immigration status.[[5]]</li>
+    </ul></div>
+  <div><h4>What it means for you</h4>
+    <ul>
+      <li>An encounter at your clinic is now possible, so your team needs a plan.</li>
+      <li>Emergency medicine physicians have noted that how a facility responds to ICE should be no different than it was before.[[5]] What changed is how likely you are to need that response.</li>
+      <li>Modules 2 through 12 build that plan, step by step.</li>
+    </ul></div>
+</div>
+
+<h3>Why it matters for patients</h3>
+<p>When patients fear immigration enforcement, many delay or skip care. In a study of emergency department patients in San Francisco and Houston, 43% of Spanish-speaking Latino patients said anti-immigrant rhetoric and policies made them afraid to come in, compared with 4.2% of English-speaking Latino patients.[[6]] After January 2025, one free clinic in Chicago saw fewer patients picking up their prescriptions.[[7]]</p>
+<p>Delayed care can turn a routine problem into an emergency. A clinic that is prepared, and that patients trust, helps keep people coming in.</p>
+`,
+
+  activities: [
+    { type: 'sort', title: 'Activity A &middot; Changed, still true, or never true?',
+      intro: 'Decide which category each statement belongs in.',
+      categories: [{ key: 'c', label: 'Changed in 2025' }, { key: 's', label: 'Still true' }, { key: 'n', label: 'Never true' }],
+      items: [
+        { text: 'A DHS policy discourages immigration enforcement at health care facilities.', answer: 'c', why: 'That policy was rescinded on January 20, 2025.' },
+        { text: 'Agents need a judicial warrant or consent to enter private areas of the clinic.', answer: 's', why: 'This comes from the Fourth Amendment, which a policy change cannot remove.' },
+        { text: 'HIPAA limits what clinic staff can share about patients.', answer: 's', why: 'HIPAA was not affected by the policy change.' },
+        { text: 'Clinics must report undocumented patients to ICE.', answer: 'n', why: 'Federal law does not require health care providers to ask about or report immigration status.' },
+        { text: 'Decisions about enforcement at clinics are left to officers and their supervisors.', answer: 'c', why: 'This is the approach described in ICE&rsquo;s January 31, 2025 memo.' },
+        { text: 'The protected areas rule was a law passed by Congress.', answer: 'n', why: 'It was always an internal agency policy.' }
+      ] },
+    { type: 'timeline', title: 'Activity B &middot; Fifteen years in one slider',
+      intro: 'Drag the slider, or press Play, to move from 2011 to today. Watch what covers the clinic, and what does not change.',
+      endYear: 2026, endMonth: 11, protectedAt: 129, rescindAt: 168, courtAt: 169,
+      events: [
+        { at: 9, label: 'October 2011', text: 'ICE adopts its &ldquo;sensitive locations&rdquo; policy. Agents generally avoid enforcement at hospitals, schools, and places of worship without approval or an emergency.' },
+        { at: 30, label: '2011 to 2021', text: 'The policy stays in place for ten years. It is an internal agency policy, not a law.' },
+        { at: 129, label: 'October 2021', text: 'DHS replaces it with &ldquo;protected areas&rdquo; guidance that names medical and mental health care facilities.' },
+        { at: 168, label: 'January 2025', text: 'January 20: DHS rescinds the protected areas guidance, effective immediately. January 31: ICE leaves decisions to officers and their supervisors, case by case. The dome is gone. The laws underneath are not.' },
+        { at: 169, label: 'February 2025', text: 'A federal judge blocks the new policy, but only for the specific congregations that sued. Health care facilities are not covered.' },
+        { at: 187, label: 'August 2026', text: 'An appeals court upholds that order. It still covers only the plaintiff congregations.' },
+        { at: 191, label: 'Today', text: 'No policy or court order shields health care facilities. Your clinic&rsquo;s protection comes from the law and from its own plan.' }
+      ],
+      question: 'At your clinic today, what still protects patients?',
+      options: [
+        { text: 'The protected areas policy', good: false, fb: 'That policy was rescinded in January 2025.' },
+        { text: 'The court order for houses of worship', good: false, fb: 'That order covers only the congregations that sued, not clinics.' },
+        { text: 'The Fourth Amendment, HIPAA, and (for hospitals) EMTALA, plus your clinic&rsquo;s own plan', good: true, fb: 'Correct. These were never part of the policy, so rescinding it did not remove them.' }
+      ] }
+  ],
+
+  quiz: [
+    { q: 'What was the 2021 &ldquo;protected areas&rdquo; guidance?', o: ['A federal law', 'An internal DHS policy', 'A Supreme Court ruling', 'Part of HIPAA'], a: 1,
+      e: 'It was an internal agency policy, which is why DHS could rescind it with a memo.' },
+    { q: 'When was the protected areas guidance rescinded?', o: ['October 2021', 'January 2025', 'May 2025', 'It is still in effect'], a: 1,
+      e: 'DHS rescinded it on January 20, 2025.' },
+    { q: 'Which of these still protects patients after the change?', o: ['The protected areas policy', 'The Fourth Amendment and HIPAA', 'A requirement that agents call ahead', 'Nothing'], a: 1,
+      e: 'Constitutional rights and privacy laws were not changed by the policy.' },
+    { q: 'Do clinic staff have to report a patient&rsquo;s immigration status to ICE under federal law?', o: ['Yes, always', 'Only if asked by phone', 'No, there is no such federal obligation', 'Only for new patients'], a: 2,
+      e: 'Federal law does not require providers to ask about or report immigration status.' },
+    { q: 'Why does fear of enforcement matter for public health?', o: ['It has no effect on care', 'Patients may delay or skip care', 'It only affects hospitals', 'It increases emergency visits for minor issues'], a: 1,
+      e: 'Studies and clinic reports show patients delaying or avoiding care when they fear enforcement.' }
+  ],
+
+  takeaway: `
+<ul>
+  <li>The protected areas policy ended on <b>January 20, 2025</b>. It was a policy, not a law.</li>
+  <li>Patients&rsquo; rights did not end with it: the Fourth Amendment, HIPAA, and emergency care laws still apply.</li>
+  <li>Fear keeps patients away from care. A prepared clinic protects both privacy and health.</li>
+</ul>`,
+
+  next: '<a href="module2.html"><b>Module 2: Judicial vs. administrative warrants</b></a>',
+
+  sources: [
+    { text: 'NAFSA, summary of the DHS memo &ldquo;Enforcement Actions in or Near Protected Areas&rdquo; (January 20, 2025), which rescinded the October 27, 2021 guidelines.', url: 'https://www.nafsa.org/regulatory-information/dhs-rescinds-biden-protected-areas-enforcement-policy' },
+    { text: 'U.S. Immigration and Customs Enforcement, memo &ldquo;Common Sense Enforcement Actions in or Near Protected Areas&rdquo; (January 31, 2025).', url: 'https://ice.gov/doclib/foia/policy/CommonSenseEnforcementActInNearProtectedAreas.pdf' },
+    { text: 'Holland &amp; Knight, &ldquo;Rescission of the DHS Protected Areas Policy: Implications for Healthcare Systems&rdquo; (January 28, 2025).', url: 'https://www.hklaw.com/en/insights/publications/2025/01/rescission-of-the-dhs-protected-areas-policy-implications' },
+    { text: 'National Immigration Law Center, &ldquo;Health Care Providers and Immigration Enforcement: Know Your Rights, Know Your Patients&rsquo; Rights&rdquo; (January 2025).', url: 'https://www.nilc.org/wp-content/uploads/2025/01/Health-Care-Providers-and-Immigration-Enforcement.pdf' },
+    { text: 'American College of Emergency Physicians, &ldquo;Navigating Immigration Enforcement in the ED&rdquo; (January 31, 2025).', url: 'https://acep.org/siteassets/new-pdfs/advocacy/navigating-immigration-enforcement-in-the-ed.pdf' },
+    { text: 'JAMA Network Open study of emergency department patients in San Francisco and Houston, as reported by CIDRAP.', url: 'https://www.cidrap.umn.edu/public-health/increased-anti-immigrant-rhetoric-ice-activity-are-barriers-seeking-medical-care-2' },
+    { text: 'NPR / WBEZ, &ldquo;Many migrants in Chicago skipping health checks due to immigration crackdown fears&rdquo; (February 10, 2025).', url: 'https://www.npr.org/2025/02/10/nx-s1-5290063/many-migrants-in-chicago-skipping-health-checks-due-to-immigration-crackdown-fears' },
+    { text: 'JURIST, &ldquo;US appeals court affirms injunction blocking immigration enforcement at houses of worship&rdquo; (August 21, 2026), describing the Fourth Circuit ruling limited to the plaintiff congregations.', url: 'https://www.jurist.org/news/2026/08/us-appeals-court-affirms-injunction-blocking-immigration-enforcement-at-houses-of-worship/' }
+  ]
+});
+</script>
+
+<footer class="paisa-footer">
+  <p><strong>P.A.I.S.A.</strong> &middot; Patient Advocacy &amp; Information Sanctuary Accreditation &middot; Created by Zaid Torres Salinas</p>
+  <p class="small">This site provides educational training content and does not constitute legal advice. Laws and enforcement policies change; confirm any real situation with your designated point of contact and legal counsel. Last updated December 2026.</p>
+</footer>
+<script>
+// Clicking "Modules" in the navbar opens the Modules page (on desktop);
+// hovering shows the dropdown list.
+document.querySelectorAll('.navbar .dropdown-toggle').forEach(function (a) {
+  if (a.textContent.trim().indexOf('Modules') === 0) {
+    a.setAttribute('href', 'modules.html');
+    a.addEventListener('click', function (e) {
+      if (window.innerWidth >= 768) {
+        e.stopPropagation();
+        window.location.href = 'modules.html';
+      }
+    });
+  }
+});
+</script>
+
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+
+
+</body>
+</html>

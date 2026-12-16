@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Module 3: Patient protections</title>
+
+<script src="site_libs/header-attrs-2.32/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Mrs+Saint+Delafield&family=Lora:ital,wght@0,400;0,600;1,400&family=Outfit:wght@400;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+      .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+<link rel="stylesheet" href="styles.css" type="text/css" />
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">P.A.I.S.A.</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Home</a>
+</li>
+<li>
+  <a href="why_now.html">Why now</a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Modules
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="modules.html">All modules</a>
+    </li>
+    <li class="divider"></li>
+    <li class="dropdown-header">Unit 1: Know the law</li>
+    <li>
+      <a href="module1.html">Module 1: Why PAISA</a>
+    </li>
+    <li>
+      <a href="module2.html">Module 2: Judicial vs. administrative warrants</a>
+    </li>
+    <li>
+      <a href="module3.html">Module 3: HIPAA, EMTALA, ADA</a>
+    </li>
+    <li>
+      <a href="module4.html">Module 4: Public vs. private spaces</a>
+    </li>
+    <li class="divider"></li>
+    <li class="dropdown-header">Unit 2: Respond as a team</li>
+    <li>
+      <a href="module5.html">Module 5: Phone &amp; digital inquiries</a>
+    </li>
+    <li>
+      <a href="module6.html">Module 6: Chain of command</a>
+    </li>
+    <li>
+      <a href="module7.html">Module 7: In-person arrivals</a>
+    </li>
+    <li>
+      <a href="module8.html">Module 8: Role assignment &amp; continuity of care</a>
+    </li>
+    <li class="divider"></li>
+    <li class="dropdown-header">Unit 3: Protect trust</li>
+    <li>
+      <a href="modules.html#m9">Module 9: Proactive communication</a>
+    </li>
+    <li>
+      <a href="modules.html#m10">Module 10: Trauma-informed interactions</a>
+    </li>
+    <li>
+      <a href="modules.html#m11">Module 11: Sensitive statuses</a>
+    </li>
+    <li>
+      <a href="module12.html">Module 12: Capstone &amp; certification</a>
+    </li>
+  </ul>
+</li>
+<li>
+  <a href="find_clinic.html">Find a clinic</a>
+</li>
+<li>
+  <a href="certificate.html">Certificate demo</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Module 3: Patient protections</h1>
+
+</div>
+
+
+<div id="moduleRoot"></div>
+<script src="module-engine.js"></script>
+<script src="paisa-games.js"></script>
+<script>
+PAISA.render({
+  num: 3, unit: 1, unitName: 'Know the law',
+  title: 'Patient protections: HIPAA, EMTALA, and civil rights laws',
+  intro: 'Estimated time: 15 minutes. This module covers the federal laws that protect your patients&rsquo; information and their access to care, and what each one means at the front desk.',
+  draft: true,
+  minutes: [2, 7, 4, 2],
+
+  scenario: {
+    clock: 'WEDNESDAY, 10:20 AM',
+    html: '<p>An officer at the front desk says to your coworker:</p>' +
+          '<p><em>&ldquo;I&rsquo;m not asking for medical records. Just tell me whether Rosa Medina has an appointment today. That&rsquo;s not health information.&rdquo;</em></p>',
+    question: 'Is the officer right?',
+    choices: [
+      { text: 'Yes. An appointment time isn&rsquo;t medical, so it&rsquo;s fine to share.', good: false,
+        fb: 'No. Under HIPAA, appointment dates and the fact that someone is a patient are protected health information.' },
+      { text: 'No. Whether someone is a patient, and when they are scheduled, is protected health information.', good: true,
+        fb: 'Correct. A patient&rsquo;s name, appointment times, and even the fact that they receive care at your clinic are protected. Your coworker should not confirm or deny, and should call the point of contact.' },
+      { text: 'It depends on whether the officer shows a badge.', good: false,
+        fb: 'A badge confirms who the officer is, but it does not make the information shareable. HIPAA allows disclosure to law enforcement only in specific situations.' }
+    ],
+    wrapup: '<p>The coworker should say: <em>&ldquo;I&rsquo;m not able to share information about patients. Let me get our designated contact.&rdquo;</em> Appointment information is protected health information, and confirming it would be a disclosure.</p>'
+  },
+
+  lesson: `
+<h3>HIPAA: what counts as protected</h3>
+<p>Protected health information (PHI) is broader than medical records. It includes a patient&rsquo;s name, date of birth, and other demographic information, when they are scheduled to be seen, and their immigration status if the clinic has recorded it.[[5]]</p>
+
+<h3>When HIPAA allows sharing with law enforcement</h3>
+<p>HIPAA permits a clinic to disclose PHI to law enforcement in limited situations, including:[[1]]</p>
+<ul>
+  <li>A <b>court order or court-ordered warrant</b>, or a subpoena or summons issued by a judicial officer</li>
+  <li>A <b>grand jury subpoena</b></li>
+  <li>An <b>administrative request</b>, such as an administrative subpoena, but only if the information is relevant and material, the request is specific and limited, and de-identified information could not be used</li>
+</ul>
+<p class="keyline"><b>Two things to remember:</b> these are permissions, not requirements, and a clinic may share only the information the order describes.[[2]] Decisions about any of these go to your point of contact and legal counsel, never the person at the front desk.[[6]]</p>
+
+<h3>Don&rsquo;t collect what you don&rsquo;t need</h3>
+<p>Several state attorneys general advise providers not to ask about or record patients&rsquo; immigration status unless it is essential to treatment or needed to determine eligibility for a benefit program.[[7]] Information you never collect can&rsquo;t be requested.</p>
+
+<h3>EMTALA: emergency care</h3>
+<p>The Emergency Medical Treatment and Labor Act (EMTALA) requires Medicare-participating hospitals with emergency departments to screen anyone who comes in for an emergency and to stabilize them, regardless of ability to pay or immigration status.[[3]] EMTALA applies to <b>hospitals</b>, not to most stand-alone clinics. If your clinic is part of a hospital, or sends patients to one, know that those duties continue even when officers are present.[[8]]</p>
+
+<h3>Civil rights and language access</h3>
+<div class="twoc">
+  <div><h4>Section 1557 and Title VI</h4>
+    <p>Health programs that receive federal funding, which includes most clinics that bill Medicare or Medicaid, may not discriminate based on national origin, and must take reasonable steps to provide language assistance, such as qualified interpreters, at no cost.[[4]]</p></div>
+  <div><h4>Americans with Disabilities Act</h4>
+    <p>Health care providers must communicate effectively with patients who have disabilities, for example by providing a sign language interpreter for a Deaf patient.[[9]] This applies regardless of immigration status.</p></div>
+</div>
+`,
+
+  activities: [
+    { type: 'phitap', title: 'Activity A &middot; What&rsquo;s on the screen?',
+      setup: 'This is the front desk screen at Valle Verde. An officer at the counter could see it or ask about anything on it. <b>Tap every item that is protected health information.</b> Tap again to unmark.',
+      done: 'Everything tied to Rosa is protected, even the provider she sees and her preferred language. General clinic information is not.',
+      fields: [
+        { panel: 'chart', label: 'Patient', value: 'Rosa Medina', phi: true, why: 'A patient&rsquo;s name in a clinic&rsquo;s records is protected. Even confirming she is a patient is a disclosure.' },
+        { panel: 'chart', label: 'Date of birth', value: '04/12/1987', phi: true, why: 'Dates tied to a patient are identifiers.' },
+        { panel: 'chart', label: 'Appointment', value: 'Today, 2:30 PM', phi: true, why: 'When a patient is scheduled is protected. This is the one most people miss.' },
+        { panel: 'chart', label: 'Provider', value: 'Dr. Chen', phi: true, why: 'Which provider Rosa sees is part of her care information.' },
+        { panel: 'chart', label: 'Reason', value: 'Diabetes follow-up', phi: true, why: 'Health conditions are protected.' },
+        { panel: 'chart', label: 'Phone', value: '(956) 555-0142', phi: true, why: 'Contact information in a patient record is an identifier.' },
+        { panel: 'chart', label: 'Language', value: 'Spanish (interpreter)', phi: true, why: 'Anything in Rosa&rsquo;s record that is tied to her is protected.' },
+        { panel: 'chart', label: 'Coverage', value: 'Medicaid', phi: true, why: 'Insurance and payment information is protected.' },
+        { panel: 'info', label: 'Hours', value: 'Mon&ndash;Fri, 8&ndash;5', phi: false, why: 'Clinic hours are public information.' },
+        { panel: 'info', label: 'Address', value: '120 Main St.', phi: false, why: 'The clinic&rsquo;s own address is public.' },
+        { panel: 'info', label: 'Main phone', value: '(956) 555-0100', phi: false, why: 'The clinic&rsquo;s main number is public.' },
+        { panel: 'info', label: 'Dr. Chen&rsquo;s days', value: 'Tue &amp; Thu', phi: false, why: 'A provider&rsquo;s schedule is about the clinic, not a patient. Compare it with &ldquo;Provider: Dr. Chen&rdquo; in Rosa&rsquo;s chart.' },
+        { panel: 'info', label: 'Interpreters', value: 'Spanish, Mixtec', phi: false, why: 'Services the clinic offers are public.' }
+      ] },
+    { type: 'sort', title: 'Activity B &middot; Which law applies?',
+      intro: 'Match each situation to the law that addresses it.',
+      categories: [{ key: 'h', label: 'HIPAA' }, { key: 'e', label: 'EMTALA' }, { key: 'l', label: 'Section 1557 / Title VI' }, { key: 'a', label: 'ADA' }],
+      items: [
+        { text: 'A hospital emergency department must screen a patient who arrives with chest pain, regardless of status.', answer: 'e', why: 'EMTALA requires hospitals with emergency departments to screen and stabilize.' },
+        { text: 'A patient&rsquo;s appointment time is kept confidential.', answer: 'h', why: 'Appointment information is protected health information under HIPAA.' },
+        { text: 'A Spanish-speaking patient receives a qualified interpreter at no cost.', answer: 'l', why: 'Language access is required for federally funded health programs.' },
+        { text: 'A Deaf patient is provided a sign language interpreter.', answer: 'a', why: 'The ADA requires effective communication with patients who have disabilities.' },
+        { text: 'A clinic may not turn patients away because of their national origin.', answer: 'l', why: 'Section 1557 and Title VI prohibit national origin discrimination.' }
+      ] }
+  ],
+
+  quiz: [
+    { q: 'Which of these is protected health information?', o: ['The clinic&rsquo;s opening hours', 'Whether a specific person has an appointment today', 'The name of the clinic director', 'The clinic&rsquo;s address'], a: 1,
+      e: 'Whether someone is a patient, and when they are scheduled, is protected.' },
+    { q: 'Under HIPAA, a court-ordered warrant means the clinic:', o: ['Must hand over the full chart immediately', 'May disclose the information the order describes, with counsel deciding how', 'Can ignore it', 'Must call the patient first'], a: 1,
+      e: 'HIPAA permits disclosure limited to what the order describes. Counsel handles the response.' },
+    { q: 'EMTALA&rsquo;s screening and stabilization duty applies to:', o: ['Every clinic and pharmacy', 'Medicare-participating hospitals with emergency departments', 'Only public hospitals', 'Only patients with insurance'], a: 1,
+      e: 'EMTALA applies to hospitals with emergency departments, regardless of the patient&rsquo;s status.' },
+    { q: 'When should a clinic record a patient&rsquo;s immigration status?', o: ['Always, for every patient', 'Only when it is needed for treatment or benefit eligibility', 'Whenever an officer asks', 'Never under any circumstances'], a: 1,
+      e: 'Guidance advises collecting it only when it is essential to care or required for eligibility.' },
+    { q: 'A Spanish-speaking patient needs to understand their discharge instructions. Under federal civil rights law, the clinic should:', o: ['Ask a child in the waiting room to translate', 'Provide language assistance, such as a qualified interpreter, at no cost', 'Ask the patient to bring a translator next time', 'Give English instructions only'], a: 1,
+      e: 'Federally funded health programs must take reasonable steps to provide free language assistance.' }
+  ],
+
+  takeaway: `
+<ul>
+  <li>Names, appointment times, and even the fact that someone is a patient are <b>protected health information</b>.</li>
+  <li>HIPAA <b>permits</b> some disclosures to law enforcement, like court orders; it doesn&rsquo;t require them. Your point of contact and counsel decide.</li>
+  <li>Don&rsquo;t record immigration status unless it&rsquo;s needed for care or eligibility.</li>
+  <li>Hospitals with emergency departments must screen and stabilize everyone. All patients have a right to language access and effective communication.</li>
+</ul>`,
+
+  next: '<a href="module4.html"><b>Module 4: Case study, public vs. private spaces</b></a>',
+
+  sources: [
+    { text: 'U.S. Department of Health &amp; Human Services, &ldquo;What does the HIPAA Privacy Rule allow covered entities to disclose to law enforcement officials?&rdquo; (45 CFR 164.512(f)).', url: 'https://www.hhs.gov/hipaa/for-professionals/faq/505/what-does-the-privacy-rule-allow-covered-entities-to-disclose-to-law-enforcement-officials/index.html' },
+    { text: 'U.S. Department of Health &amp; Human Services, &ldquo;Court Orders and Subpoenas&rdquo; (disclosure limited to the information the order describes).', url: 'https://hhs.gov/hipaa/for-individuals/court-orders-subpoenas/index.html' },
+    { text: 'Congressional Research Service, &ldquo;EMTALA: Access to Emergency Medical Care&rdquo; (RS22738), noting the law covers Medicare-participating hospitals with emergency departments, regardless of immigration status.', url: 'https://www.everycrsreport.com/files/20100701_RS22738_cd8ca4f9c95d67251d46eaa47877604285419148.html' },
+    { text: 'U.S. Department of Health &amp; Human Services, Office for Civil Rights, Dear Colleague letter on the language access provisions of Section 1557 (December 2024). Some provisions of the 2024 rule are stayed or enjoined; see hhs.gov/1557.', url: 'https://www.hhs.gov/sites/default/files/ocr-dcl-section-1557-language-access.pdf' },
+    { text: 'ACLU of New Jersey, &ldquo;Immigration Enforcement: Guidance for Health Centers&rdquo; (what is considered PHI).', url: 'https://aclu-nj.org/sites/default/files/immigration_enforcement_-_guidance_for_health_centers_final.pdf' },
+    { text: 'Pennsylvania Departments of Health and Human Services, &ldquo;Advisory Relating to Immigration Enforcement Activities in Health Care and Social Services Facilities.&rdquo;', url: 'https://www.pa.gov/content/dam/copapwp-pagov/en/governor/documents/healthcaresocialservices-immigrationenforcement.pdf' },
+    { text: 'Rhode Island Attorney General, &ldquo;Guidance to Rhode Island Health Care Providers and Facilities&rdquo; (August 12, 2025).', url: 'https://riag.ri.gov/media/7056/download' },
+    { text: 'American College of Emergency Physicians, &ldquo;Emergency Departments Should be Safe Zones for Patients&rdquo; (January 27, 2026).', url: 'https://www.emergencyphysicians.org/press-releases/2026/1-27-26-emergency-departments-should-be-safe-zones-for-patients' },
+    { text: 'U.S. Department of Health &amp; Human Services, Office for Civil Rights, &ldquo;Effective Communication for Persons Who Are Deaf or Hard of Hearing&rdquo; resources (ADA and Section 504).', url: 'https://www.hhs.gov/civil-rights/for-individuals/special-topics/hospitals-effective-communication/disability-resources-effective-communication/index.html' }
+  ]
+});
+</script>
+
+<footer class="paisa-footer">
+  <p><strong>P.A.I.S.A.</strong> &middot; Patient Advocacy &amp; Information Sanctuary Accreditation &middot; Created by Zaid Torres Salinas</p>
+  <p class="small">This site provides educational training content and does not constitute legal advice. Laws and enforcement policies change; confirm any real situation with your designated point of contact and legal counsel. Last updated December 2026.</p>
+</footer>
+<script>
+// Clicking "Modules" in the navbar opens the Modules page (on desktop);
+// hovering shows the dropdown list.
+document.querySelectorAll('.navbar .dropdown-toggle').forEach(function (a) {
+  if (a.textContent.trim().indexOf('Modules') === 0) {
+    a.setAttribute('href', 'modules.html');
+    a.addEventListener('click', function (e) {
+      if (window.innerWidth >= 768) {
+        e.stopPropagation();
+        window.location.href = 'modules.html';
+      }
+    });
+  }
+});
+</script>
+
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+
+
+</body>
+</html>

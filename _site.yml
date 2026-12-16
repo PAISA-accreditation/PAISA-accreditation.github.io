@@ -14,23 +14,23 @@ navbar:
         - text: "---------"
         - text: "Unit 1: Know the law"
         - text: "Module 1: Why PAISA"
-          href: modules.html#m1
+          href: module1.html
         - text: "Module 2: Judicial vs. administrative warrants"
           href: module2.html
         - text: "Module 3: HIPAA, EMTALA, ADA"
-          href: modules.html#m3
+          href: module3.html
         - text: "Module 4: Public vs. private spaces"
-          href: modules.html#m4
+          href: module4.html
         - text: "---------"
         - text: "Unit 2: Respond as a team"
         - text: "Module 5: Phone & digital inquiries"
-          href: modules.html#m5
+          href: module5.html
         - text: "Module 6: Chain of command"
-          href: modules.html#m6
+          href: module6.html
         - text: "Module 7: In-person arrivals"
-          href: modules.html#m7
+          href: module7.html
         - text: "Module 8: Role assignment & continuity of care"
-          href: modules.html#m8
+          href: module8.html
         - text: "---------"
         - text: "Unit 3: Protect trust"
         - text: "Module 9: Proactive communication"

@@ -1,0 +1,144 @@
+---
+title: "Module 8: Role assignment & continuity of care"
+---
+
+```{=html}
+<div id="moduleRoot"></div>
+<script src="module-engine.js"></script>
+<script src="clinic-game.js"></script>
+<script src="paisa-games.js"></script>
+<script>
+PAISA.render({
+  num: 8, unit: 2, unitName: 'Respond as a team',
+  title: 'Rapid role assignment and continuity of care',
+  intro: 'Estimated time: 15 minutes. When an encounter happens, several things must occur at once. This module covers how roles are assigned quickly, how patient care continues, and what happens afterward.',
+  draft: true,
+  minutes: [2, 7, 4, 2],
+
+  scenario: {
+    clock: 'FRIDAY, 4:45 PM',
+    html: '<p>It is fifteen minutes before closing at <b>Valle Verde Community Clinic</b>. Two officers arrive at the front desk. Today&rsquo;s point of contact, the clinic manager, called in sick this morning.</p>' +
+          '<p>Five staff members are on shift: a receptionist, a medical assistant, a nurse, a physician, and a billing clerk.</p>',
+    question: 'What should happen?',
+    choices: [
+      { text: 'The receptionist handles it, since they are already at the desk.', good: false,
+        fb: 'The receptionist&rsquo;s job is the script and the alert, not reviewing documents or deciding on consent.' },
+      { text: 'The first backup on the posted on-call list becomes today&rsquo;s point of contact, and the other roles are assigned from the role card.', good: true,
+        fb: 'Correct. Backups exist for exactly this moment. A role card lets the team assign jobs in seconds.' },
+      { text: 'Close the clinic early and send everyone home.', good: false,
+        fb: 'Patients in the building still need care, and closing in a rush can cause confusion and panic.' },
+      { text: 'Wait until the manager can be reached by phone.', good: false,
+        fb: 'Waiting leaves officers without a responder and staff without direction. Use the backup.' }
+    ],
+    wrapup: '<p>Valle Verde&rsquo;s role card names the nurse as the first backup this week. Within a minute: the nurse is point of contact, the receptionist keeps the front desk calm, the medical assistant documents, the physician continues seeing patients, and the billing clerk calls counsel.</p>'
+  },
+
+  lesson: `
+<h3>Four roles in every encounter</h3>
+<table class="pm-table">
+  <tr><th>Role</th><th>What they do</th></tr>
+  <tr><td><b>Point of contact</b></td><td>Speaks with officers, reviews documents, states the clinic&rsquo;s position on consent.</td></tr>
+  <tr><td><b>Front desk lead</b></td><td>Uses the script, keeps the waiting room calm, directs officers to a public area to wait.</td></tr>
+  <tr><td><b>Documenter</b></td><td>Writes down times, names, badge numbers, and what happened, without interfering.</td></tr>
+  <tr><td><b>Care lead</b></td><td>Makes sure patient care continues and patients are reassured.</td></tr>
+</table>
+<p>Your clinic&rsquo;s role card should list who fills each role and their backups. In a small clinic, one person may hold two roles, except the point of contact, who should focus only on the encounter.</p>
+
+<h3>Patient care continues</h3>
+<p>Law enforcement activity should not interrupt medical care unless there is an immediate safety threat.[[1]] If a patient is critically ill or unstable, the clinical team should explain that medical care takes priority.[[2]] Hospitals with emergency departments must still screen and stabilize patients under EMTALA (Module 3).</p>
+
+<h3>If a patient is detained</h3>
+<ul>
+  <li>The care team should make sure the patient leaves with discharge instructions and information about needed medications, as permitted by HIPAA and clinic policy.[[3]]</li>
+  <li>Offer the patient contact information for local immigration legal aid organizations.[[2]]</li>
+  <li>Follow your clinic&rsquo;s policy on contacting a patient&rsquo;s emergency contact. The patient&rsquo;s wishes come first.</li>
+</ul>
+
+<h3>After the encounter</h3>
+<ol>
+  <li>The documenter completes the incident log while details are fresh.[[2]]</li>
+  <li>The point of contact sends the log and any documents to counsel.</li>
+  <li>Leadership holds a short debrief: what worked, what to change.</li>
+  <li>Check on staff. Encounters are stressful, and support matters.</li>
+  <li>Update the protocol and role card if needed.</li>
+</ol>
+<p class="keyline">The team practices this together in the <b>Module 12 capstone drill</b> during the live check-in with PAISA.</p>
+`,
+
+  activities: [
+    { type: 'roles', title: 'Activity A &middot; Friday 4:45 drill',
+      intro: 'The point of contact is out sick and officers are about to arrive. Assign the four roles, then run the drill and see whether every task is covered.',
+      card: '<b>This week&rsquo;s role card.</b> Point of contact: <s>María López, clinic manager</s> <span style="color:#B9312F">(out sick today)</span> &middot; Backup 1: Priya, nurse &middot; Backup 2: Dr. Chen, physician',
+      instructions: 'Tap a person, then tap a role. One person per role. Whoever is left keeps doing their normal work.',
+      done: 'Roles were set in under a minute, patient care never stopped, and every request went to the right person.',
+      staff: [
+        { id: 'jamie', name: 'Jamie', short: 'Jamie', job: 'Receptionist', home: [430, 248], skin: '#A9714B' },
+        { id: 'priya', name: 'Priya', short: 'Priya', job: 'Nurse &middot; Backup 1', home: [515, 250], skin: '#B07A55' },
+        { id: 'chen', name: 'Dr. Chen', short: 'Dr. Chen', job: 'Physician &middot; Backup 2', home: [712, 222], skin: '#E0B48F' },
+        { id: 'luis', name: 'Luis', short: 'Luis', job: 'Medical assistant', home: [700, 100], skin: '#8D5A3B' },
+        { id: 'ken', name: 'Ken', short: 'Ken', job: 'Billing clerk', home: [420, 92], skin: '#D4A27F' }
+      ],
+      roles: [
+        { id: 'poc', name: 'Point of contact', desc: 'Speaks with officers, reviews documents.', pos: [372, 300] },
+        { id: 'desk', name: 'Front desk lead', desc: 'Script, alert, phones, calm lobby.', pos: [430, 248] },
+        { id: 'doc', name: 'Documenter', desc: 'Writes down times, names, badge numbers.', pos: [272, 270] },
+        { id: 'care', name: 'Care lead', desc: 'Keeps patient care going.', pos: [690, 236] }
+      ],
+      events: [
+        { time: '4:45 PM', role: 'desk', text: 'Two officers arrive at the front desk.', check: function (w) {
+            return w === 'jamie' ? [true, 'Jamie, already at the desk, uses the script and sends the alert.'] : [false, 'Jamie is the one at the front desk. The front desk lead should be the person already there to use the script and send the alert.']; } },
+        { time: '4:46 PM', role: 'poc', text: 'The alert goes out. Who comes to the lobby?', check: function (w) {
+            return w === 'priya' ? [true, 'Priya, the first backup on the card, becomes today&rsquo;s point of contact.'] :
+              w === 'chen' ? [false, 'Dr. Chen is the second backup and is mid-exam. The first backup, Priya, is available, so she should step in.'] :
+              [false, 'That person is not on the on-call list. The point of contact should be a trained backup from the card: Priya first.']; } },
+        { time: '4:47 PM', role: 'poc', text: 'An officer hands over a document.', check: function (w) {
+            return w === 'priya' ? [true, 'Priya reviews it: a Form I-200 signed by an immigration officer. She states that the clinic does not consent to entry.'] : [false, 'Reviewing documents needs the trained point of contact from the role card.']; } },
+        { time: '4:48 PM', role: 'doc', text: 'Times, names, and badge numbers need to be written down.', check: function (w) {
+            return (w === 'ken' || w === 'luis') ? [true, (w === 'ken' ? 'Ken' : 'Luis') + ' documents from the lobby without interfering.'] : [false, 'Dr. Chen is needed with patients. Someone not providing care, like Ken, should document.']; } },
+        { time: '4:50 PM', role: 'care', text: 'Ana, in Exam 2, needs her visit finished and her insulin instructions.', check: function (w) {
+            return (w === 'chen' || w === 'luis') ? [true, (w === 'chen' ? 'Dr. Chen' : 'Luis') + ' keeps Ana&rsquo;s visit on track. Care never stops.'] : [false, 'The care lead needs to be clinical: Dr. Chen or Luis.']; } },
+        { time: '4:55 PM', role: 'desk', text: 'The phone rings: a caller from DHS asks about a patient.', check: function (w) {
+            return w === 'jamie' ? [true, 'Jamie uses the phone script and adds the call to the request log.'] : [false, 'The phones are at the front desk, with Jamie.']; } }
+      ] },
+    { type: 'order', title: 'Activity B &middot; After the encounter',
+      intro: 'Click the steps in order.',
+      items: [
+        'Complete the incident log while details are fresh.',
+        'Send the log and any documents to legal counsel.',
+        'Hold a short team debrief.',
+        'Check on staff well-being.',
+        'Update the protocol and role card.'
+      ] }
+  ],
+
+  quiz: [
+    { q: 'The point of contact is out sick. Who responds?', o: ['Whoever is closest', 'The first backup on the on-call list', 'The officer decides', 'No one'], a: 1,
+      e: 'Backups exist so someone is always ready.' },
+    { q: 'Which role should not be combined with another?', o: ['Documenter', 'Care lead', 'Point of contact', 'Front desk lead'], a: 2,
+      e: 'The point of contact should focus only on the encounter.' },
+    { q: 'Should patient care stop when officers arrive?', o: ['Yes, always', 'No, unless there is an immediate safety threat', 'Only for walk-in patients', 'Only if officers ask'], a: 1,
+      e: 'Law enforcement activity should not interrupt care absent an immediate safety threat.' },
+    { q: 'If a patient is detained, the care team can:', o: ['Prevent the arrest', 'Provide discharge instructions and medication information, as permitted', 'Hide their records', 'Do nothing'], a: 1,
+      e: 'Continuity of care protects the patient&rsquo;s health.' },
+    { q: 'When should the incident log be completed?', o: ['The next week', 'Right after the encounter', 'Only if counsel asks', 'Never'], a: 1,
+      e: 'Details are most accurate right away.' }
+  ],
+
+  takeaway: `
+<ul>
+  <li>Four roles: <b>point of contact, front desk lead, documenter, care lead</b>, each with backups on a posted role card.</li>
+  <li>Patient care continues unless there is an immediate safety threat.</li>
+  <li>If a patient is detained, help them leave with the information they need for their health.</li>
+  <li>Log, notify counsel, debrief, support staff, and update the plan.</li>
+</ul>`,
+
+  next: '<a href="modules.html"><b>Back to all modules</b></a>',
+
+  sources: [
+    { text: 'American College of Emergency Physicians, &ldquo;Understanding the Effects of Law Enforcement Presence in the Emergency Department&rdquo; (policy statement, September 2024).', url: 'https://acep.org/siteassets/new-pdfs/policy-statements/understanding-the-effects-of-law-enforcement-presence-in-the-emergency-department.pdf' },
+    { text: 'Emergency Medicine Residents&rsquo; Association, &ldquo;Responding to ICE in Emergency Departments: Protecting Patients and Navigating Legal Obligations.&rdquo;', url: 'https://www.emra.org/emresident/article/ice-in-the-ed' },
+    { text: 'Physicians for Human Rights and National Immigration Law Center, &ldquo;Health Care and U.S. Immigration Enforcement: What Providers Need to Know&rdquo; (2025).', url: 'https://phr.org/our-work/resources/health-care-and-u-s-immigration-enforcement-what-providers-need-to-know/' }
+  ]
+});
+</script>
+```

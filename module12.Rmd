@@ -35,10 +35,10 @@ title: "Module 12: Capstone and certification check"
 <div class="page-head">
   <p class="crumb"><a href="modules.html">Modules</a> / Unit 3: Protect trust</p>
   <h1>Module 12: Capstone and certification check</h1>
-  <p>This module closes the program. After the capstone scenario, the clinic reviews its outstanding questions and schedules a 30-minute live check-in with PAISA, the final step before certification.</p>
+  <p>This module closes the program. The clinic schedules a 30-minute live check-in with PAISA, where the team completes the capstone drill together and reviews its outstanding questions. This is the final step before certification.</p>
 </div>
 
-<p class="note" style="margin-top:0">Preview: this page demonstrates the final steps of the program. The capstone scenario itself is not included, and nothing on this page is sent or scheduled.</p>
+<p class="note" style="margin-top:0">Preview: this page demonstrates the final steps of the program. Nothing on this page is sent or scheduled.</p>
 
 <div class="m12-section">
   <h2 style="margin-top:0">Certification checklist</h2>
@@ -47,8 +47,7 @@ title: "Module 12: Capstone and certification check"
     <li><span>All staff complete Modules 1&ndash;11</span><span class="st ok">Complete</span></li>
     <li><span>Module 2 knowledge check (80% or higher)</span><span class="st" id="ckM2">Not yet passed</span></li>
     <li><span>Written clinic protocol submitted</span><span class="st ok">Submitted</span></li>
-    <li><span>Team mock drill (Module 8)</span><span class="st ok">Complete</span></li>
-    <li><span>Live check-in with PAISA</span><span class="st todo" id="ckLive">Not scheduled</span></li>
+    <li><span>Live check-in and capstone drill with PAISA</span><span class="st todo" id="ckLive">Not scheduled</span></li>
   </ul>
   <p class="note">For this demonstration, items other than Module 2 and the live check-in are shown as complete.</p>
 </div>
@@ -74,7 +73,7 @@ title: "Module 12: Capstone and certification check"
   <p>The final check-in is one 30-minute video call with your whole team. It replaces individual interviews, so staff only need to be available once.</p>
   <ol class="agenda">
     <li><b>Your questions (10 minutes).</b> PAISA reviews the questions your team checked above.</li>
-    <li><b>Team scenario (15 minutes).</b> Your team talks through a short encounter scenario together, using your clinic&rsquo;s protocol.</li>
+    <li><b>Capstone drill (15 minutes).</b> Your team works through a full encounter scenario together, using your clinic&rsquo;s protocol and the roles from Module 8. This counts as the clinic&rsquo;s team drill.</li>
     <li><b>Point of contact (5 minutes).</b> A brief one-on-one with your clinic&rsquo;s designated point of contact.</li>
   </ol>
 
@@ -214,7 +213,7 @@ title: "Module 12: Capstone and certification check"
       'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z',
       'DTSTART:' + start, 'DTEND:' + end,
       'SUMMARY:PAISA live check-in (' + last.clinic.replace(/[,;\\]/g, ' ') + ')',
-      'DESCRIPTION:30-minute video call: questions\\, team scenario\\, point of contact one-on-one. Time shown in ' + last.tz + ' time.',
+      'DESCRIPTION:30-minute video call: questions\\, capstone drill\\, point of contact one-on-one. Time shown in ' + last.tz + ' time.',
       'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     var url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
     var a = document.createElement('a'); a.href = url; a.download = 'PAISA-check-in.ics';

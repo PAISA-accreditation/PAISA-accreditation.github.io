@@ -1,0 +1,180 @@
+---
+title: "Module 7: In-person arrivals"
+---
+
+```{=html}
+<div id="moduleRoot"></div>
+<script src="module-engine.js"></script>
+<script src="clinic-game.js"></script>
+<script src="paisa-games.js"></script>
+<script>
+PAISA.render({
+  num: 7, unit: 2, unitName: 'Respond as a team',
+  title: 'In-person arrivals and de-escalation',
+  intro: 'Estimated time: 15 minutes. This module walks through what to do, and what not to do, when officers arrive in person, and how to keep the situation calm for patients and staff.',
+  draft: true,
+  minutes: [2, 7, 4, 2],
+
+  scenario: {
+    clock: 'MONDAY, 11:05 AM',
+    html: '<p>Three officers in vests marked &ldquo;POLICE&nbsp;&middot;&nbsp;ICE&rdquo; enter <b>Valle Verde Community Clinic</b>. The waiting room goes quiet. A child starts crying. One officer says loudly:</p>' +
+          '<p><em>&ldquo;We&rsquo;re looking for Marco Díaz. We know he&rsquo;s here. Bring him out.&rdquo;</em></p>',
+    question: 'What should the receptionist do first?',
+    choices: [
+      { text: 'Tell the officer Marco left through the back.', good: false,
+        fb: 'Never give false information. Lying to a federal officer can be a crime and puts staff at risk.' },
+      { text: 'Stay calm, speak quietly, and say: &ldquo;I&rsquo;m not authorized to help with that. Our designated contact will be right with you,&rdquo; then send the alert.', good: true,
+        fb: 'Correct. A calm voice lowers tension, the script avoids disclosure, and the alert starts the plan.' },
+      { text: 'Go to the exam room and bring Marco out to avoid a scene.', good: false,
+        fb: 'Staff should not locate patients for officers or bring them out. That is a disclosure and a decision for the point of contact.' },
+      { text: 'Ask everyone in the waiting room to leave.', good: false,
+        fb: 'Clearing the room can cause panic and may look like helping someone avoid officers.' }
+    ],
+    wrapup: '<p>Moments like this are tense. The first job of every staff member is the same: stay calm, use the script, and bring in the point of contact.</p>'
+  },
+
+  lesson: `
+<h3>What staff should do</h3>
+<ol>
+  <li><b>Stay calm and polite.</b> Speak slowly and quietly. Tension is contagious, and so is calm.</li>
+  <li><b>Use the script</b> and notify the point of contact (Module 6).</li>
+  <li><b>Ask officers to wait in a public area</b>, such as the lobby, until the point of contact arrives.[[1]]</li>
+  <li><b>Do not answer questions</b> about patients or coworkers. Anyone questioned, including staff and patients, may choose to remain silent.[[2]]</li>
+</ol>
+
+<h3>What the point of contact does</h3>
+<ul>
+  <li>Asks for each officer&rsquo;s name, agency, and identification, and writes them down.</li>
+  <li>Asks whether they have a warrant, and reviews it (Module 2).</li>
+  <li>If there is no judicial warrant, states clearly: <em>&ldquo;I do not consent to entry into private areas of this clinic.&rdquo;</em></li>
+  <li>If there is a valid judicial warrant, does not interfere, observes what is searched, and notes anything outside the warrant&rsquo;s scope for counsel.[[3]]</li>
+  <li>Contacts legal counsel.</li>
+</ul>
+
+<h3>Lines staff must not cross</h3>
+<p class="keyline">Do not <b>physically block</b> or touch officers, <b>lie</b> or give false documents, <b>hide</b> or move patients to avoid officers, or <b>destroy</b> records.[[3]][[4]]</p>
+<p>Federal law makes it a crime to forcibly resist, oppose, impede, or interfere with a federal officer.[[5]] In July 2025, two employees of a surgery center in Ontario, California, faced federal charges after an ICE encounter there escalated.[[6]] Saying &ldquo;I do not consent&rdquo; is lawful. Physical interference is not.</p>
+
+<h3>Recording</h3>
+<p>Staff may generally observe and record officers, as long as they do not interfere.[[7]][[8]] Follow your clinic&rsquo;s policy on who records, and avoid filming patients.</p>
+
+<h3>If officers say it is an emergency</h3>
+<p>Officers may claim exigent circumstances, such as hot pursuit, to enter without a warrant. Staff should not physically resist. The point of contact states that the clinic does not consent, documents what happened, and reports it to counsel.</p>
+
+<h3>De-escalation and patients</h3>
+<ul>
+  <li>Keep your voice low and your body language open.</li>
+  <li>Reassure patients that the clinic is still caring for them. A short, steady statement works: <em>&ldquo;We&rsquo;re still here, and your care continues.&rdquo;</em></li>
+  <li>Use an interpreter for patients who need one.</li>
+  <li>If a patient is detained, the medical team should share discharge instructions and any needed medication information, as permitted by HIPAA and clinic policy (Module 8).</li>
+</ul>
+`,
+
+  activities: [
+    { type: 'tension', title: 'Activity A &middot; Keep the room calm',
+      intro: 'You are at the front desk when officers arrive. Every choice moves the tension meter, and the waiting room reacts. Watch for one trap: calm is not the same as compliant.',
+      setup: 'Monday, 11:05 AM. The lobby at Valle Verde is half full. The meter starts high because the officers came in loudly.',
+      start: 55,
+      done: 'The goal is not zero tension at any cost. It is a calm room <i>and</i> a lawful, clear response: the script, the point of contact, &ldquo;I do not consent,&rdquo; no physical contact, and honest reassurance.',
+      steps: [
+        { clock: '11:05 AM', officersAt: 150,
+          say: ['Officer', '&ldquo;We&rsquo;re looking for Marco Díaz. We know he&rsquo;s here. Bring him out.&rdquo;'],
+          question: 'What do you say?',
+          options: [
+            { text: 'Quietly: &ldquo;I&rsquo;m not authorized to help with that. Our designated contact will be right with you,&rdquo; and send the alert.', good: true, delta: -15, fb: 'A low voice and a set script bring the temperature down and start the plan.' },
+            { text: 'Loudly: &ldquo;You can&rsquo;t be in here! This is a clinic!&rdquo;', good: false, delta: 20, fb: 'It raises tension and it isn&rsquo;t accurate: the lobby is a public area.' },
+            { text: 'Freeze and say nothing.', good: false, delta: 10, fb: 'Silence leaves officers waiting and patients watching. Use the script and send the alert.' }
+          ] },
+        { clock: '11:06 AM', officersAt: 180,
+          narration: 'A mother in the waiting room grabs her child&rsquo;s hand and looks at the door.',
+          question: 'What do you say to the waiting room?',
+          options: [
+            { text: 'Announce loudly: &ldquo;Everyone stay calm, ICE is here!&rdquo;', good: false, delta: 20, fb: 'Announcing it to the room spreads alarm.' },
+            { text: 'Calmly, to the room: &ldquo;We&rsquo;re still here, and your care continues.&rdquo;', good: true, delta: -15, fb: 'Short, steady, and honest. Patients look to staff for cues.' },
+            { text: 'Say nothing and keep typing.', good: false, delta: 5, fb: 'Patients notice when staff ignore what is happening. A short, steady statement helps.' }
+          ] },
+        { clock: '11:08 AM', officersAt: 300, poc: [520, 140],
+          narration: 'Ms. Ortiz, the clinic&rsquo;s designated point of contact, arrives.',
+          say: ['Officer', '&ldquo;We don&rsquo;t have all day. Are you in charge?&rdquo;'],
+          question: 'What is Ms. Ortiz&rsquo;s best first move?',
+          options: [
+            { text: '&ldquo;Fine, go ahead and look around so this is over quickly.&rdquo;', good: false, delta: -10, fb: 'The room got calmer, but this is consent to search. Calm is not the same as compliant.' },
+            { text: 'Introduce herself, speak slowly, and ask for each officer&rsquo;s name, agency, identification, and any warrant.', good: true, delta: -10, fb: 'Calm, professional, and it starts the document review.' },
+            { text: 'Lecture them loudly about the Fourth Amendment.', good: false, delta: 20, fb: 'Correct law, wrong delivery. Arguing escalates and doesn&rsquo;t change what the officers do next.' }
+          ] },
+        { clock: '11:10 AM', officersAt: 470, poc: [440, 135],
+          narration: 'The officers show only a Form I-200. One walks toward the door marked PRIVATE.',
+          question: 'What does Ms. Ortiz do?',
+          options: [
+            { text: 'Grab the officer&rsquo;s arm.', good: false, delta: 30, fb: 'Never use physical force. It is dangerous and can be a federal crime.' },
+            { text: 'Shout to patients in the back to leave through the rear exit.', good: false, delta: 35, fb: 'Helping someone flee can be treated as interference, and it puts patients at risk.' },
+            { text: 'Say clearly, &ldquo;I do not consent to entry,&rdquo; without blocking, and note the time and officer.', good: true, delta: 5, fb: 'Tension may rise a little. That is fine: a clear, lawful statement matters more than a perfect meter.' }
+          ] },
+        { clock: '11:12 AM', officersAt: 470, poc: [440, 135],
+          narration: 'A coworker rushes out, shouting, holding a phone inches from an officer&rsquo;s face.',
+          question: 'What should happen?',
+          options: [
+            { text: 'Ask the coworker to step back and, if your policy allows, record calmly from a distance.', good: true, delta: -15, fb: 'Recording is generally allowed if it doesn&rsquo;t interfere. Getting in an officer&rsquo;s face does.' },
+            { text: 'Join in. More witnesses is better.', good: false, delta: 20, fb: 'Crowding officers escalates and can look like interference.' },
+            { text: 'Let it go.', good: false, delta: 5, fb: 'This can escalate quickly. Step in calmly.' }
+          ] },
+        { clock: '11:20 AM', officersAt: -120, poc: [440, 135],
+          narration: 'The officers leave. A patient is crying.',
+          say: ['Patient', '&ldquo;Is it safe to stay?&rdquo;'],
+          question: 'What do you say?',
+          options: [
+            { text: '&ldquo;That will never happen again, I promise.&rdquo;', good: false, delta: -10, fb: 'It calms the moment, but it is a promise you can&rsquo;t keep. Honest reassurance builds more trust.' },
+            { text: '&ldquo;You&rsquo;re safe to continue your visit. We&rsquo;re here to care for you.&rdquo;', good: true, delta: -20, fb: 'Honest, steady, and focused on care.' },
+            { text: 'Say nothing and get back to work.', good: false, delta: 5, fb: 'Patients need reassurance after a stressful event.' }
+          ] }
+      ] },
+    { type: 'sort', title: 'Activity B &middot; Lawful or risky?',
+      intro: 'Sort each action.',
+      categories: [{ key: 'l', label: 'Lawful and safe' }, { key: 'r', label: 'Risky or unlawful' }],
+      items: [
+        { text: 'Saying, &ldquo;I do not consent to a search.&rdquo;', answer: 'l', why: 'Clearly stating non-consent is lawful.' },
+        { text: 'Recording officers from a distance without interfering.', answer: 'l', why: 'Generally allowed, following clinic policy.' },
+        { text: 'Telling an officer a patient is not there when they are.', answer: 'r', why: 'Never give false information to officers.' },
+        { text: 'Asking officers to wait in the lobby.', answer: 'l', why: 'A polite request to remain in a public area is appropriate.' },
+        { text: 'Locking a patient in a supply closet so officers can&rsquo;t find them.', answer: 'r', why: 'Hiding a person from officers can be treated as obstruction and is unsafe.' },
+        { text: 'Physically standing in an officer&rsquo;s path.', answer: 'r', why: 'Physical blocking can be considered interference.' },
+        { text: 'Choosing not to answer an officer&rsquo;s questions.', answer: 'l', why: 'Everyone has the right to remain silent.' }
+      ] }
+  ],
+
+  quiz: [
+    { q: 'What is the first thing a staff member should do when officers arrive?', o: ['Bring the patient out', 'Stay calm, use the script, and notify the point of contact', 'Call the patient&rsquo;s family', 'Lock the front door'], a: 1,
+      e: 'Calm, the script, and the alert start every response.' },
+    { q: 'Without a judicial warrant, the point of contact should say:', o: ['&ldquo;Go ahead.&rdquo;', '&ldquo;I do not consent to entry into private areas.&rdquo;', 'Nothing', '&ldquo;The patient isn&rsquo;t here.&rdquo;'], a: 1,
+      e: 'A clear statement of non-consent.' },
+    { q: 'Which is never acceptable?', o: ['Remaining silent', 'Asking for identification', 'Physically blocking an officer', 'Recording without interfering'], a: 2,
+      e: 'Physical interference with a federal officer can be a crime.' },
+    { q: 'An officer enters a private area without consent or a judicial warrant. Staff should:', o: ['Use force to stop them', 'State non-consent, not block, and document everything', 'Help patients escape', 'Delete security footage'], a: 1,
+      e: 'Stay safe, state non-consent, and document for counsel.' },
+    { q: 'A good de-escalation approach includes:', o: ['Raising your voice to be heard', 'A low, steady voice and short, honest reassurance', 'Arguing about the law', 'Clearing the waiting room'], a: 1,
+      e: 'Calm, steady communication lowers tension for everyone.' }
+  ],
+
+  takeaway: `
+<ul>
+  <li>Stay calm, use the script, and notify the point of contact.</li>
+  <li>The point of contact asks for identification, reviews any document, and states non-consent when there is no judicial warrant.</li>
+  <li>Never block, lie, hide patients, or destroy records.</li>
+  <li>Record only per policy, without interfering. Reassure patients honestly.</li>
+</ul>`,
+
+  next: '<a href="module8.html"><b>Module 8: Role assignment and continuity of care</b></a>',
+
+  sources: [
+    { text: 'American Federation of Teachers, &ldquo;Know Your Rights: ICE in Health Care Facilities&rdquo; (2025).', url: 'https://aft.org/sites/default/files/media/documents/2025/know_your_rights_ice_healthcare_facilities.pdf' },
+    { text: 'American College of Emergency Physicians, &ldquo;Navigating Immigration Enforcement in the ED&rdquo; (January 31, 2025).', url: 'https://acep.org/siteassets/new-pdfs/advocacy/navigating-immigration-enforcement-in-the-ed.pdf' },
+    { text: 'Minnesota Attorney General, &ldquo;Guidance on ICE Enforcement in Sensitive Locations&rdquo; (May 1, 2025).', url: 'https://ag.state.mn.us/Immigration/Guidance/Sensitive-Locations.pdf' },
+    { text: 'Pennsylvania Departments of Health and Human Services, &ldquo;Advisory Relating to Immigration Enforcement Activities in Health Care and Social Services Facilities&rdquo; (staff should not physically interfere).', url: 'https://www.pa.gov/content/dam/copapwp-pagov/en/governor/documents/healthcaresocialservices-immigrationenforcement.pdf' },
+    { text: '18 U.S.C. &sect; 111, Assaulting, resisting, or impeding certain officers or employees.', url: 'https://www.law.cornell.edu/uscode/text/18/111' },
+    { text: 'Bloomberg Law, &ldquo;Hospitals Brace for ICE Raids as Safe Space Shield Falls Away&rdquo; (2025), on charges against two Ontario, California surgery center employees.', url: 'https://news.bloomberglaw.com/health-law-and-business/hospitals-brace-for-ice-raids-as-safe-space-shield-falls-away' },
+    { text: 'KSTP, &ldquo;AG Ellison issues guidance on immigration enforcement&rdquo; (2025), noting that staff recording of interactions with ICE is allowed.', url: 'https://kstp.com/kstp-news/top-news/ag-ellison-issues-guidance-on-immigration-enforcement/' },
+    { text: 'MALDEF, &ldquo;Know Your Rights: Health Care Providers&rdquo; (March 2025).', url: 'https://www.maldef.org/wp-content/uploads/2025/03/Health-Care-Providers-KYR-FIN-031825.pdf' }
+  ]
+});
+</script>
+```

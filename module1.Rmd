@@ -1,0 +1,132 @@
+---
+title: "Module 1: Why PAISA"
+---
+
+```{=html}
+<div id="moduleRoot"></div>
+<script src="module-engine.js"></script>
+<script src="paisa-games.js"></script>
+<script>
+PAISA.render({
+  num: 1, unit: 1, unitName: 'Know the law',
+  title: 'Why PAISA: what changed in 2025',
+  intro: 'Estimated time: 15 minutes. This module explains the federal policy change behind PAISA, what it did and did not change, and why it matters for your patients.',
+  draft: true,
+  minutes: [2, 7, 4, 2],
+
+  scenario: {
+    clock: 'MONDAY, 8:05 AM',
+    html: '<p>At the Monday huddle at <b>Valle Verde Community Clinic</b>, a medical assistant says:</p>' +
+          '<p><em>&ldquo;My aunt told me clinics are protected areas, so ICE isn&rsquo;t allowed to come here. That&rsquo;s still true, right?&rdquo;</em></p>',
+    question: 'Which answer is most accurate?',
+    choices: [
+      { text: 'Yes. Federal law bans immigration enforcement at health care facilities.', good: false,
+        fb: 'Not quite. The &ldquo;protected areas&rdquo; rule was never a law passed by Congress. It was an internal agency policy, and it was rescinded in January 2025.' },
+      { text: 'Not anymore. Since January 2025 there is no federal policy limiting enforcement at clinics, but patients&rsquo; legal rights and privacy laws still apply.', good: true,
+        fb: 'Correct. The policy that discouraged enforcement at health care facilities is gone, but constitutional rights, HIPAA, and other laws were not changed by it.' },
+      { text: 'No. Now agents can go anywhere in the clinic and look at any record.', good: false,
+        fb: 'No. Ending the policy did not remove the Fourth Amendment or privacy laws. Agents still need a judicial warrant or consent to enter private areas, and HIPAA still limits what you can share.' },
+      { text: 'It depends on what the officer decides that day.', good: false,
+        fb: 'Partly true about enforcement decisions, but it leaves out the part your team controls: your clinic&rsquo;s rights and your patients&rsquo; rights do not depend on the officer.' }
+    ],
+    wrapup: '<p>The medical assistant&rsquo;s aunt was describing a real policy that no longer exists. A good answer at the huddle: <em>&ldquo;That policy ended in 2025. What hasn&rsquo;t changed is that our private areas and patient records are still protected, and we have a plan for what to do.&rdquo;</em></p>'
+  },
+
+  lesson: `
+<h3>What the policy was</h3>
+<p>Starting in 2011, Immigration and Customs Enforcement (ICE) followed a &ldquo;sensitive locations&rdquo; policy that generally steered enforcement away from places like hospitals, schools, and places of worship unless agents had approval or there were exigent circumstances.[[4]] In October 2021, the Department of Homeland Security (DHS) replaced it with &ldquo;protected areas&rdquo; guidance that covered medical and mental health care facilities.[[1]]</p>
+<p class="keyline"><b>Key point:</b> these were internal agency policies, not laws. An agency can change its own policy without Congress or a court.</p>
+
+<h3>What changed in January 2025</h3>
+<p>On January 20, 2025, the acting DHS Secretary issued a memorandum that rescinded the 2021 guidance, effective immediately.[[1]] A follow-up ICE memo on January 31, 2025 left enforcement decisions at or near these locations to officers and their supervisors.[[2]] In practice, health care facilities are no longer treated as protected areas from ICE enforcement actions, including arrests.[[3]]</p>
+<p>Several lawsuits have challenged the change. As of late 2026, the court orders blocking it cover only specific houses of worship that sued, not health care facilities.[[8]] Because this area of law keeps changing, PAISA notes the date each module was last reviewed.</p>
+
+<h3>What did not change</h3>
+<div class="twoc">
+  <div><h4>Still true</h4>
+    <ul>
+      <li>The Fourth Amendment: agents need a judicial warrant or consent to enter private areas.</li>
+      <li>HIPAA still limits what you can share about patients.</li>
+      <li>Hospitals with emergency departments must still screen and stabilize anyone who comes in, regardless of immigration status.</li>
+      <li>Under federal law, health care providers have no obligation to ask about or report a patient&rsquo;s immigration status.[[5]]</li>
+    </ul></div>
+  <div><h4>What it means for you</h4>
+    <ul>
+      <li>An encounter at your clinic is now possible, so your team needs a plan.</li>
+      <li>Emergency medicine physicians have noted that how a facility responds to ICE should be no different than it was before.[[5]] What changed is how likely you are to need that response.</li>
+      <li>Modules 2 through 12 build that plan, step by step.</li>
+    </ul></div>
+</div>
+
+<h3>Why it matters for patients</h3>
+<p>When patients fear immigration enforcement, many delay or skip care. In a study of emergency department patients in San Francisco and Houston, 43% of Spanish-speaking Latino patients said anti-immigrant rhetoric and policies made them afraid to come in, compared with 4.2% of English-speaking Latino patients.[[6]] After January 2025, one free clinic in Chicago saw fewer patients picking up their prescriptions.[[7]]</p>
+<p>Delayed care can turn a routine problem into an emergency. A clinic that is prepared, and that patients trust, helps keep people coming in.</p>
+`,
+
+  activities: [
+    { type: 'sort', title: 'Activity A &middot; Changed, still true, or never true?',
+      intro: 'Decide which category each statement belongs in.',
+      categories: [{ key: 'c', label: 'Changed in 2025' }, { key: 's', label: 'Still true' }, { key: 'n', label: 'Never true' }],
+      items: [
+        { text: 'A DHS policy discourages immigration enforcement at health care facilities.', answer: 'c', why: 'That policy was rescinded on January 20, 2025.' },
+        { text: 'Agents need a judicial warrant or consent to enter private areas of the clinic.', answer: 's', why: 'This comes from the Fourth Amendment, which a policy change cannot remove.' },
+        { text: 'HIPAA limits what clinic staff can share about patients.', answer: 's', why: 'HIPAA was not affected by the policy change.' },
+        { text: 'Clinics must report undocumented patients to ICE.', answer: 'n', why: 'Federal law does not require health care providers to ask about or report immigration status.' },
+        { text: 'Decisions about enforcement at clinics are left to officers and their supervisors.', answer: 'c', why: 'This is the approach described in ICE&rsquo;s January 31, 2025 memo.' },
+        { text: 'The protected areas rule was a law passed by Congress.', answer: 'n', why: 'It was always an internal agency policy.' }
+      ] },
+    { type: 'timeline', title: 'Activity B &middot; Fifteen years in one slider',
+      intro: 'Drag the slider, or press Play, to move from 2011 to today. Watch what covers the clinic, and what does not change.',
+      endYear: 2026, endMonth: 11, protectedAt: 129, rescindAt: 168, courtAt: 169,
+      events: [
+        { at: 9, label: 'October 2011', text: 'ICE adopts its &ldquo;sensitive locations&rdquo; policy. Agents generally avoid enforcement at hospitals, schools, and places of worship without approval or an emergency.' },
+        { at: 30, label: '2011 to 2021', text: 'The policy stays in place for ten years. It is an internal agency policy, not a law.' },
+        { at: 129, label: 'October 2021', text: 'DHS replaces it with &ldquo;protected areas&rdquo; guidance that names medical and mental health care facilities.' },
+        { at: 168, label: 'January 2025', text: 'January 20: DHS rescinds the protected areas guidance, effective immediately. January 31: ICE leaves decisions to officers and their supervisors, case by case. The dome is gone. The laws underneath are not.' },
+        { at: 169, label: 'February 2025', text: 'A federal judge blocks the new policy, but only for the specific congregations that sued. Health care facilities are not covered.' },
+        { at: 187, label: 'August 2026', text: 'An appeals court upholds that order. It still covers only the plaintiff congregations.' },
+        { at: 191, label: 'Today', text: 'No policy or court order shields health care facilities. Your clinic&rsquo;s protection comes from the law and from its own plan.' }
+      ],
+      question: 'At your clinic today, what still protects patients?',
+      options: [
+        { text: 'The protected areas policy', good: false, fb: 'That policy was rescinded in January 2025.' },
+        { text: 'The court order for houses of worship', good: false, fb: 'That order covers only the congregations that sued, not clinics.' },
+        { text: 'The Fourth Amendment, HIPAA, and (for hospitals) EMTALA, plus your clinic&rsquo;s own plan', good: true, fb: 'Correct. These were never part of the policy, so rescinding it did not remove them.' }
+      ] }
+  ],
+
+  quiz: [
+    { q: 'What was the 2021 &ldquo;protected areas&rdquo; guidance?', o: ['A federal law', 'An internal DHS policy', 'A Supreme Court ruling', 'Part of HIPAA'], a: 1,
+      e: 'It was an internal agency policy, which is why DHS could rescind it with a memo.' },
+    { q: 'When was the protected areas guidance rescinded?', o: ['October 2021', 'January 2025', 'May 2025', 'It is still in effect'], a: 1,
+      e: 'DHS rescinded it on January 20, 2025.' },
+    { q: 'Which of these still protects patients after the change?', o: ['The protected areas policy', 'The Fourth Amendment and HIPAA', 'A requirement that agents call ahead', 'Nothing'], a: 1,
+      e: 'Constitutional rights and privacy laws were not changed by the policy.' },
+    { q: 'Do clinic staff have to report a patient&rsquo;s immigration status to ICE under federal law?', o: ['Yes, always', 'Only if asked by phone', 'No, there is no such federal obligation', 'Only for new patients'], a: 2,
+      e: 'Federal law does not require providers to ask about or report immigration status.' },
+    { q: 'Why does fear of enforcement matter for public health?', o: ['It has no effect on care', 'Patients may delay or skip care', 'It only affects hospitals', 'It increases emergency visits for minor issues'], a: 1,
+      e: 'Studies and clinic reports show patients delaying or avoiding care when they fear enforcement.' }
+  ],
+
+  takeaway: `
+<ul>
+  <li>The protected areas policy ended on <b>January 20, 2025</b>. It was a policy, not a law.</li>
+  <li>Patients&rsquo; rights did not end with it: the Fourth Amendment, HIPAA, and emergency care laws still apply.</li>
+  <li>Fear keeps patients away from care. A prepared clinic protects both privacy and health.</li>
+</ul>`,
+
+  next: '<a href="module2.html"><b>Module 2: Judicial vs. administrative warrants</b></a>',
+
+  sources: [
+    { text: 'NAFSA, summary of the DHS memo &ldquo;Enforcement Actions in or Near Protected Areas&rdquo; (January 20, 2025), which rescinded the October 27, 2021 guidelines.', url: 'https://www.nafsa.org/regulatory-information/dhs-rescinds-biden-protected-areas-enforcement-policy' },
+    { text: 'U.S. Immigration and Customs Enforcement, memo &ldquo;Common Sense Enforcement Actions in or Near Protected Areas&rdquo; (January 31, 2025).', url: 'https://ice.gov/doclib/foia/policy/CommonSenseEnforcementActInNearProtectedAreas.pdf' },
+    { text: 'Holland &amp; Knight, &ldquo;Rescission of the DHS Protected Areas Policy: Implications for Healthcare Systems&rdquo; (January 28, 2025).', url: 'https://www.hklaw.com/en/insights/publications/2025/01/rescission-of-the-dhs-protected-areas-policy-implications' },
+    { text: 'National Immigration Law Center, &ldquo;Health Care Providers and Immigration Enforcement: Know Your Rights, Know Your Patients&rsquo; Rights&rdquo; (January 2025).', url: 'https://www.nilc.org/wp-content/uploads/2025/01/Health-Care-Providers-and-Immigration-Enforcement.pdf' },
+    { text: 'American College of Emergency Physicians, &ldquo;Navigating Immigration Enforcement in the ED&rdquo; (January 31, 2025).', url: 'https://acep.org/siteassets/new-pdfs/advocacy/navigating-immigration-enforcement-in-the-ed.pdf' },
+    { text: 'JAMA Network Open study of emergency department patients in San Francisco and Houston, as reported by CIDRAP.', url: 'https://www.cidrap.umn.edu/public-health/increased-anti-immigrant-rhetoric-ice-activity-are-barriers-seeking-medical-care-2' },
+    { text: 'NPR / WBEZ, &ldquo;Many migrants in Chicago skipping health checks due to immigration crackdown fears&rdquo; (February 10, 2025).', url: 'https://www.npr.org/2025/02/10/nx-s1-5290063/many-migrants-in-chicago-skipping-health-checks-due-to-immigration-crackdown-fears' },
+    { text: 'JURIST, &ldquo;US appeals court affirms injunction blocking immigration enforcement at houses of worship&rdquo; (August 21, 2026), describing the Fourth Circuit ruling limited to the plaintiff congregations.', url: 'https://www.jurist.org/news/2026/08/us-appeals-court-affirms-injunction-blocking-immigration-enforcement-at-houses-of-worship/' }
+  ]
+});
+</script>
+```

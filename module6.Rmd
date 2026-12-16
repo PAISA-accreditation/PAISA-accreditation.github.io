@@ -1,0 +1,120 @@
+---
+title: "Module 6: Chain of command"
+---
+
+```{=html}
+<div id="moduleRoot"></div>
+<script src="module-engine.js"></script>
+<script src="paisa-games.js"></script>
+<script>
+PAISA.render({
+  num: 6, unit: 2, unitName: 'Respond as a team',
+  title: 'Chain of command and your designated point of contact',
+  intro: 'Estimated time: 15 minutes. Every PAISA protocol depends on one thing: staff know who to call. This module explains how a clinic designates its point of contact, backups, and notification steps.',
+  draft: true,
+  minutes: [2, 7, 4, 2],
+
+  scenario: {
+    clock: 'FRIDAY, 1:30 PM',
+    html: '<p>An officer at the front desk of <b>Valle Verde Community Clinic</b> asks to speak with &ldquo;whoever is in charge.&rdquo;</p>' +
+          '<p>The receptionist looks around. The nurse says to ask the doctor. The doctor is with a patient. The office manager is at lunch. Three staff members start answering the officer&rsquo;s questions at once.</p>',
+    question: 'What is the main problem here?',
+    choices: [
+      { text: 'The officer should have made an appointment.', good: false,
+        fb: 'Officers do not have to schedule visits. The clinic&rsquo;s response is the part the clinic controls.' },
+      { text: 'The clinic has no clear designated point of contact or backup, so no one knows who should respond.', good: true,
+        fb: 'Correct. Without a named person and backups on every shift, staff improvise, and information can be shared by accident.' },
+      { text: 'The doctor should stop seeing the patient and come out.', good: false,
+        fb: 'Patient care should not be interrupted. A trained point of contact, or backup, handles the officer.' }
+    ],
+    wrapup: '<p>With a plan, this looks different: the receptionist says, <em>&ldquo;Our designated contact will be right with you,&rdquo;</em> and notifies today&rsquo;s point of contact by the agreed method. Everyone else returns to patient care.</p>'
+  },
+
+  lesson: `
+<h3>Designate an authorized point of contact</h3>
+<p>Your clinic should name an authorized person, sometimes called a liaison, who is the only person allowed to speak with officers, review documents, or respond to requests to enter private areas.[[1]][[2]] PAISA does not provide this person. Each clinic chooses its own, usually a clinic manager, medical director, or administrator.</p>
+
+<h3>Cover every shift</h3>
+<ul>
+  <li>Name a <b>primary</b> point of contact and at least <b>two backups</b>, so someone is always reachable during clinic hours.</li>
+  <li>Post an on-call list in a staff-only area with names and the fastest way to reach each person.</li>
+  <li>Update the list whenever schedules or staff change.</li>
+</ul>
+
+<h3>Who does what</h3>
+<div class="twoc">
+  <div><h4>All staff</h4>
+    <ul>
+      <li>Stay calm and polite.</li>
+      <li>Use the script: <em>&ldquo;I&rsquo;m not authorized to answer questions or review documents. Let me get our designated contact.&rdquo;</em></li>
+      <li>Notify the point of contact.</li>
+      <li>Return to patient care.</li>
+    </ul></div>
+  <div><h4>Point of contact</h4>
+    <ul>
+      <li>Asks for officers&rsquo; names, agency, and identification.</li>
+      <li>Reviews any document (Module 2).</li>
+      <li>States whether the clinic consents to entry.</li>
+      <li>Contacts legal counsel.</li>
+      <li>Documents the encounter.</li>
+    </ul></div>
+</div>
+
+<h3>Set up a notification system</h3>
+<p>Decide in advance how staff alert the point of contact: a phone number, a group text, or a code phrase on the intercom that does not alarm patients.[[3]] Include legal counsel&rsquo;s contact information, and decide who notifies clinic leadership.[[4]]</p>
+
+<h3>Train and write it down</h3>
+<p>Put the plan in a written protocol, train all staff (including front desk, security, and part-time workers), and review it at least once a year.[[5]][[6]] The PAISA protocol template is a starting point; your clinic&rsquo;s legal counsel should review the final version.</p>
+`,
+
+  activities: [
+    { type: 'order', title: 'Activity A &middot; Put the escalation in order',
+      intro: 'An officer arrives and asks about a patient. Click the steps in the order they should happen.',
+      items: [
+        'Greet the officer calmly and politely.',
+        'Say you are not authorized to answer, and that you will get the designated contact.',
+        'Notify the point of contact using the clinic&rsquo;s agreed method.',
+        'The point of contact asks for names, agency, and any document.',
+        'The point of contact contacts legal counsel.',
+        'The encounter is documented and leadership is informed.'
+      ],
+      done: 'Every staff member only needs to know the first three steps. The point of contact handles the rest.' },
+    { type: 'roster', title: 'Activity B &middot; Build your clinic&rsquo;s role card',
+      intro: 'Fill in your own clinic&rsquo;s plan, or load the Valle Verde sample to see how it works. Then test what happens when the point of contact is out, and print the card for your staff area.',
+      sample: { clinic: 'Valle Verde Community Clinic', p_name: 'María López', p_role: 'Clinic manager', p_reach: 'Ext. 201 / cell', b1_name: 'Priya Shah', b1_role: 'Nurse', b1_reach: 'Ext. 214', b2_name: 'Dr. Daniel Chen', b2_role: 'Physician', b2_reach: 'Ext. 220', c_name: 'County health law counsel', c_reach: '(956) 555-0177', l_name: 'Executive director', alert: 'code', code: 'Dr. Paisa to the front desk, please' } }
+  ],
+
+  quiz: [
+    { q: 'Who provides your clinic&rsquo;s point of contact?', o: ['PAISA', 'ICE', 'Your own clinic designates one', 'The local police'], a: 2,
+      e: 'Each clinic designates its own. PAISA does not provide one.' },
+    { q: 'How many backups should a clinic name, at minimum?', o: ['None', 'One', 'Two', 'Every staff member'], a: 2,
+      e: 'At least two backups help ensure someone is always reachable.' },
+    { q: 'Which task belongs only to the point of contact?', o: ['Greeting the officer', 'Notifying the point of contact', 'Reviewing a warrant', 'Continuing patient care'], a: 2,
+      e: 'Reviewing documents is the point of contact&rsquo;s job.' },
+    { q: 'What should an alert to the point of contact avoid?', o: ['Being fast', 'Alarming patients in the waiting room', 'Including the time', 'Being planned in advance'], a: 1,
+      e: 'Use a method, like a code phrase or text, that does not cause panic.' },
+    { q: 'How often should the protocol be reviewed?', o: ['Only after an encounter', 'At least once a year and when staff change', 'Never', 'Every 5 years'], a: 1,
+      e: 'Regular review keeps names, numbers, and steps current.' }
+  ],
+
+  takeaway: `
+<ul>
+  <li>Your clinic designates its own <b>point of contact</b>, with at least two backups for every shift.</li>
+  <li>All other staff use one script and notify that person.</li>
+  <li>Plan the alert method and counsel&rsquo;s contact information in advance.</li>
+  <li>Write it down, train everyone, and review it at least once a year.</li>
+</ul>`,
+
+  next: '<a href="module7.html"><b>Module 7: In-person arrivals and de-escalation</b></a>',
+
+  sources: [
+    { text: 'ACLU of DC, &ldquo;Immigration Enforcement: Guidance for Health Centers,&rdquo; recommending an authorized person or hospital liaison.', url: 'https://acludc.org/sites/default/files/aclu-dc_immigration_enforcement_-_guidance_for_health_centers.pdf' },
+    { text: 'Legal500 / Arnold &amp; Porter, &ldquo;What to Do if ICE Shows Up&rdquo; (2025), on training and designating points of contact in an ICE response plan.', url: 'https://www.legal500.com/intelligence/united-states/immigration/what-to-do-if-ice-shows-up' },
+    { text: 'ACLU of Arizona, &ldquo;Immigration Enforcement: Guidance for Health Centers&rdquo; (February 2025), recommending a notification system.', url: 'https://acluaz.org/sites/default/files/2552093_immigrationenforcement-_guidanceforhealthcare_022425.pdf' },
+    { text: 'Rhode Island Attorney General, &ldquo;Guidance to Rhode Island Health Care Providers and Facilities&rdquo; (August 12, 2025).', url: 'https://riag.ri.gov/media/7056/download' },
+    { text: 'MALDEF, &ldquo;Know Your Rights: Health Care Providers&rdquo; (March 2025), recommending a written policy before ICE arrives.', url: 'https://www.maldef.org/wp-content/uploads/2025/03/Health-Care-Providers-KYR-FIN-031825.pdf' },
+    { text: 'Penn State Dickinson Law, &ldquo;Healthcare Guidelines&rdquo; on immigration enforcement (updated August 2025).', url: 'https://dickinsonlaw.psu.edu/assets/uploads/accents/Healthcare-Guidelines.pdf' }
+  ]
+});
+</script>
+```
